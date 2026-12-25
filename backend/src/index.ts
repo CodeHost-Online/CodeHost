@@ -80,6 +80,10 @@ app.use(async (req, res, next) => {
     '/admin',
     '/contact',
     '/stats/public',
+    '/favicon.ico',
+    '/icon.svg',
+    '/logo.png',
+    '/logo.svg',
     '/billing/webhook',
     '/billing/razorpay/webhook',
     '/api/webhook',
@@ -151,6 +155,14 @@ app.use('/contact', contactRouter);
 
 let publicStatsCache: { value: number; expiresAt: number } | null = null;
 let healthCache: { ok: boolean; payload: Record<string, string>; expiresAt: number } | null = null;
+
+// Brand icon redirects so MCP/browser probes against api.code-host.online resolve cleanly
+const appOriginForAssets = (env.APP_URL || `https://${domainHost}`).trim().replace(/\/$/, '');
+for (const assetPath of ['/favicon.ico', '/icon.svg', '/logo.png', '/logo.svg']) {
+  app.get(assetPath, (_req, res) => {
+    res.redirect(302, `${appOriginForAssets}${assetPath}`);
+  });
+}
 
 // Public Stats (for landing page, cached 30s)
 app.get('/stats/public', async (_req, res) => {

@@ -24,7 +24,14 @@ test('MCP initialize returns protocol version, capabilities (tools/resources/pro
   assert.equal(res.id, 1);
   assert.equal(res.result.protocolVersion, '2024-11-05');
   assert.equal(res.result.serverInfo.name, 'codehost-mcp-server');
+  assert.equal(res.result.serverInfo.title, 'CodeHost');
   assert.equal(res.result.serverInfo.version, '2.0.0');
+  assert.ok(typeof res.result.serverInfo.websiteUrl === 'string' && res.result.serverInfo.websiteUrl.startsWith('http'));
+  assert.ok(Array.isArray(res.result.serverInfo.icons) && res.result.serverInfo.icons.length >= 2);
+  const pngIcon = res.result.serverInfo.icons.find((i: any) => i.mimeType === 'image/png');
+  const svgIcon = res.result.serverInfo.icons.find((i: any) => i.mimeType === 'image/svg+xml');
+  assert.ok(pngIcon && pngIcon.src.endsWith('/logo.png') && Array.isArray(pngIcon.sizes));
+  assert.ok(svgIcon && svgIcon.src.endsWith('/icon.svg') && Array.isArray(svgIcon.sizes));
   assert.ok(res.result.capabilities.tools);
   assert.ok(res.result.capabilities.resources);
   assert.ok(res.result.capabilities.prompts);

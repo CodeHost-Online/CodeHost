@@ -45,10 +45,28 @@ import {
 const router = Router();
 
 const MCP_PROTOCOL_VERSION = '2024-11-05';
-const SERVER_INFO = {
-  name: 'codehost-mcp-server',
-  version: '2.0.0',
-};
+function getServerInfo() {
+  const baseUrl = getAppBaseUrl();
+  return {
+    name: 'codehost-mcp-server',
+    title: 'CodeHost',
+    version: '2.0.0',
+    description: 'Deploy and manage web apps, APIs, logs, domains, and certificates on CodeHost Cloud.',
+    websiteUrl: baseUrl,
+    icons: [
+      {
+        src: `${baseUrl}/logo.png`,
+        mimeType: 'image/png',
+        sizes: ['180x180'],
+      },
+      {
+        src: `${baseUrl}/icon.svg`,
+        mimeType: 'image/svg+xml',
+        sizes: ['any'],
+      },
+    ],
+  };
+}
 
 const PLATFORM_OVERVIEW_TEXT = [
   '# CodeHost Cloud Platform (Intelligent MCP Reference)',
@@ -1817,7 +1835,7 @@ export async function handleMcpJsonRpc(
               resources: {},
               prompts: {},
             },
-            serverInfo: SERVER_INFO,
+            serverInfo: getServerInfo(),
             instructions:
               'Use `get_account_context`, `search_docs`, `get_pricing_and_plans`, `navigate_platform`, and `diagnose_project` alongside deployment tools (`create_project`, `write_project_files`, `deploy_files`, `deploy_github`, `update_project_config`, `control_project`, `claim_certificate`). Always retrieve pricing/docs from the server rather than guessing.',
           },
@@ -2006,7 +2024,7 @@ export async function handleMcpJsonRpc(
 
 router.get('/', (_req, res) => {
   res.json({
-    ...SERVER_INFO,
+    ...getServerInfo(),
     protocolVersion: MCP_PROTOCOL_VERSION,
     transport: 'streamable-http',
     endpoint: '/mcp',
