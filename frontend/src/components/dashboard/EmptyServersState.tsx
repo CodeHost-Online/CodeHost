@@ -24,18 +24,18 @@ export default function EmptyServersState({ isUnverified }: EmptyServersStatePro
               Ready to Deploy
             </span>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0A0B0F] tracking-tight">
-              Launch your first cloud server
+              Launch your first cloud project
             </h2>
             <p className="text-sm text-slate-600 max-w-lg leading-relaxed">
-              Connect a GitHub repository, upload a ZIP archive, or start from a pre-configured runtime template.
-              Every server gets an isolated container and automatic HTTPS on <span className="font-mono text-slate-800">.code-host.online</span>.
+              Import a GitHub repository, upload a ZIP archive, or pick a ready starter template below.
+              Every project gets an isolated container and automatic HTTPS on <span className="font-mono text-slate-800">.code-host.online</span>.
             </p>
 
             <div className="pt-1 flex flex-wrap items-center gap-3">
               {isUnverified ? (
                 <span className="inline-flex items-center space-x-2 px-5 py-2.5 rounded-xl bg-slate-200 text-slate-500 text-sm font-semibold cursor-not-allowed select-none">
                   <Plus size={16} />
-                  <span>Verify email to create server</span>
+                  <span>Verify email to create project</span>
                 </span>
               ) : (
                 <Link
@@ -43,7 +43,7 @@ export default function EmptyServersState({ isUnverified }: EmptyServersStatePro
                   className="inline-flex items-center space-x-2 px-5 py-2.5 rounded-xl bg-[#0052FF] hover:bg-blue-700 text-white text-sm font-semibold shadow-xs transition-colors"
                 >
                   <Plus size={16} />
-                  <span>New Server</span>
+                  <span>New Project</span>
                 </Link>
               )}
 

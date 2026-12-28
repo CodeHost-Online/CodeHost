@@ -26,7 +26,7 @@ import {
 } from '@/lib/client-hooks';
 import PanelLayout from '@/components/PanelLayout';
 import CreditTopUpModal from '@/components/CreditTopUpModal';
-import { copyGeneralizedAgentPrompt } from '@/lib/mcp-prompt';
+import McpSetupCard from '@/components/McpSetupCard';
 import OverviewMetricsBar from '@/components/dashboard/OverviewMetricsBar';
 import ServerToolbar from '@/components/dashboard/ServerToolbar';
 import ServerListView from '@/components/dashboard/ServerListView';
@@ -57,7 +57,7 @@ function DashboardContent() {
   const resolvedWalletBalance = walletBalance ?? cachedWalletBalance ?? 0;
 
   const [isTopUpOpen, setIsTopUpOpen] = useState(false);
-  const [copiedAiPrompt, setCopiedAiPrompt] = useState(false);
+  const [isAiPromptOpen, setIsAiPromptOpen] = useState(false);
   const [topUpInitialCredits, setTopUpInitialCredits] = useState<number | undefined>(undefined);
   const [topUpInitialPlanType, setTopUpInitialPlanType] = useState<'hackathon' | null>(null);
 
@@ -373,7 +373,7 @@ function DashboardContent() {
   return (
     <PanelLayout
       user={user}
-      projectName="Servers"
+      projectName="Projects"
       walletBalance={walletBalance}
       onBalanceUpdate={(newBal) => setWalletBalance(newBal)}
     >
@@ -451,11 +451,11 @@ function DashboardContent() {
               Workspace {user?.username ? `· ${user.username}` : ''}
             </p>
             <h1 className="text-2xl sm:text-3xl font-extrabold text-[#0A0B0F] tracking-tight mt-0.5">
-              Servers
+              Projects
             </h1>
             <p className="text-sm text-slate-500 mt-1">
               {effectiveScope === 'all'
-                ? 'Viewing and managing all user servers across CodeHost.'
+                ? 'Viewing and managing all user projects across CodeHost.'
                 : 'Deploy, monitor, and control your cloud containers from one control surface.'}
             </p>
           </div>
@@ -482,7 +482,7 @@ function DashboardContent() {
                       : 'text-slate-500 hover:text-slate-800'
                   }`}
                 >
-                  My Servers
+                  My Projects
                 </button>
                 <button
                   type="button"
@@ -505,63 +505,42 @@ function DashboardContent() {
             )}
             <button
               type="button"
-              onClick={async () => {
-                const res = await copyGeneralizedAgentPrompt(
-                  projects.length === 1
-                    ? { projectId: projects[0].id, projectName: projects[0].name }
-                    : undefined
-                );
-                if (res.ok) {
-                  setCopiedAiPrompt(true);
-                  setTimeout(() => setCopiedAiPrompt(false), 2800);
-                }
-              }}
-              className={`inline-flex items-center space-x-1.5 rounded-xl border px-3.5 py-2.5 text-xs font-semibold transition-colors cursor-pointer ${
-                copiedAiPrompt
-                  ? 'bg-emerald-50 border-emerald-300 text-emerald-700'
-                  : 'bg-white hover:bg-slate-50 border-slate-200 text-slate-700'
-              }`}
-              title="Copy your generalized global AI / MCP prompt"
+              onClick={() => setIsAiPromptOpen(true)}
+              className="inline-flex items-center space-x-1.5 rounded-xl border px-3.5 py-2.5 text-xs font-semibold transition-colors cursor-pointer bg-white hover:bg-slate-50 border-slate-200 text-slate-700"
+              title="Open AI / MCP setup prompt and token guide"
             >
-              {copiedAiPrompt ? (
-                <>
-                  <Check size={14} className="text-emerald-600" />
-                  <span>Copied Prompt!</span>
-                </>
-              ) : (
-                <>
-                  <Sparkles size={14} className="text-[#0052FF]" />
-                  <span>AI Prompt</span>
-                </>
-              )}
+              <Sparkles size={14} className="text-[#0052FF]" />
+              <span>AI Prompt</span>
             </button>
 
-            {isUnverified ? (
-              <span
-                title="Verify your email to create servers"
-                className="inline-flex items-center space-x-1.5 rounded-xl bg-slate-200 px-4 py-2.5 text-xs font-semibold text-slate-500 cursor-not-allowed select-none"
-              >
-                <Plus size={15} />
-                <span>New Server</span>
-              </span>
-            ) : isLimitReached ? (
-              <button
-                type="button"
-                onClick={handleUnlockSlot}
-                disabled={unlockingSlot}
-                className="inline-flex items-center space-x-1.5 rounded-xl bg-slate-900 hover:bg-[#0052FF] px-4 py-2.5 text-xs font-semibold text-white shadow-xs transition-colors cursor-pointer disabled:opacity-60"
-              >
-                {unlockingSlot ? <Loader2 size={14} className="animate-spin" /> : <Plus size={15} />}
-                <span>{unlockingSlot ? 'Unlocking...' : 'Unlock +1 Slot (25 cr)'}</span>
-              </button>
-            ) : (
-              <Link
-                href="/dashboard/new"
-                className="inline-flex items-center space-x-1.5 rounded-xl bg-[#0052FF] hover:bg-blue-700 px-4 py-2.5 text-xs font-semibold text-white shadow-xs transition-colors"
-              >
-                <Plus size={15} />
-                <span>New Server</span>
-              </Link>
+            {projects.length > 0 && (
+              isUnverified ? (
+                <span
+                  title="Verify your email to create projects"
+                  className="inline-flex items-center space-x-1.5 rounded-xl bg-slate-200 px-4 py-2.5 text-xs font-semibold text-slate-500 cursor-not-allowed select-none"
+                >
+                  <Plus size={15} />
+                  <span>New Project</span>
+                </span>
+              ) : isLimitReached ? (
+                <button
+                  type="button"
+                  onClick={handleUnlockSlot}
+                  disabled={unlockingSlot}
+                  className="inline-flex items-center space-x-1.5 rounded-xl bg-slate-900 hover:bg-[#0052FF] px-4 py-2.5 text-xs font-semibold text-white shadow-xs transition-colors cursor-pointer disabled:opacity-60"
+                >
+                  {unlockingSlot ? <Loader2 size={14} className="animate-spin" /> : <Plus size={15} />}
+                  <span>{unlockingSlot ? 'Unlocking...' : 'Unlock +1 Slot (25 cr)'}</span>
+                </button>
+              ) : (
+                <Link
+                  href="/dashboard/new"
+                  className="inline-flex items-center space-x-1.5 rounded-xl bg-[#0052FF] hover:bg-blue-700 px-4 py-2.5 text-xs font-semibold text-white shadow-xs transition-colors"
+                >
+                  <Plus size={15} />
+                  <span>New Project</span>
+                </Link>
+              )
             )}
           </div>
         </div>
@@ -680,6 +659,31 @@ function DashboardContent() {
           </>
         )}
       </div>
+
+      {isAiPromptOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4"
+          onClick={() => setIsAiPromptOpen(false)}
+        >
+          <div
+            className="w-full max-w-xl bg-white rounded-3xl border border-slate-200 shadow-2xl p-6 space-y-4 relative"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              onClick={() => setIsAiPromptOpen(false)}
+              aria-label="Close AI Prompt modal"
+              className="absolute top-4 right-4 p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 cursor-pointer"
+            >
+              <X size={18} />
+            </button>
+            <McpSetupCard
+              projectId={projects.length === 1 ? projects[0].id : undefined}
+              projectName={projects.length === 1 ? projects[0].name : undefined}
+            />
+          </div>
+        </div>
+      )}
 
       <CreditTopUpModal
         isOpen={isTopUpOpen}

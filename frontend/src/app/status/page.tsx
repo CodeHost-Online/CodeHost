@@ -539,7 +539,7 @@ export default function StatusPage() {
                 99.98%
               </div>
               <div className="text-[12px] font-medium text-emerald-600 mt-0.5">
-                Within 99.95% SLA target
+                99.95% target (best-effort on Free)
               </div>
             </div>
           </div>

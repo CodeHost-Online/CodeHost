@@ -203,10 +203,15 @@ export default function DocsPage() {
                   </p>
                 </StepCard>
 
-                <StepCard number="3" title="Upload your code">
+                <StepCard number="3" title="Deploy your code (3 ways)">
                   <p>
-                    On the project dashboard, use the <strong>&ldquo;Deploy Zip&rdquo;</strong> uploader in the Console tab. Select a <InlineCode>.zip</InlineCode> file of your project (max 50MB). Your code will be uploaded and the build process starts automatically.
+                    Inside your project Console, pick whichever workflow fits best:
                   </p>
+                  <ul className="mt-2 list-disc pl-5 space-y-1 text-sm text-slate-600">
+                    <li><strong>Starter Template:</strong> Choose a template in Step 1 of <InlineCode>/dashboard/new</InlineCode> to write files and deploy automatically.</li>
+                    <li><strong>GitHub Repo URL:</strong> Paste a public GitHub repository URL and branch to build and redeploy in one click.</li>
+                    <li><strong>ZIP Upload or AI / MCP:</strong> Upload a <InlineCode>.zip</InlineCode> archive (max 50MB) or copy your MCP prompt to let Claude, Cursor, or Antigravity deploy directly.</li>
+                  </ul>
                 </StepCard>
 
                 <StepCard number="4" title="Go live">
@@ -440,10 +445,13 @@ export default function DocsPage() {
                 <div className="w-10 h-10 rounded-xl bg-emerald-500/10 flex items-center justify-center">
                   <Database size={20} className="text-emerald-500" />
                 </div>
-                <h2 className="text-2xl font-black text-[#0A0B0F]">Managed Databases (Postgres & Redis)</h2>
+                <h2 className="text-2xl font-black text-[#0A0B0F]">Managed Databases (Coming Soon)</h2>
+              </div>
+              <div className="mb-4 p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 font-medium">
+                <strong>Coming Soon:</strong> 1-click managed PostgreSQL and Redis provisioning is on the roadmap. Today you can connect any external database (Neon, Supabase, MongoDB Atlas, Upstash) by setting <InlineCode>DATABASE_URL</InlineCode> or <InlineCode>REDIS_URL</InlineCode> in your project&apos;s Environment Variables.
               </div>
               <p className="text-slate-600 leading-relaxed mb-6">
-                CodeHost eliminates the hassle of manually provisioning database servers, configuring firewall ports, or running backups. Launch dedicated instances of PostgreSQL 16 and Redis 7 in seconds.
+                Planned managed database offerings will include dedicated PostgreSQL 16 and Redis 7 instances with ready-to-paste connection URLs:
               </p>
 
               <div className="space-y-4 mb-8">
@@ -497,13 +505,13 @@ export default function DocsPage() {
                 </div>
                 <div className="p-4 rounded-2xl border border-slate-100 bg-white">
                   <p className="text-[10px] font-black uppercase tracking-widest text-blue-600 mb-1">Phase 2</p>
-                  <h4 className="font-black text-slate-900 text-sm mb-1">Proxy Request Buffer</h4>
-                  <p className="text-xs text-slate-500">When traffic arrives, our reverse proxy holds the socket and spins up the container in ~280ms.</p>
+                  <h4 className="font-black text-slate-900 text-sm mb-1">1-Click Email Renewal</h4>
+                  <p className="text-xs text-slate-500">24 hours before pausing, we send a reminder email so you can extend your free server for another 7 days in one click.</p>
                 </div>
                 <div className="p-4 rounded-2xl border border-slate-100 bg-white">
                   <p className="text-[10px] font-black uppercase tracking-widest text-emerald-600 mb-1">Phase 3</p>
-                  <h4 className="font-black text-slate-900 text-sm mb-1">Zero Dropped Packets</h4>
-                  <p className="text-xs text-slate-500">HTTP 200 OK is returned seamlessly. Neither your user nor evaluator ever sees a failure.</p>
+                  <h4 className="font-black text-slate-900 text-sm mb-1">Always-On Option</h4>
+                  <p className="text-xs text-slate-500">Need 24/7 uninterrupted uptime with zero weekly renewals? Upgrade any project to Basic, Pro, or Business.</p>
                 </div>
               </div>
               <p className="text-xs text-slate-500">
@@ -1202,7 +1210,7 @@ app.listen(PORT, () => console.log(\`Server running on port \${PORT}\`));`}</Cod
                     </tr>
                     <tr className="border-b border-slate-50">
                       <td className="py-3 pr-4 font-semibold">Uptime Policy</td>
-                      <td className="py-3 pr-4">Sleep after 30m idle</td>
+                      <td className="py-3 pr-4">7-day renewable cycle</td>
                       <td className="py-3 pr-4">24/7 Always-On</td>
                       <td className="py-3 pr-4">24/7 Always-On</td>
                       <td className="py-3">24/7 Always-On</td>

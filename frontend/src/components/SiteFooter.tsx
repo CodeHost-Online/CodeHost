@@ -25,12 +25,13 @@ export function SiteFooter() {
               </li>
               <li>
                 <Link href="/#features" className="hover:text-blue-600 transition-colors">
-                  Automated CI/CD Pipelines
+                  GitHub &amp; ZIP Deployments
                 </Link>
               </li>
               <li>
-                <Link href="/#databases" className="hover:text-blue-600 transition-colors">
-                  Managed PostgreSQL &amp; Redis
+                <Link href="/#databases" className="hover:text-blue-600 transition-colors flex items-center space-x-1.5">
+                  <span>Managed PostgreSQL &amp; Redis</span>
+                  <span className="text-[9px] font-black uppercase px-1.5 py-0.2 bg-amber-100 text-amber-700 rounded-full">Soon</span>
                 </Link>
               </li>
               <li>
@@ -80,12 +81,12 @@ export function SiteFooter() {
               </li>
               <li>
                 <Link href="/dashboard/profile" className="hover:text-blue-600 transition-colors">
-                  API Keys &amp; Agent Tokens
+                  AI &amp; MCP Setup
                 </Link>
               </li>
               <li>
                 <Link href="/docs" className="hover:text-blue-600 transition-colors flex items-center space-x-1 text-blue-600 font-semibold">
-                  <span>REST API &amp; CLI Reference</span>
+                  <span>Docs &amp; MCP Reference</span>
                   <ArrowUpRight size={13} />
                 </Link>
               </li>
@@ -126,7 +127,7 @@ export function SiteFooter() {
               <li>
                 <Link href="/status" className="hover:text-emerald-600 transition-colors flex items-center space-x-1.5 font-bold">
                   <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                  <span>System Status: 99.98%</span>
+                  <span>Status: 99.98% Observed Uptime</span>
                 </Link>
               </li>
             </ul>

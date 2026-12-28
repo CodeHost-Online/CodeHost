@@ -213,10 +213,12 @@ export default function ProfilePage() {
             <p className="text-slate-500 font-medium text-sm">@{user?.username}</p>
 
             <div className="flex flex-wrap items-center justify-center md:justify-start gap-2 pt-1">
-              <span className="px-3 py-1 bg-slate-100 text-slate-600 text-[10px] font-black uppercase tracking-widest rounded-full flex items-center">
-                <Shield size={12} className="mr-1.5" />
-                {user?.role}
-              </span>
+              {user?.role === 'ADMIN' && (
+                <span className="px-3 py-1 bg-slate-100 text-slate-700 text-[10px] font-bold uppercase tracking-widest rounded-full flex items-center">
+                  <Shield size={12} className="mr-1.5" />
+                  Admin
+                </span>
+              )}
               {user?.emailVerified ? (
                 <span className="px-3 py-1 bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-black uppercase tracking-widest rounded-full flex items-center">
                   Email Verified
@@ -235,8 +237,8 @@ export default function ProfilePage() {
                 </div>
               )}
               {user?.tier && (
-                <span className="px-3 py-1 bg-blue-50 text-blue-600 text-[10px] font-black uppercase tracking-widest rounded-full border border-blue-100">
-                  {user.tier} Tier
+                <span className="px-3 py-1 bg-blue-50 text-blue-700 text-[10px] font-bold tracking-wide rounded-full border border-blue-100">
+                  {user.tier.charAt(0).toUpperCase() + user.tier.slice(1).toLowerCase()} Tier
                 </span>
               )}
               {isGoogleConnected && (
@@ -375,7 +377,9 @@ export default function ProfilePage() {
                 <label className="text-[10px] font-black uppercase tracking-widest text-slate-400 block mb-1">Server Limit</label>
                 <div className="p-4 bg-slate-50 rounded-2xl border border-slate-100 flex items-center space-x-3">
                   <Server size={16} className="text-slate-400 shrink-0" />
-                  <span className="text-sm font-bold text-slate-900">{user?.serverLimit || 1} Projects Max</span>
+                  <span className="text-sm font-bold text-slate-900">
+                    {user?.serverLimit || 1} {(user?.serverLimit || 1) === 1 ? 'Project' : 'Projects'} Max
+                  </span>
                 </div>
               </div>
               <div>

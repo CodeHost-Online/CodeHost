@@ -950,7 +950,7 @@ export default function ProjectDetail({ params: paramsPromise }: { params: Promi
           </div>
 
           {/* Attached Underline Tab Strip */}
-          <div className="px-4 sm:px-6 border-t border-slate-100 bg-slate-50/50 flex items-center space-x-1 overflow-x-auto scrollbar-none">
+          <div className="px-3 sm:px-5 border-t border-slate-100 bg-slate-50/50 flex items-center gap-0.5 overflow-x-auto scrollbar-none">
             {[
               { id: 'console', label: 'Console', icon: Terminal },
               { id: 'files', label: 'File Manager', icon: FileCode },
@@ -964,7 +964,7 @@ export default function ProjectDetail({ params: paramsPromise }: { params: Promi
                   key={tab.id}
                   type="button"
                   onClick={() => setActiveTab(tab.id as TabType)}
-                  className={`relative flex items-center space-x-2 px-3.5 sm:px-4 py-3 text-xs sm:text-[13px] font-semibold transition-colors whitespace-nowrap cursor-pointer shrink-0 border-b-2 ${
+                  className={`relative flex items-center space-x-1.5 px-2.5 sm:px-3 py-3 text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer shrink-0 border-b-2 ${
                     isTabActive
                       ? 'border-[#0052FF] text-[#0052FF]'
                       : 'border-transparent text-slate-500 hover:text-slate-900'
@@ -1086,10 +1086,17 @@ export default function ProjectDetail({ params: paramsPromise }: { params: Promi
 
         {/* Tab Content */}
         <div className="min-h-[500px]">
-          {activeTab === 'console' && (
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+          {activeTab === 'console' && (() => {
+            const isUndeployed =
+              deployments.length === 0 &&
+              !isRunning &&
+              project.status !== 'building' &&
+              project.status !== 'queued' &&
+              logs.length === 0;
+            return (
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
               {/* Console */}
-              <div className="lg:col-span-2 flex flex-col h-[560px] lg:h-[740px]">
+              <div className={`lg:col-span-2 flex flex-col ${isUndeployed ? 'order-2 lg:order-1 h-[340px]' : 'h-[560px] lg:h-[740px]'}`}>
                 <div className="bg-black rounded-3xl shadow-2xl border border-neutral-800 overflow-hidden flex flex-col flex-1 relative">
                   {/* Terminal Title Bar */}
                   <div className="px-5 py-3.5 bg-neutral-950 border-b border-neutral-800 flex items-center justify-between gap-2">
@@ -1247,7 +1254,7 @@ export default function ProjectDetail({ params: paramsPromise }: { params: Promi
               </div>
 
               {/* Side Panels */}
-              <div className="flex flex-col space-y-6">
+              <div className={`flex flex-col space-y-6 ${isUndeployed ? 'order-1 lg:order-2' : ''}`}>
                 {/* Deploy Panel */}
                 <div className="bg-white rounded-3xl border border-slate-200/90 p-6 shadow-xs">
                   <div className="flex items-center justify-between mb-4">
@@ -1446,7 +1453,8 @@ export default function ProjectDetail({ params: paramsPromise }: { params: Promi
                 </div>
               </div>
             </div>
-          )}
+            );
+          })()}
 
           {activeTab === 'files' && (
             <FileManager projectId={params.id} />
@@ -1792,7 +1800,7 @@ export default function ProjectDetail({ params: paramsPromise }: { params: Promi
                     <div className="flex flex-col md:flex-row gap-4">
                       <input
                         type="text"
-                        placeholder={(!project.tier || project.tier === 'free') ? 'Upgrade to Basic, Pro, or Business to attach a custom domain' : 'e.g., app.mywebsite.com'}
+                        placeholder={(!project.tier || project.tier === 'free') ? 'Upgrade to Basic+ for custom domains' : 'e.g., app.mywebsite.com'}
                         disabled={!project.tier || project.tier === 'free'}
                         className="flex-1 p-4 bg-slate-50 rounded-2xl border border-slate-100 font-bold text-slate-900 focus:outline-none focus:ring-0 focus:border-blue-600 transition-all disabled:opacity-60 disabled:cursor-not-allowed"
                         value={settings.customDomain}
@@ -2167,7 +2175,7 @@ export default function ProjectDetail({ params: paramsPromise }: { params: Promi
                           className="px-6 py-3 bg-red-600 text-white rounded-xl text-xs font-black uppercase tracking-widest shadow-sm hover:bg-red-500 transition-all flex items-center justify-center space-x-2 shrink-0 cursor-pointer"
                         >
                           <Trash2 size={16} />
-                          <span>Purge Server</span>
+                          <span>Delete Project</span>
                         </button>
                       )}
                     </div>

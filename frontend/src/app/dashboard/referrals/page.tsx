@@ -170,15 +170,16 @@ export default function ReferralsPage() {
               Share this link directly or embed it in social posts, docs, or community channels.
             </p>
 
-            <div className="flex flex-col sm:flex-row items-stretch gap-3 mb-6">
-              <div className="relative flex-1">
+            <div className="flex flex-col md:flex-row items-stretch gap-3 mb-6">
+              <div className="relative flex-1 min-w-0">
                 <input
                   type="text"
                   readOnly
                   value={stats?.referralUrl || ''}
-                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm font-mono text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500 select-all"
+                  className="w-full min-w-0 bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-3 text-xs sm:text-sm font-mono text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500 select-all"
                 />
               </div>
+              <div className="flex items-center gap-2 shrink-0">
               <button
                 onClick={handleCopyLink}
                 className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-[#0052FF] hover:bg-blue-700 text-white text-sm font-bold rounded-xl transition shadow-xs cursor-pointer active:scale-[0.98] shrink-0"
@@ -213,6 +214,7 @@ export default function ReferralsPage() {
                   </>
                 )}
               </button>
+              </div>
             </div>
 
             {/* Quick Share Buttons */}

@@ -5,10 +5,9 @@ import Script from 'next/script';
 import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
-import { fetchApi, getErrorMessage, notifyAuthStateChanged } from '@/lib/api';
+import { ApiError, fetchApi, getErrorMessage, notifyAuthStateChanged } from '@/lib/api';
 import { sanitizeRedirectPath } from '@/lib/utils';
 import OAuthButtons from '@/components/oauth-buttons';
-import { LogoWithText } from '@/components/Logo';
 import { Gift, CheckCircle2, Tag, ChevronDown, Eye, EyeOff, Loader2 } from 'lucide-react';
 
 function SignupForm() {
@@ -44,7 +43,14 @@ function SignupForm() {
   } | null>(null);
 
   const [error, setError] = useState('');
+  const [retryCountdown, setRetryCountdown] = useState<number>(0);
   const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    if (retryCountdown <= 0) return;
+    const t = setTimeout(() => setRetryCountdown((s) => Math.max(0, s - 1)), 1000);
+    return () => clearTimeout(t);
+  }, [retryCountdown]);
 
   useEffect(() => {
     if (typeof window !== 'undefined' && localStorage.getItem('token')) {
@@ -152,6 +158,9 @@ function SignupForm() {
       notifyAuthStateChanged();
       router.replace(nextDestination);
     } catch (err: unknown) {
+      if (err instanceof ApiError && err.status === 429 && err.retryAfterSeconds) {
+        setRetryCountdown(err.retryAfterSeconds);
+      }
       setError(getErrorMessage(err));
     } finally {
       setLoading(false);
@@ -206,11 +215,8 @@ function SignupForm() {
           </ul>
         </div>
 
-        <div className="lg:col-span-7 p-6 sm:p-7 lg:p-8 space-y-5">
+        <div className="lg:col-span-7 p-5 sm:p-6 lg:p-7 space-y-4">
         <div>
-          <div className="flex justify-center mb-3 lg:hidden">
-            <LogoWithText />
-          </div>
           <h2 className="text-center text-2xl sm:text-3xl font-black tracking-tight text-slate-900 leading-tight">
             Create your account
           </h2>
@@ -278,6 +284,11 @@ function SignupForm() {
           {error && (
             <div className="p-3 bg-red-50 text-red-600 rounded-xl text-xs text-center border border-red-200 font-medium">
               {error}
+              {retryCountdown > 0 && (
+                <span className="block mt-1 font-mono text-[11px] text-red-700">
+                  Try again in {Math.floor(retryCountdown / 60)}m {String(retryCountdown % 60).padStart(2, '0')}s
+                </span>
+              )}
             </div>
           )}
 
@@ -288,7 +299,7 @@ function SignupForm() {
                 type="text"
                 required
                 className="block w-full rounded-xl border border-slate-200 py-2 px-3.5 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 sm:text-sm"
-                placeholder="arshdev"
+                placeholder="alexdev"
                 value={username}
                 onChange={(e) => setUsername(e.target.value.toLowerCase())}
               />
@@ -299,7 +310,7 @@ function SignupForm() {
               <input
                 type="text"
                 className="block w-full rounded-xl border border-slate-200 py-2 px-3.5 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 sm:text-sm"
-                placeholder="Arsh Pathan"
+                placeholder="Alex Rivera"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
               />
@@ -442,7 +453,7 @@ function SignupForm() {
           <div className="pt-2">
             <button
               type="submit"
-              disabled={loading}
+              disabled={loading || retryCountdown > 0}
               className="group relative flex w-full items-center justify-center gap-2 rounded-xl bg-[#0052FF] hover:bg-blue-700 px-4 py-3 text-sm font-bold text-white shadow-xs disabled:opacity-50 transition-all cursor-pointer"
             >
               {loading && <Loader2 size={16} className="animate-spin" />}

@@ -16,11 +16,13 @@ export const API_URL = getApiUrl();
 
 export class ApiError extends Error {
   status?: number;
+  retryAfterSeconds?: number;
 
-  constructor(message: string, status?: number) {
+  constructor(message: string, status?: number, retryAfterSeconds?: number) {
     super(message);
     this.name = 'ApiError';
     this.status = status;
+    this.retryAfterSeconds = retryAfterSeconds;
   }
 }
 
@@ -142,13 +144,24 @@ export async function fetchApi(endpoint: string, options: RequestInit = {}) {
 
   if (!res.ok) {
     let errorMessage = 'Something went wrong';
+    let retryAfterSeconds: number | undefined;
+    const retryHeader = res.headers.get('Retry-After');
+    if (retryHeader) {
+      const parsedHeader = parseInt(retryHeader, 10);
+      if (!Number.isNaN(parsedHeader) && parsedHeader > 0) {
+        retryAfterSeconds = parsedHeader;
+      }
+    }
     try {
-      const errorData = (await res.json()) as { error?: string };
+      const errorData = (await res.json()) as { error?: string; retryAfterSeconds?: number };
       errorMessage = errorData.error || errorMessage;
+      if (typeof errorData.retryAfterSeconds === 'number' && errorData.retryAfterSeconds > 0) {
+        retryAfterSeconds = Math.ceil(errorData.retryAfterSeconds);
+      }
     } catch {
       // Not JSON
     }
-    throw new ApiError(errorMessage, res.status);
+    throw new ApiError(errorMessage, res.status, retryAfterSeconds);
   }
 
   return res.json();

@@ -50,7 +50,7 @@ All authenticated endpoints require `Authorization: Bearer <JWT_TOKEN>`.
 - `POST /auth/login` — Body: `{ identifier, password }` -> `{ accessToken, refreshToken, user }`
 - `POST /auth/refresh` — Body: `{ refreshToken }` -> Rotates session tokens (`accessToken`, `refreshToken`).
 - `GET /auth/me` — Returns current authenticated user profile and `serverLimit`.
-- `POST /auth/mcp-token` — Issues a 30-day JWT for headless MCP AI agent clients.
+- `POST /auth/mcp-token` — Issues a 90-day JWT for headless MCP AI agent clients.
 - `POST /auth/change-password` — Body: `{ currentPassword?, newPassword }` -> Updates password, increments `tokenVersion`, and returns fresh tokens.
 - `POST /auth/logout` — Revokes active JWT `jti` and deletes the refresh session.
 - `GET /projects` — List projects belonging to the user.

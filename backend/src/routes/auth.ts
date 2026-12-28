@@ -2,7 +2,7 @@ import { Router } from 'express';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import crypto from 'crypto';
-import rateLimit from 'express-rate-limit';
+import rateLimit, { ipKeyGenerator } from 'express-rate-limit';
 import { prisma } from '@codehost/database';
 import { redis } from '@codehost/redis';
 import { env } from '@codehost/config';
@@ -39,11 +39,34 @@ import {
 const router = Router();
 const DUMMY_BCRYPT_HASH = bcrypt.hashSync('codehost_timing_pad_secret_value', 10);
 
-// Rate limiting for auth endpoints
+// Rate limiting for auth endpoints (keyed by IP + identifier so shared campus/hackathon networks aren't locked out)
 const authLimiter = rateLimit({
   windowMs: 15 * 60 * 1000, // 15 minutes
-  max: 15,
-  message: { error: 'Too many requests, please try again later.' },
+  max: 45,
+  standardHeaders: true,
+  legacyHeaders: false,
+  keyGenerator: (req) => {
+    const ip = ipKeyGenerator(req.ip || 'unknown');
+    const rawId = typeof req.body?.identifier === 'string'
+      ? req.body.identifier
+      : typeof req.body?.email === 'string'
+        ? req.body.email
+        : '';
+    const normId = rawId.trim().toLowerCase().slice(0, 120);
+    return normId ? `${ip}:${normId}` : ip;
+  },
+  handler: (req, res, _next, options) => {
+    const resetTime = (req as { rateLimit?: { resetTime?: Date } }).rateLimit?.resetTime;
+    const retryAfterSeconds = resetTime
+      ? Math.max(1, Math.ceil((resetTime.getTime() - Date.now()) / 1000))
+      : Math.ceil(options.windowMs / 1000);
+    const waitMins = Math.max(1, Math.ceil(retryAfterSeconds / 60));
+    res.setHeader('Retry-After', String(retryAfterSeconds));
+    res.status(options.statusCode).json({
+      error: `Too many requests. Please wait about ${waitMins} minute${waitMins === 1 ? '' : 's'} and try again.`,
+      retryAfterSeconds,
+    });
+  },
 });
 
 const tokenLimiter = rateLimit({
@@ -306,7 +329,14 @@ router.post('/login', authLimiter, async (req, res) => {
       const attempts = await redis.incr(acctKey);
       if (attempts === 1) await redis.expire(acctKey, 900);
       if (attempts > 20) {
-        return res.status(429).json({ error: 'Too many login attempts for this account. Please try again later.' });
+        const ttl = await redis.ttl(acctKey).catch(() => 900);
+        const retryAfterSeconds = ttl > 0 ? ttl : 900;
+        const waitMins = Math.max(1, Math.ceil(retryAfterSeconds / 60));
+        res.setHeader('Retry-After', String(retryAfterSeconds));
+        return res.status(429).json({
+          error: `Too many login attempts for this account. Please wait about ${waitMins} minute${waitMins === 1 ? '' : 's'} and try again.`,
+          retryAfterSeconds,
+        });
       }
     } catch {
       // Fallback safely if Redis is unavailable

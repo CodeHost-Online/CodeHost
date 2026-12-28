@@ -52,24 +52,24 @@ export default function OverviewMetricsBar({
   if (failedCount > 0) statusParts.push(`${failedCount} failed`);
   const activeSubtext =
     projects.length === 0
-      ? 'No servers deployed yet'
+      ? `${serverLimit} free slot${serverLimit === 1 ? '' : 's'} ready`
       : statusParts.length > 0
       ? statusParts.join(' · ')
-      : 'All servers healthy';
+      : 'All projects healthy';
 
   const formattedCpus = Number.isInteger(totalCpus) ? `${totalCpus}` : totalCpus.toFixed(1);
 
   return (
     <div className="bg-white rounded-2xl border border-slate-200/85 overflow-hidden shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
       <div className="grid grid-cols-2 lg:grid-cols-4">
-        {/* 1. Active Servers */}
-        <div className="p-4 sm:p-5 border-b border-r border-slate-200/80 lg:border-b-0 flex flex-col justify-between">
+        {/* 1. Active Projects */}
+        <div className="p-4 sm:p-5 border-b border-r border-slate-200/80 lg:border-b-0 flex flex-col justify-between min-w-0">
           <div className="flex items-center justify-between gap-2">
-            <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-              Active Servers
+            <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400 truncate">
+              Active Projects
             </span>
             {onlineCount > 0 && (
-              <span className="inline-flex items-center space-x-1 text-[10px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200/80 px-1.5 py-0.5 rounded-md">
+              <span className="inline-flex items-center space-x-1 text-[10px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200/80 px-1.5 py-0.5 rounded-md shrink-0">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                 <span>Live</span>
               </span>
@@ -80,17 +80,17 @@ export default function OverviewMetricsBar({
               {onlineCount}
             </span>
             <span className="text-xs font-mono font-medium text-slate-400 tabular-nums">
-              / {projects.length}
+              / {projects.length === 0 ? serverLimit : projects.length}
             </span>
           </div>
           <p className="mt-1.5 text-[11px] text-slate-500 truncate">{activeSubtext}</p>
         </div>
 
-        {/* 2. Server Slots */}
-        <div className="p-4 sm:p-5 border-b border-slate-200/80 lg:border-b-0 lg:border-r flex flex-col justify-between">
+        {/* 2. Project Slots */}
+        <div className="p-4 sm:p-5 border-b border-slate-200/80 lg:border-b-0 lg:border-r flex flex-col justify-between min-w-0">
           <div className="flex items-center justify-between gap-2">
-            <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-              Server Slots
+            <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400 truncate">
+              Project Slots
             </span>
             {isLimitReached ? (
               <span className="text-[10px] font-semibold text-amber-700 bg-amber-50 border border-amber-200/80 px-1.5 py-0.5 rounded-md">
@@ -159,34 +159,34 @@ export default function OverviewMetricsBar({
         </div>
 
         {/* 3. Allocated Compute */}
-        <div className="p-4 sm:p-5 border-r border-slate-200/80 flex flex-col justify-between">
-          <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-            Allocated Compute
+        <div className="p-4 sm:p-5 border-r border-slate-200/80 flex flex-col justify-between min-w-0">
+          <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400 truncate">
+            Compute
           </span>
-          <div className="mt-2 flex items-baseline space-x-1.5 truncate">
-            <span className="text-lg sm:text-xl font-bold text-[#0A0B0F] tracking-tight font-mono tabular-nums truncate">
+          <div className="mt-2 flex items-baseline gap-1.5 flex-wrap">
+            <span className="text-base sm:text-lg font-bold text-[#0A0B0F] tracking-tight font-mono tabular-nums whitespace-nowrap">
               {projects.length === 0 ? '0 vCPU' : `${formattedCpus} vCPU`}
             </span>
             <span className="text-slate-300 font-mono">·</span>
-            <span className="text-sm sm:text-base font-semibold text-slate-700 font-mono tabular-nums">
+            <span className="text-sm font-semibold text-slate-700 font-mono tabular-nums whitespace-nowrap">
               {projects.length === 0 ? '0 MB' : formatRamMb(totalRamMb)}
             </span>
           </div>
-          <p className="mt-1.5 text-[11px] text-slate-500 truncate font-mono">
-            {totalStorageGb} GB NVMe across {projects.length} {projects.length === 1 ? 'server' : 'servers'}
+          <p className="mt-1.5 text-[11px] text-slate-500 font-mono truncate">
+            {totalStorageGb} GB NVMe · {projects.length} {projects.length === 1 ? 'project' : 'projects'}
           </p>
         </div>
 
         {/* 4. Compute Credits */}
-        <div className="p-4 sm:p-5 flex flex-col justify-between">
+        <div className="p-4 sm:p-5 flex flex-col justify-between min-w-0">
           <div className="flex items-center justify-between gap-2">
-            <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-              Compute Credits
+            <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400 truncate">
+              Credits
             </span>
             <button
               type="button"
               onClick={onOpenTopUp}
-              className="text-[11px] font-semibold text-[#0052FF] hover:text-blue-700 transition-colors cursor-pointer"
+              className="text-[11px] font-semibold text-[#0052FF] hover:text-blue-700 transition-colors cursor-pointer whitespace-nowrap shrink-0"
             >
               + Top up
             </button>

@@ -62,10 +62,17 @@ export default function McpSetupCard({
     }
   };
 
-  const previewText = buildGeneralizedAgentPrompt(
-    mcpToken || 'YOUR_90_DAY_MCP_TOKEN',
-    { projectId, projectName }
-  );
+  const handleTogglePreview = async () => {
+    const opening = !showPreview;
+    setShowPreview(opening);
+    if (opening && !mcpToken && !generating) {
+      await mintOrReuseToken(false);
+    }
+  };
+
+  const previewText = mcpToken
+    ? buildGeneralizedAgentPrompt(mcpToken, { projectId, projectName })
+    : '';
 
   return (
     <div
@@ -158,8 +165,9 @@ export default function McpSetupCard({
         <div className="flex flex-wrap items-center justify-between gap-2">
           <button
             type="button"
-            onClick={() => setShowPreview((v) => !v)}
-            className="inline-flex items-center space-x-1.5 text-xs font-bold text-slate-500 hover:text-slate-800 cursor-pointer"
+            onClick={() => void handleTogglePreview()}
+            disabled={generating}
+            className="inline-flex items-center space-x-1.5 text-xs font-bold text-slate-500 hover:text-slate-800 cursor-pointer disabled:opacity-50"
           >
             {showPreview ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
             <span>{showPreview ? 'Hide prompt' : 'Preview prompt'}</span>
@@ -179,9 +187,16 @@ export default function McpSetupCard({
         </div>
 
         {showPreview && (
-          <pre className="mt-2 p-4 max-h-64 overflow-y-auto rounded-2xl bg-black text-neutral-200 font-mono text-[11px] leading-relaxed overflow-x-auto whitespace-pre-wrap border border-neutral-800">
-            {previewText}
-          </pre>
+          mcpToken ? (
+            <pre className="mt-2 p-4 max-h-64 overflow-y-auto rounded-2xl bg-black text-neutral-200 font-mono text-[11px] leading-relaxed overflow-x-auto whitespace-pre-wrap border border-neutral-800">
+              {previewText}
+            </pre>
+          ) : (
+            <div className="mt-2 p-4 rounded-2xl bg-slate-50 border border-slate-200 text-xs font-medium text-slate-600 flex items-center space-x-2">
+              <Loader2 size={14} className="animate-spin text-[#0052FF]" />
+              <span>Preparing your personal 90-day MCP token...</span>
+            </div>
+          )
         )}
       </div>
     </div>

@@ -146,8 +146,8 @@ export default function PanelLayout({
   };
 
   const workspaceNavItems: NavItem[] = [
-    { name: 'Servers', icon: Server, href: '/dashboard' },
-    { name: 'New Server', icon: Plus, href: '/dashboard/new' },
+    { name: 'Projects', icon: Server, href: '/dashboard' },
+    { name: 'New Project', icon: Plus, href: '/dashboard/new' },
   ];
 
   const accountNavItems: NavItem[] = [
@@ -499,7 +499,7 @@ export default function PanelLayout({
               </Link>
               <ChevronRight size={12} className="text-slate-300 shrink-0" />
               <span className="text-[#0A0B0F] font-semibold tracking-tight truncate max-w-[160px] sm:max-w-none">
-                {!projectName || projectName.toLowerCase() === 'console' ? 'Servers' : projectName}
+                {!projectName || projectName.toLowerCase() === 'console' ? 'Projects' : projectName}
               </span>
             </div>
           </div>
@@ -561,7 +561,7 @@ export default function PanelLayout({
       {/* Mobile Bottom Navigation Bar */}
       <nav className="md:hidden fixed bottom-0 left-0 right-0 z-30 bg-white/95 backdrop-blur-md border-t border-slate-200/90 px-2 py-1.5 flex items-center justify-around pb-[max(0.6rem,env(safe-area-inset-bottom))]">
         {[
-          { name: 'Servers', icon: Server, href: '/dashboard' },
+          { name: 'Projects', icon: Server, href: '/dashboard' },
           { name: 'New', icon: Plus, href: '/dashboard/new' },
           { name: 'Billing', icon: CreditCard, href: '/dashboard/billing' },
           { name: 'Refer', icon: Gift, href: '/dashboard/referrals', badge: '+50' },

@@ -20,15 +20,20 @@ export default function TrustpilotReviewPrompt({ userKey }: TrustpilotReviewProm
 
     const storageKey = `codehost_tp_prompted_v1_${userKey}`;
     try {
-      if (localStorage.getItem(storageKey) === '1') {
+      if (!localStorage.getItem('token') || localStorage.getItem(storageKey) === '1') {
         return;
       }
     } catch {
-      // ignore storage errors
+      return;
     }
 
     let cancelled = false;
     const timer = setTimeout(() => {
+      try {
+        if (!localStorage.getItem('token')) return;
+      } catch {
+        return;
+      }
       void fetchApi('/auth/trustpilot-prompt')
         .then((res) => {
           if (cancelled) return;

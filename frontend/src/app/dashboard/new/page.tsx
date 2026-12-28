@@ -1,9 +1,11 @@
 "use client";
 
-import { useState, useEffect, useMemo } from 'react';
-import { useRouter } from 'next/navigation';
+import { Suspense, useState, useEffect, useMemo } from 'react';
+import { useRouter, useSearchParams } from 'next/navigation';
+import Link from 'next/link';
 import { fetchApi, getErrorMessage, getErrorStatus, clearClientAuth } from '@/lib/api';
 import { useCachedWalletBalance } from '@/lib/client-hooks';
+import { STARTER_TEMPLATES_MAP } from '@/lib/starter-templates';
 import PanelLayout from '@/components/PanelLayout';
 import CreditTopUpModal from '@/components/CreditTopUpModal';
 import {
@@ -65,13 +67,18 @@ function getNameValidationError(raw: string): string | null {
   return null;
 }
 
-export default function NewProject() {
+function NewProjectContent() {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const templateParam = (searchParams.get('template') || '').toLowerCase();
+  const initialTemplateId = templateParam && STARTER_TEMPLATES_MAP[templateParam] ? templateParam : 'blank';
 
   const [step, setStep] = useState(1);
   const [name, setName] = useState('');
   const [tier, setTier] = useState('free');
+  const [selectedTemplateId, setSelectedTemplateId] = useState<string>(initialTemplateId);
   const [loading, setLoading] = useState(false);
+  const [progressLabel, setProgressLabel] = useState('');
   const [error, setError] = useState('');
   const [user, setUser] = useState<WizardUser | null>(null);
   const [tiers, setTiers] = useState<TierInfo[]>([]);
@@ -157,9 +164,11 @@ export default function NewProject() {
     }
 
     setLoading(true);
+    setProgressLabel('Creating project...');
     setError('');
 
     const targetTier = typeof overrideTier === 'string' ? overrideTier : (tier || 'free');
+    const chosenTemplate = selectedTemplateId !== 'blank' ? STARTER_TEMPLATES_MAP[selectedTemplateId] : undefined;
 
     try {
       const data = await fetchApi('/projects', {
@@ -168,10 +177,29 @@ export default function NewProject() {
       });
 
       const projectId = data.project.id as string;
+      if (chosenTemplate && chosenTemplate.files.length > 0) {
+        try {
+          setProgressLabel(`Writing ${chosenTemplate.name} files...`);
+          for (const file of chosenTemplate.files) {
+            await fetchApi(`/files/${projectId}`, {
+              method: 'POST',
+              body: JSON.stringify({ filePath: file.path, content: file.content }),
+            });
+          }
+          setProgressLabel('Starting deployment...');
+          await fetchApi(`/files/${projectId}/deploy`, { method: 'POST' });
+          router.push(`/dashboard/project/${projectId}`);
+          return;
+        } catch {
+          router.push(`/dashboard/project/${projectId}?deployWarning=1`);
+          return;
+        }
+      }
       router.push(`/dashboard/project/${projectId}`);
     } catch (err: unknown) {
       setError(getErrorMessage(err));
       setLoading(false);
+      setProgressLabel('');
     }
   };
 
@@ -324,23 +352,82 @@ export default function NewProject() {
               )}
             </div>
 
+            {/* Starter Templates Picker */}
+            <div className="max-w-3xl mx-auto space-y-3 pt-1">
+              <div className="flex items-center justify-between px-1">
+                <label className="block text-xs font-black uppercase tracking-widest text-slate-500">
+                  Start From
+                </label>
+                <span className="text-[11px] font-medium text-slate-400">
+                  Templates deploy working code automatically
+                </span>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+                <button
+                  type="button"
+                  onClick={() => setSelectedTemplateId('blank')}
+                  className={`p-3.5 rounded-2xl border text-left transition-all cursor-pointer ${
+                    selectedTemplateId === 'blank'
+                      ? 'border-[#0052FF] bg-blue-50/50 ring-1 ring-[#0052FF]/20'
+                      : 'border-slate-200 bg-slate-50/40 hover:bg-white hover:border-slate-300'
+                  }`}
+                >
+                  <div className="flex items-center justify-between gap-2 mb-1">
+                    <span className="text-[10px] font-mono font-bold uppercase text-slate-500">Custom Code</span>
+                    {selectedTemplateId === 'blank' && <Check size={14} className="text-[#0052FF]" />}
+                  </div>
+                  <p className="text-xs font-bold text-slate-900">Blank Project</p>
+                  <p className="text-[11px] text-slate-500 mt-0.5 line-clamp-2">Upload a ZIP, import GitHub, or push via AI / MCP.</p>
+                </button>
+                {Object.values(STARTER_TEMPLATES_MAP).map((tpl) => {
+                  const active = selectedTemplateId === tpl.id;
+                  return (
+                    <button
+                      key={tpl.id}
+                      type="button"
+                      onClick={() => setSelectedTemplateId(tpl.id)}
+                      className={`p-3.5 rounded-2xl border text-left transition-all cursor-pointer ${
+                        active
+                          ? 'border-[#0052FF] bg-blue-50/50 ring-1 ring-[#0052FF]/20'
+                          : 'border-slate-200 bg-slate-50/40 hover:bg-white hover:border-slate-300'
+                      }`}
+                    >
+                      <div className="flex items-center justify-between gap-2 mb-1">
+                        <span className="text-[10px] font-mono font-bold uppercase text-slate-500 truncate">{tpl.tag}</span>
+                        {active && <Check size={14} className="text-[#0052FF] shrink-0" />}
+                      </div>
+                      <p className="text-xs font-bold text-slate-900 truncate">{tpl.name}</p>
+                      <p className="text-[11px] text-slate-500 mt-0.5 line-clamp-2">{tpl.description}</p>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
             {/* Action Buttons */}
             <div className="max-w-md mx-auto space-y-3 pt-2">
+              {isLimitReached && (
+                <div className="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 font-medium text-center">
+                  You&apos;ve used <strong>{projectCount} / {serverLimit}</strong> project slots. Delete an existing project or{' '}
+                  <Link href="/dashboard/billing" className="font-bold underline hover:no-underline">upgrade / unlock a slot</Link> to create another.
+                </div>
+              )}
+
               <button
                 type="button"
                 onClick={() => handleCreate('free')}
                 disabled={loading || !isNameValid || isLimitReached}
-                className="w-full rounded-2xl bg-[#0052FF] hover:bg-blue-700 text-white px-6 py-4 text-sm font-black uppercase tracking-wider shadow-sm disabled:opacity-40 disabled:cursor-not-allowed transition-all flex items-center justify-center space-x-2 cursor-pointer"
+                className="w-full rounded-2xl bg-[#0052FF] hover:bg-blue-700 text-white px-6 py-4 text-sm font-bold shadow-sm disabled:opacity-40 disabled:cursor-not-allowed transition-all flex items-center justify-center space-x-2 cursor-pointer"
               >
                 {loading ? (
                   <>
                     <Loader2 className="animate-spin" size={18} />
-                    <span>Creating Project...</span>
+                    <span>{progressLabel || 'Creating Project...'}</span>
                   </>
                 ) : (
                   <>
                     <Zap size={17} className="fill-current text-white" />
-                    <span>Create Free Project</span>
+                    <span>{selectedTemplateId === 'blank' ? 'Create Free Project' : 'Create & Deploy Template'}</span>
                   </>
                 )}
               </button>
@@ -349,14 +436,14 @@ export default function NewProject() {
                 type="button"
                 onClick={() => { setError(''); setStep(2); }}
                 disabled={loading || !isNameValid || isLimitReached}
-                className="w-full rounded-2xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 px-6 py-3.5 text-xs font-black uppercase tracking-wider disabled:opacity-40 disabled:cursor-not-allowed transition-all flex items-center justify-center space-x-2 cursor-pointer"
+                className="w-full rounded-2xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 px-6 py-3.5 text-xs font-bold disabled:opacity-40 disabled:cursor-not-allowed transition-all flex items-center justify-center space-x-2 cursor-pointer"
               >
                 <span>Customize Plan &amp; 24/7 Uptime</span>
                 <ArrowRight size={14} />
               </button>
 
               <p className="text-[11px] text-center text-slate-400 font-medium">
-                Free tier includes 128MB RAM, 0.5 vCPU, and free HTTPS (sleeps after 30m idle).
+                Free tier includes 128MB RAM, 0.5 vCPU, free HTTPS &amp; a 7-day renewable active cycle (24h email reminder before pausing).
               </p>
             </div>
           </div>
@@ -421,7 +508,7 @@ export default function NewProject() {
                         )}
                         <h3 className="text-lg font-black text-slate-900 mb-0.5">{t.label}</h3>
                         <p className="text-[11px] font-medium text-slate-500 mb-3">
-                          {t.creditsPerMonth === 0 ? 'Sleeps after 30m idle' : '24/7 always-on + custom domain'}
+                          {t.creditsPerMonth === 0 ? '7-day renewable cycle' : '24/7 always-on + custom domain'}
                         </p>
                         <div className="text-2xl font-black text-slate-900 mb-4">
                           {t.creditsPerMonth === 0 ? (
@@ -525,5 +612,17 @@ export default function NewProject() {
         initialCredits={topUpCredits}
       />
     </PanelLayout>
+  );
+}
+
+export default function NewProject() {
+  return (
+    <Suspense fallback={
+      <div className="min-h-screen bg-[#FAFAFA] flex items-center justify-center">
+        <Loader2 className="h-7 w-7 animate-spin text-[#0052FF]" />
+      </div>
+    }>
+      <NewProjectContent />
+    </Suspense>
   );
 }

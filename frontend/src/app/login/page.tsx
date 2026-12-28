@@ -4,10 +4,9 @@ import { Suspense, useState, useEffect } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
-import { fetchApi, getErrorMessage, notifyAuthStateChanged } from '@/lib/api';
+import { ApiError, fetchApi, getErrorMessage, notifyAuthStateChanged } from '@/lib/api';
 import { sanitizeRedirectPath } from '@/lib/utils';
 import OAuthButtons from '@/components/oauth-buttons';
-import { LogoWithText } from '@/components/Logo';
 import { Loader2, ArrowLeft, Eye, EyeOff, CheckCircle2 } from 'lucide-react';
 
 function LoginForm() {
@@ -24,8 +23,15 @@ function LoginForm() {
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState(oauthError ? 'OAuth sign-in failed. Please try again.' : '');
+  const [retryCountdown, setRetryCountdown] = useState<number>(0);
   const [notice, setNotice] = useState('');
   const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    if (retryCountdown <= 0) return;
+    const t = setTimeout(() => setRetryCountdown((s) => Math.max(0, s - 1)), 1000);
+    return () => clearTimeout(t);
+  }, [retryCountdown]);
 
   const [mode, setMode] = useState<'login' | 'forgot' | 'reset'>(resetTokenParam ? 'reset' : 'login');
   const [forgotEmail, setForgotEmail] = useState('');
@@ -62,6 +68,9 @@ function LoginForm() {
       notifyAuthStateChanged();
       router.replace(nextDestination);
     } catch (err: unknown) {
+      if (err instanceof ApiError && err.status === 429 && err.retryAfterSeconds) {
+        setRetryCountdown(err.retryAfterSeconds);
+      }
       setError(getErrorMessage(err));
     } finally {
       setLoading(false);
@@ -162,12 +171,9 @@ function LoginForm() {
           </ul>
         </div>
 
-        <div className="lg:col-span-7 p-6 sm:p-8 lg:p-10 space-y-7">
+        <div className="lg:col-span-7 p-6 sm:p-8 space-y-5">
         <div>
-          <div className="flex justify-center mb-5">
-            <LogoWithText />
-          </div>
-          <h2 className="text-center text-3xl font-black tracking-tight text-slate-900">
+          <h2 className="text-center text-2xl sm:text-3xl font-black tracking-tight text-slate-900">
             {mode === 'forgot'
               ? 'Reset your password'
               : mode === 'reset'
@@ -208,6 +214,11 @@ function LoginForm() {
         {error && (
           <div className="p-3.5 bg-red-50 text-red-600 rounded-xl text-sm text-center border border-red-200 font-medium">
             {error}
+            {retryCountdown > 0 && (
+              <span className="block mt-1 font-mono text-xs text-red-700">
+                Try again in {Math.floor(retryCountdown / 60)}m {String(retryCountdown % 60).padStart(2, '0')}s
+              </span>
+            )}
           </div>
         )}
 
@@ -265,7 +276,7 @@ function LoginForm() {
               <div>
                 <button
                   type="submit"
-                  disabled={loading}
+                  disabled={loading || retryCountdown > 0}
                   className="group relative flex w-full items-center justify-center gap-2 rounded-xl bg-[#0052FF] hover:bg-blue-700 px-4 py-3 text-sm font-bold text-white shadow-xs disabled:opacity-50 transition cursor-pointer"
                 >
                   {loading && <Loader2 size={16} className="animate-spin" />}

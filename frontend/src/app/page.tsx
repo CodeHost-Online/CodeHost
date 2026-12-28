@@ -513,20 +513,55 @@ export default function Home() {
       ".footer-content",
     ];
 
-    const viewportThreshold = window.innerHeight + 90;
+    const allObserved: HTMLElement[] = [];
+    const revealAll = () => {
+      for (const el of allObserved) {
+        el.classList.add("ch-reveal-in");
+        observer.unobserve(el);
+      }
+    };
+
+    const revealUpToHash = () => {
+      const hash = window.location.hash;
+      if (!hash) return;
+      const target = root.querySelector<HTMLElement>(hash);
+      if (!target) {
+        revealAll();
+        return;
+      }
+      const targetBottom = target.getBoundingClientRect().bottom + 240;
+      for (const el of allObserved) {
+        if (el.getBoundingClientRect().top <= targetBottom || target.contains(el)) {
+          el.classList.add("ch-reveal-in");
+          observer.unobserve(el);
+        }
+      }
+    };
+
+    const hasHash = Boolean(window.location.hash);
+    const viewportThreshold = window.innerHeight + 160;
     for (const selector of revealGroups) {
       const nodes = root.querySelectorAll<HTMLElement>(selector);
       nodes.forEach((el, idx) => {
-        if (el.getBoundingClientRect().top <= viewportThreshold) {
+        if (hasHash || el.getBoundingClientRect().top <= viewportThreshold) {
+          el.classList.add("ch-reveal-in");
           return;
         }
-        el.style.setProperty("--ch-delay", `${Math.min(idx * 40, 160)}ms`);
+        el.style.setProperty("--ch-delay", `${Math.min(idx * 35, 140)}ms`);
         el.classList.add("ch-reveal");
+        allObserved.push(el);
         observer.observe(el);
       });
     }
 
+    const onHashChange = () => revealUpToHash();
+    window.addEventListener("hashchange", onHashChange);
+    // Safety fallback so no section can ever remain stuck invisible
+    const safetyTimer = window.setTimeout(revealAll, 900);
+
     return () => {
+      window.clearTimeout(safetyTimer);
+      window.removeEventListener("hashchange", onHashChange);
       observer.disconnect();
       cleanupScrollFallback?.();
     };
@@ -600,6 +635,16 @@ export default function Home() {
                 )}
               </button>
             </div>
+            {copiedPromptSource === 'hero' && (
+              <div className="mt-3 w-full max-w-xl rounded-xl border border-emerald-200 bg-emerald-50/90 px-3.5 py-2.5 text-left text-xs text-emerald-900 flex items-center justify-between gap-2">
+                <span>
+                  <strong>Prompt copied!</strong> Paste it into <strong>Cursor, Claude Code, Antigravity,</strong> or ChatGPT to connect CodeHost MCP.
+                </span>
+                <Link href="/dashboard/profile" className="shrink-0 font-bold text-emerald-700 underline hover:no-underline">
+                  Get Token
+                </Link>
+              </div>
+            )}
           </div>
 
           <div className="hero-visual lg:col-span-6 flex items-center justify-center">
@@ -630,7 +675,7 @@ export default function Home() {
           </div>
           <div className="gsap-metric">
             <p className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">99.98%</p>
-            <p className="text-[11px] font-bold text-slate-500 uppercase tracking-widest mt-1.5">Uptime SLA</p>
+            <p className="text-[11px] font-bold text-slate-500 uppercase tracking-widest mt-1.5">Observed Uptime</p>
           </div>
           <div className="gsap-metric">
             <p className="text-3xl sm:text-4xl font-black text-emerald-600 tracking-tight">0 Lines</p>
@@ -908,17 +953,17 @@ export default function Home() {
         </div>
 
         <div className="gsap-bento-grid grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6">
-          {/* Card 1: Automated CI/CD Pipeline */}
+          {/* Card 1: GitHub Import & Redeploys */}
           <div className="lg:col-span-7 bg-white rounded-3xl border border-slate-200/90 p-6 sm:p-8 flex flex-col justify-between shadow-xs hover:border-slate-300 transition-colors">
             <div>
               <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-blue-600">
-                01 &middot; CI/CD Pipeline
+                01 &middot; GitHub &amp; ZIP Deploys
               </span>
               <h3 className="text-xl sm:text-2xl font-black text-[#0A0B0F] tracking-tight mt-2">
-                Push to GitHub. Live in seconds.
+                Import from GitHub. Live in seconds.
               </h3>
               <p className="text-sm text-slate-500 font-medium mt-2 leading-relaxed">
-                Every push to <code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded text-slate-700">main</code> builds in an isolated sandbox and swaps traffic with zero downtime.
+                Paste any GitHub repo URL &amp; branch (or upload a ZIP) to build in an isolated container and swap traffic live. <span className="text-slate-400">(Auto push webhooks coming soon.)</span>
               </p>
             </div>
 
@@ -1020,17 +1065,22 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Card 3: Instant Managed Databases */}
+          {/* Card 3: Databases (External Today, Managed Coming Soon) */}
           <div id="databases" className="lg:col-span-5 bg-white rounded-3xl border border-slate-200/90 p-6 sm:p-8 flex flex-col justify-between shadow-xs hover:border-slate-300 transition-colors scroll-mt-24">
             <div>
-              <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-emerald-600">
-                03 &middot; Databases
-              </span>
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-emerald-600">
+                  03 &middot; Databases
+                </span>
+                <span className="px-2 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-700 font-mono text-[9px] font-bold uppercase tracking-wider">
+                  Managed Soon
+                </span>
+              </div>
               <h3 className="text-xl sm:text-2xl font-black text-[#0A0B0F] tracking-tight mt-2">
-                Postgres &amp; Redis in one click.
+                Connect any DB today.
               </h3>
               <p className="text-sm text-slate-500 font-medium mt-2 leading-relaxed">
-                Provision dedicated instances with persistent NVMe storage and ready-to-paste connection URLs.
+                Plug in any external Neon, Supabase, or Atlas URL via environment variables today. 1-click managed Postgres &amp; Redis are coming soon.
               </p>
             </div>
 
@@ -1039,8 +1089,8 @@ export default function Home() {
                 <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 flex flex-col justify-between gap-2">
                   <div className="flex items-center justify-between">
                     <PostgresIcon size={22} />
-                    <span className="px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 font-mono text-[9px] font-bold uppercase">
-                      Online
+                    <span className="px-2 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-700 font-mono text-[9px] font-bold uppercase">
+                      Soon
                     </span>
                   </div>
                   <span className="text-xs font-black text-slate-900">PostgreSQL 16</span>
@@ -1049,8 +1099,8 @@ export default function Home() {
                 <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 flex flex-col justify-between gap-2">
                   <div className="flex items-center justify-between">
                     <RedisIcon size={22} />
-                    <span className="px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 font-mono text-[9px] font-bold uppercase">
-                      Online
+                    <span className="px-2 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-700 font-mono text-[9px] font-bold uppercase">
+                      Soon
                     </span>
                   </div>
                   <span className="text-xs font-black text-slate-900">Redis 7</span>
@@ -1060,10 +1110,10 @@ export default function Home() {
               <div className="bg-slate-50 border border-slate-200/80 rounded-xl px-3.5 py-2.5 space-y-1">
                 <div className="flex items-center justify-between text-[10px] font-bold text-slate-500 uppercase tracking-wider">
                   <span>DATABASE_URL</span>
-                  <span className="text-emerald-600">TLS 1.3 &middot; Daily Backups</span>
+                  <span className="text-emerald-600">External DBs Supported</span>
                 </div>
                 <div className="font-mono text-[11px] text-slate-700 truncate">
-                  postgres://prod:••••@db.code-host.online:5432
+                  postgres://user:••••@your-db-host:5432/app
                 </div>
               </div>
             </div>
@@ -1654,8 +1704,8 @@ export default function Home() {
               a: "Yes! In addition to preset credit packages, you can top up any custom amount of credits you need (starting at just 10 credits at ₹1.60 each). Credits are credited to your wallet instantly upon payment."
             },
             {
-              q: "How does Scale-to-Zero work and does it save my credits?",
-              a: "Free-tier servers stay online for 7 days at a time and send you an email reminder beforehand so you can renew in 1 click to keep running. Basic, Pro, and Business plans run 24/7 with zero weekly renewals or auto-pausing."
+              q: "How does the 7-day renewable Free tier work?",
+              a: "Free-tier projects stay online for 7 days per cycle at ₹0 with no credit card required. We send an email reminder 24 hours before pausing so you can renew in 1 click to reset the timer. Basic, Pro, and Business plans run 24/7 with no weekly renewals."
             },
             {
               q: "Can I connect my own custom domain to my project?",
@@ -1663,7 +1713,7 @@ export default function Home() {
             },
             {
               q: "Are managed databases like PostgreSQL and Redis included?",
-              a: "Yes! You can provision dedicated PostgreSQL 16 and Redis 7 instances in 1-click. We provide production-ready connection strings that you can paste directly into your environment variables."
+              a: "1-click managed PostgreSQL and Redis are coming soon. Today you can connect any external database (such as Neon, Supabase, MongoDB Atlas, or Upstash) simply by pasting its DATABASE_URL or REDIS_URL into your project's Environment Variables."
             },
             {
               q: "What is the Weekend Hackathon Pass?",
@@ -1813,6 +1863,11 @@ export default function Home() {
                   Read Docs
                 </Link>
               </div>
+              {copiedPromptSource === 'cta' && (
+                <p className="text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl px-3.5 py-2 inline-block">
+                  Copied! Paste it into Cursor, Claude Code, Antigravity, or ChatGPT to connect CodeHost MCP.
+                </p>
+              )}
               <div className="pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-x-4 gap-y-2 text-[11px] font-mono text-slate-500">
                 <span>Free tier forever</span>
                 <span aria-hidden="true">·</span>
