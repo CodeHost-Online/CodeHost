@@ -222,84 +222,103 @@ function NewProjectContent() {
           </div>
         )}
 
-        {!tiersLoading && isLimitReached && (
-          <div className="rounded-2xl bg-white border border-amber-300 p-5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div className="flex items-start space-x-3">
-              <div className="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200 text-amber-600 flex items-center justify-center shrink-0">
-                <AlertTriangle size={18} />
-              </div>
-              <div>
-                <p className="text-sm font-black text-slate-900">
-                  Project slot limit reached ({projectCount} / {serverLimit})
-                </p>
-                <p className="text-xs text-slate-600 mt-0.5">
-                  Unlock an extra permanent project slot for 25 credits, or delete an unused app from your dashboard.
-                </p>
-              </div>
+        {tiersLoading && (
+          <div className="space-y-6 animate-pulse">
+            <div className="flex items-center justify-center gap-6 pb-2">
+              <div className="h-9 w-36 bg-slate-200/70 rounded-xl" />
+              <div className="w-12 h-px bg-slate-200" />
+              <div className="h-9 w-40 bg-slate-200/70 rounded-xl" />
             </div>
-            <div className="flex items-center gap-2 shrink-0">
-              <button
-                type="button"
-                onClick={handleUnlockSlot}
-                disabled={unlockingSlot}
-                className="px-4 py-2.5 rounded-xl bg-[#0052FF] hover:bg-blue-700 text-white text-xs font-bold uppercase tracking-wider cursor-pointer disabled:opacity-50"
-              >
-                {unlockingSlot ? 'Unlocking...' : 'Unlock +1 Slot (25 cr)'}
-              </button>
-              <button
-                type="button"
-                onClick={() => { setTopUpCredits(50); setIsTopUpOpen(true); }}
-                className="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold cursor-pointer"
-              >
-                Buy Credits
-              </button>
+            <div className="bg-white rounded-3xl border border-slate-200/90 p-8 sm:p-10 space-y-6">
+              <div className="h-8 w-64 bg-slate-100 rounded-xl mx-auto" />
+              <div className="h-14 max-w-2xl bg-slate-100 rounded-2xl mx-auto" />
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 max-w-3xl mx-auto">
+                {[1, 2, 3].map((n) => <div key={n} className="h-24 bg-slate-100 rounded-2xl" />)}
+              </div>
             </div>
           </div>
         )}
 
-        {/* Honest 2-Step Stepper */}
-        <nav aria-label="Progress" className="pb-2">
-          <ol role="list" className="flex items-center justify-center gap-4 sm:gap-8">
-            {[
-              { id: 1, label: 'Project Name', icon: Settings },
-              { id: 2, label: 'Plan & Resources', icon: Layers },
-            ].map((s, idx) => {
-              const clickable = s.id === 1 && step === 2 && !loading;
-              return (
-                <li key={s.id} className="flex items-center">
+        {!tiersLoading && (
+          <>
+            {isLimitReached && (
+              <div className="rounded-2xl bg-white border border-amber-300 p-5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div className="flex items-start space-x-3">
+                  <div className="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200 text-amber-600 flex items-center justify-center shrink-0">
+                    <AlertTriangle size={18} />
+                  </div>
+                  <div>
+                    <p className="text-sm font-black text-slate-900">
+                      Project slot limit reached ({projectCount} / {serverLimit})
+                    </p>
+                    <p className="text-xs text-slate-600 mt-0.5">
+                      Unlock an extra permanent project slot for 25 credits, or delete an unused app from your dashboard.
+                    </p>
+                  </div>
+                </div>
+                <div className="flex flex-wrap items-center gap-2 shrink-0">
                   <button
                     type="button"
-                    disabled={!clickable}
-                    onClick={() => clickable && setStep(1)}
-                    className={`flex items-center space-x-2.5 transition-all ${
-                      step >= s.id ? 'opacity-100' : 'opacity-45'
-                    } ${clickable ? 'cursor-pointer hover:opacity-80' : 'cursor-default'}`}
+                    onClick={handleUnlockSlot}
+                    disabled={unlockingSlot}
+                    className={`px-4 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider cursor-pointer disabled:opacity-50 transition-colors ${
+                      resolvedWalletBalance >= 25
+                        ? 'bg-[#0052FF] hover:bg-blue-700 text-white'
+                        : 'bg-slate-100 hover:bg-slate-200 text-slate-700'
+                    }`}
                   >
-                    <span className={`flex h-9 w-9 items-center justify-center rounded-xl shadow-xs transition-all ${
-                      step === s.id ? 'bg-[#0052FF] text-white' :
-                      step > s.id ? 'bg-emerald-500 text-white' : 'bg-slate-200 text-slate-500'
-                    }`}>
-                      {step > s.id ? <Check size={18} /> : <s.icon size={17} />}
-                    </span>
-                    <span className={`text-xs sm:text-sm font-black tracking-tight ${step >= s.id ? 'text-slate-900' : 'text-slate-400'}`}>
-                      {s.label}
-                    </span>
+                    {unlockingSlot ? 'Unlocking...' : 'Unlock +1 Slot (25 cr)'}
                   </button>
-                  {idx === 0 && <div className="ml-4 sm:ml-8 w-8 sm:w-16 h-px bg-slate-200" />}
-                </li>
-              );
-            })}
-          </ol>
-        </nav>
+                  <button
+                    type="button"
+                    onClick={() => { setTopUpCredits(50); setIsTopUpOpen(true); }}
+                    className={`px-4 py-2.5 rounded-xl text-xs font-bold cursor-pointer transition-colors ${
+                      resolvedWalletBalance < 25
+                        ? 'bg-[#0052FF] hover:bg-blue-700 text-white'
+                        : 'bg-slate-100 hover:bg-slate-200 text-slate-800'
+                    }`}
+                  >
+                    Buy Credits
+                  </button>
+                </div>
+              </div>
+            )}
 
-        {tiersLoading && (
-          <div className="bg-white rounded-3xl border border-slate-200/90 p-8 sm:p-10 space-y-6 animate-pulse">
-            <div className="h-8 w-64 bg-slate-100 rounded-xl mx-auto" />
-            <div className="h-14 max-w-2xl bg-slate-100 rounded-2xl mx-auto" />
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 max-w-3xl mx-auto">
-              {[1, 2, 3].map((n) => <div key={n} className="h-24 bg-slate-100 rounded-2xl" />)}
-            </div>
-          </div>
+            {/* Honest 2-Step Stepper */}
+            <nav aria-label="Progress" className="pb-2">
+              <ol role="list" className="flex items-center justify-center gap-4 sm:gap-8">
+                {[
+                  { id: 1, label: 'Project Name', icon: Settings },
+                  { id: 2, label: 'Plan & Resources', icon: Layers },
+                ].map((s, idx) => {
+                  const clickable = s.id === 1 && step === 2 && !loading;
+                  return (
+                    <li key={s.id} className="flex items-center">
+                      <button
+                        type="button"
+                        disabled={!clickable}
+                        onClick={() => clickable && setStep(1)}
+                        className={`flex items-center space-x-2.5 transition-all ${
+                          step >= s.id ? 'opacity-100' : 'opacity-45'
+                        } ${clickable ? 'cursor-pointer hover:opacity-80' : 'cursor-default'}`}
+                      >
+                        <span className={`flex h-9 w-9 items-center justify-center rounded-xl shadow-xs transition-all ${
+                          step === s.id ? 'bg-[#0052FF] text-white' :
+                          step > s.id ? 'bg-emerald-500 text-white' : 'bg-slate-200 text-slate-500'
+                        }`}>
+                          {step > s.id ? <Check size={18} /> : <s.icon size={17} />}
+                        </span>
+                        <span className={`text-xs sm:text-sm font-black tracking-tight ${step >= s.id ? 'text-slate-900' : 'text-slate-400'}`}>
+                          {s.label}
+                        </span>
+                      </button>
+                      {idx === 0 && <div className="ml-4 sm:ml-8 w-8 sm:w-16 h-px bg-slate-200" />}
+                    </li>
+                  );
+                })}
+              </ol>
+            </nav>
+          </>
         )}
 
         {/* Step 1: Name & Starter */}

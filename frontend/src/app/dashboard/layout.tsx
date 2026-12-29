@@ -1,6 +1,10 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
+  title: {
+    default: 'Dashboard',
+    template: '%s | CodeHost',
+  },
   robots: { index: false, follow: false },
 };
 

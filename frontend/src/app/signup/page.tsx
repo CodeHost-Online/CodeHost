@@ -43,8 +43,19 @@ function SignupForm() {
   } | null>(null);
 
   const [error, setError] = useState('');
+  const [hasSubmitted, setHasSubmitted] = useState(false);
   const [retryCountdown, setRetryCountdown] = useState<number>(0);
   const [loading, setLoading] = useState(false);
+
+  const trimmedUsername = username.trim();
+  const usernameError =
+    trimmedUsername.length > 0 || hasSubmitted
+      ? trimmedUsername.length < 3 || trimmedUsername.length > 30
+        ? 'Username must be between 3 and 30 characters.'
+        : !/^[a-zA-Z0-9_-]+$/.test(trimmedUsername)
+          ? 'Username can only contain letters, numbers, underscores and hyphens.'
+          : ''
+      : '';
 
   useEffect(() => {
     if (retryCountdown <= 0) return;
@@ -123,23 +134,25 @@ function SignupForm() {
       return;
     }
 
-    // Pre-validation
-    if (!acceptedTos) {
-      setError('Please agree to the Terms of Service and Privacy Policy to continue.');
-      setLoading(false);
-      return;
-    }
+    setHasSubmitted(true);
 
-    const trimmedUsername = username.trim();
-    if (trimmedUsername.length < 3 || trimmedUsername.length > 30) {
-      setError('Username must be between 3 and 30 characters.');
-      setLoading(false);
-      return;
-    }
+    // Pre-validation (check username & ToS cleanly without masking)
+    const currentTrimmed = username.trim();
+    const currentUsernameError =
+      currentTrimmed.length < 3 || currentTrimmed.length > 30
+        ? 'Username must be between 3 and 30 characters.'
+        : !/^[a-zA-Z0-9_-]+$/.test(currentTrimmed)
+          ? 'Username can only contain letters, numbers, underscores and hyphens.'
+          : '';
 
-    const usernameRegex = /^[a-zA-Z0-9_-]+$/;
-    if (!usernameRegex.test(trimmedUsername)) {
-      setError('Username can only contain letters, numbers, underscores and hyphens.');
+    if (currentUsernameError || !acceptedTos) {
+      if (currentUsernameError && !acceptedTos) {
+        setError('Please fix your username above and agree to the Terms of Service and Privacy Policy.');
+      } else if (currentUsernameError) {
+        setError(currentUsernameError);
+      } else {
+        setError('Please agree to the Terms of Service and Privacy Policy to continue.');
+      }
       setLoading(false);
       return;
     }
@@ -181,7 +194,7 @@ function SignupForm() {
   const loginHref = loginQuery.toString() ? `/login?${loginQuery.toString()}` : '/login';
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#FAFAFA] px-4 pt-20 pb-8 sm:px-6 lg:px-8">
+    <div className="flex min-h-screen items-center justify-center bg-[#FAFAFA] px-4 pt-16 pb-6 sm:px-6 lg:px-8">
       <div className="w-full max-w-4xl bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden grid grid-cols-1 lg:grid-cols-12">
         <div className="hidden lg:flex lg:col-span-5 bg-slate-50/80 border-r border-slate-200/80 p-7 flex-col justify-center gap-6">
           <div>
@@ -222,9 +235,9 @@ function SignupForm() {
           </ul>
         </div>
 
-        <div className="lg:col-span-7 p-5 sm:p-6 lg:p-7 space-y-4">
+        <div className="lg:col-span-7 p-5 sm:p-6 space-y-3">
         <div>
-          <h2 className="text-center text-2xl sm:text-3xl font-black tracking-tight text-slate-900 leading-tight">
+          <h2 className="text-center text-2xl font-black tracking-tight text-slate-900 leading-tight">
             Create your account
           </h2>
           <p className="mt-1.5 text-center text-sm text-slate-500 font-medium">
@@ -299,7 +312,7 @@ function SignupForm() {
             </div>
           )}
 
-          <div className="space-y-3">
+          <div className="space-y-2">
             <div>
               <label className="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1">Username *</label>
               <input
@@ -307,18 +320,26 @@ function SignupForm() {
                 required
                 minLength={3}
                 maxLength={30}
-                className="block w-full rounded-xl border border-slate-200 py-1.5 px-3.5 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 sm:text-sm"
+                aria-invalid={Boolean(usernameError)}
+                className={`block w-full rounded-xl border py-1.5 px-3.5 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 sm:text-sm ${
+                  usernameError
+                    ? 'border-red-300 focus:border-red-500 focus:ring-red-500/15'
+                    : 'border-slate-200 focus:border-blue-500 focus:ring-blue-500/15'
+                }`}
                 placeholder="alexdev"
                 value={username}
                 onChange={(e) => setUsername(e.target.value.toLowerCase())}
               />
+              {usernameError && (
+                <p className="text-[11px] font-semibold text-red-600 mt-1">{usernameError}</p>
+              )}
             </div>
 
             <div>
               <label className="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1">Full Name (Optional)</label>
               <input
                 type="text"
-                className="block w-full rounded-xl border border-slate-200 py-2 px-3.5 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 sm:text-sm"
+                className="block w-full rounded-xl border border-slate-200 py-1.5 px-3.5 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 sm:text-sm"
                 placeholder="Alex Rivera"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
@@ -330,7 +351,7 @@ function SignupForm() {
               <input
                 type="email"
                 required
-                className="block w-full rounded-xl border border-slate-200 py-2 px-3.5 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 sm:text-sm"
+                className="block w-full rounded-xl border border-slate-200 py-1.5 px-3.5 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 sm:text-sm"
                 placeholder="you@example.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
@@ -344,7 +365,7 @@ function SignupForm() {
                   type={showPassword ? 'text' : 'password'}
                   required
                   minLength={6}
-                  className="block w-full rounded-xl border border-slate-200 py-2 pl-3.5 pr-10 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 sm:text-sm"
+                  className="block w-full rounded-xl border border-slate-200 py-1.5 pl-3.5 pr-10 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 sm:text-sm"
                   placeholder="Min. 6 characters"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
@@ -418,7 +439,7 @@ function SignupForm() {
           </div>
 
           {/* Terms of Service & Privacy Policy Consent */}
-          <div className="space-y-3 pt-2">
+          <div className="space-y-2 pt-1">
             <label className="flex items-start gap-2.5 cursor-pointer select-none">
               <input
                 type="checkbox"
@@ -459,11 +480,11 @@ function SignupForm() {
             </div>
           )}
 
-          <div className="pt-2">
+          <div className="pt-1">
             <button
               type="submit"
               disabled={loading || retryCountdown > 0}
-              className="group relative flex w-full items-center justify-center gap-2 rounded-xl bg-[#0052FF] hover:bg-blue-700 px-4 py-3 text-sm font-bold text-white shadow-xs disabled:opacity-50 transition-all cursor-pointer"
+              className="group relative flex w-full items-center justify-center gap-2 rounded-xl bg-[#0052FF] hover:bg-blue-700 px-4 py-2.5 text-sm font-bold text-white shadow-xs disabled:opacity-50 transition-all cursor-pointer"
             >
               {loading && <Loader2 size={16} className="animate-spin" />}
               <span>{loading ? 'Creating account...' : 'Create my account'}</span>

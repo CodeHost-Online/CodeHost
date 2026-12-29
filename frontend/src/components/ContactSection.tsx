@@ -34,12 +34,34 @@ export default function ContactSection() {
   const [copiedEmail, setCopiedEmail] = useState(false);
 
   const handleCopyEmail = async () => {
+    const email = 'contact@code-host.online';
+    let ok = false;
     try {
-      await navigator.clipboard.writeText('contact@code-host.online');
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(email);
+        ok = true;
+      }
+    } catch {
+      // fall through to execCommand fallback
+    }
+    if (!ok) {
+      try {
+        const textarea = document.createElement('textarea');
+        textarea.value = email;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        ok = document.execCommand('copy');
+        document.body.removeChild(textarea);
+      } catch {
+        ok = false;
+      }
+    }
+    if (ok) {
       setCopiedEmail(true);
       setTimeout(() => setCopiedEmail(false), 2000);
-    } catch {
-      // ignore clipboard errors
     }
   };
 
@@ -110,11 +132,12 @@ export default function ContactSection() {
               </div>
               <button
                 type="button"
-                onClick={handleCopyEmail}
+                onClick={() => void handleCopyEmail()}
+                aria-live="polite"
                 className="px-3 py-1.5 rounded-lg bg-white border border-slate-200 hover:border-slate-300 text-xs font-bold text-slate-700 inline-flex items-center gap-1.5 shrink-0 cursor-pointer transition-colors"
               >
                 {copiedEmail ? <Check size={13} className="text-emerald-600" /> : <Copy size={13} />}
-                <span>{copiedEmail ? 'Copied' : 'Copy'}</span>
+                <span>{copiedEmail ? 'Copied!' : 'Copy'}</span>
               </button>
             </div>
 

@@ -63,7 +63,7 @@ export default function OverviewMetricsBar({
     <div className="bg-white rounded-2xl border border-slate-200/85 overflow-hidden shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
       <div className="grid grid-cols-2 xl:grid-cols-4">
         {/* 1. Active Projects */}
-        <div className="p-4 sm:p-5 border-b border-r border-slate-200/80 xl:border-b-0 flex flex-col justify-between min-w-0">
+        <div className="p-4 sm:p-5 border-b border-r border-slate-200/80 xl:border-b-0 flex flex-col min-w-0">
           <div className="flex items-center justify-between gap-2">
             <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400 truncate">
               Active Projects
@@ -83,11 +83,11 @@ export default function OverviewMetricsBar({
               / {projects.length === 0 ? serverLimit : projects.length}
             </span>
           </div>
-          <p className="mt-1.5 text-[11px] text-slate-500 truncate">{activeSubtext}</p>
+          <p className="mt-auto pt-2 text-[11px] text-slate-500 truncate">{activeSubtext}</p>
         </div>
 
         {/* 2. Project Slots */}
-        <div className="p-4 sm:p-5 border-b border-slate-200/80 xl:border-b-0 xl:border-r flex flex-col justify-between min-w-0">
+        <div className="p-4 sm:p-5 border-b border-slate-200/80 xl:border-b-0 xl:border-r flex flex-col min-w-0">
           <div className="flex items-center justify-between gap-1.5 min-w-0">
             <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400 truncate">
               Slots
@@ -130,7 +130,7 @@ export default function OverviewMetricsBar({
             )}
           </div>
 
-          <div className="mt-2">
+          <div className="mt-auto pt-2">
             {serverLimit <= 10 ? (
               <div className="flex items-center gap-1" aria-label={`${projects.length} of ${serverLimit} slots used`}>
                 {Array.from({ length: serverLimit }).map((_, idx) => {
@@ -159,7 +159,7 @@ export default function OverviewMetricsBar({
         </div>
 
         {/* 3. Allocated Compute */}
-        <div className="p-4 sm:p-5 border-r border-slate-200/80 flex flex-col justify-between min-w-0">
+        <div className="p-4 sm:p-5 border-r border-slate-200/80 flex flex-col min-w-0">
           <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400 truncate">
             Compute
           </span>
@@ -172,13 +172,13 @@ export default function OverviewMetricsBar({
               {projects.length === 0 ? '0 MB' : formatRamMb(totalRamMb)}
             </span>
           </div>
-          <p className="mt-1.5 text-[11px] text-slate-500 font-mono truncate">
+          <p className="mt-auto pt-2 text-[10.5px] sm:text-[11px] text-slate-500 font-mono leading-snug">
             {totalStorageGb} GB NVMe · {projects.length} {projects.length === 1 ? 'project' : 'projects'}
           </p>
         </div>
 
         {/* 4. Compute Credits */}
-        <div className="p-4 sm:p-5 flex flex-col justify-between min-w-0">
+        <div className="p-4 sm:p-5 flex flex-col min-w-0">
           <div className="flex items-center justify-between gap-2">
             <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400 truncate">
               Credits
@@ -197,7 +197,7 @@ export default function OverviewMetricsBar({
             </span>
             <span className="text-xs font-mono font-semibold text-slate-400">cr</span>
           </div>
-          <p className="mt-1.5 text-[11px] text-slate-500 truncate">
+          <p className="mt-auto pt-2 text-[11px] text-slate-500 truncate">
             {monthlyCredits > 0 ? `${monthlyCredits} cr/mo est.` : 'Free tier · ₹0/mo'}
           </p>
         </div>

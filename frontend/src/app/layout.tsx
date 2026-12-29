@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     default: "CodeHost | The Simplest Cloud Platform for Developers & Students",
     template: "%s | CodeHost",
   },
-  description: "Deploy Next.js, Python FastAPI, Go, Rust, Java, and 20+ frameworks in one click. Free tier forever, auto-HTTPS, persistent Postgres, and zero DevOps complexity.",
+  description: "Deploy Next.js, Python FastAPI, Go, Rust, Java, and 20+ frameworks in one click. Free ₹0 tier (7-day renewable), auto-HTTPS, instant previews, and zero DevOps complexity.",
   keywords: [
     "CodeHost",
     "Cloud Hosting",
@@ -156,7 +156,7 @@ const jsonLd = {
         "highPrice": "640",
         "priceCurrency": "INR",
         "offerCount": "5",
-        "description": "Free tier forever plus prepaid Basic (₹80), Pro (₹240), Business (₹640), and Weekend Hackathon Pass (₹49)"
+        "description": "Free ₹0 tier (7-day renewable) plus prepaid Basic (₹80), Pro (₹240), Business (₹640), and Weekend Hackathon Pass (₹49)"
       },
       "description": "One-click cloud hosting platform for developers and students supporting Next.js, Python, Go, Node, 20+ stacks, and MCP server deployments."
     },
@@ -168,7 +168,7 @@ const jsonLd = {
           "name": "How does CodeHost's Free Tier and prepaid credit system work?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The Free tier includes 128 MB RAM, 0.5 vCPU, 1 GB NVMe storage, and free HTTPS subdomains forever at ₹0 (pausing after 7 days unless renewed via email or dashboard). For 24/7 uptime, custom domains, and higher resources, you buy prepaid credits (1 credit = ₹1.60 / $0.02) starting with the 50-credit Starter Pack at ₹80."
+            "text": "The Free tier includes 128 MB RAM, 0.5 vCPU, 1 GB NVMe storage, and free HTTPS subdomains at ₹0 on a 7-day renewable cycle (1-click renewal via email or dashboard). For 24/7 uptime, custom domains, and higher resources, you buy prepaid credits (1 credit = ₹1.60 / $0.02) starting with the 50-credit Starter Pack at ₹80."
           }
         },
         {
@@ -184,7 +184,7 @@ const jsonLd = {
           "name": "Which programming languages, frameworks, and databases are supported?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "CodeHost automatically detects and builds over 20 stacks including Next.js, Node.js, Express, Bun, Deno, Python (FastAPI, Django, Flask), Go, Rust, Java, PHP, .NET, Ruby, and custom Dockerfiles, alongside managed PostgreSQL, MySQL, Redis, and MongoDB."
+            "text": "CodeHost automatically detects and builds over 20 stacks including Next.js, Node.js, Express, Bun, Deno, Python (FastAPI, Django, Flask), Go, Rust, Java, PHP, .NET, Ruby, and custom Dockerfiles, with external PostgreSQL, MySQL, Redis, and MongoDB URLs supported (managed DBs coming soon)."
           }
         },
         {

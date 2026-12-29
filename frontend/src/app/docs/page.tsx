@@ -93,7 +93,7 @@ export default function DocsPage() {
             <p className="text-[10px] font-black text-slate-900 uppercase tracking-widest mb-3">Platform Features</p>
             <SidebarLink href="#starter-templates">Starter Templates</SidebarLink>
             <SidebarLink href="#managed-databases">Managed Databases</SidebarLink>
-            <SidebarLink href="#scale-to-zero">Scale-to-Zero Auto-Sleep</SidebarLink>
+            <SidebarLink href="#scale-to-zero">7-Day Free Renewal Cycle</SidebarLink>
             <SidebarLink href="#custom-domains">Custom Domains & SSL</SidebarLink>
             <SidebarLink href="#white-labeling">White-Labeling</SidebarLink>
           </div>
@@ -141,7 +141,7 @@ export default function DocsPage() {
               <a href="#how-to-deploy" className="hover:text-[#0052FF]">How to Deploy</a>
               <a href="#starter-templates" className="hover:text-[#0052FF]">Starter Templates</a>
               <a href="#managed-databases" className="hover:text-[#0052FF]">Managed Databases</a>
-              <a href="#scale-to-zero" className="hover:text-[#0052FF]">Scale-to-Zero</a>
+              <a href="#scale-to-zero" className="hover:text-[#0052FF]">7-Day Renewal Cycle</a>
               <a href="#custom-domains" className="hover:text-[#0052FF]">Custom Domains</a>
               <a href="#supported-technologies" className="hover:text-[#0052FF]">Technologies</a>
               <a href="#mcp-server" className="hover:text-[#0052FF]">AI Agents &amp; MCP</a>
@@ -304,6 +304,7 @@ export default function DocsPage() {
 
               <h3 className="text-lg font-black text-[#0A0B0F] mb-3">Auto-Detection Logic</h3>
               <p className="text-slate-600 leading-relaxed mb-4">CodeHost determines your project type using these rules, in priority order:</p>
+              <p className="text-[11px] text-slate-400 mb-1.5 sm:hidden">Swipe table horizontally &rarr;</p>
               <div className="overflow-x-auto">
                 <table className="w-full text-sm border-collapse">
                   <thead>
@@ -492,7 +493,7 @@ export default function DocsPage() {
                 <div className="w-10 h-10 rounded-xl bg-cyan-500/10 flex items-center justify-center">
                   <Moon size={20} className="text-cyan-600" />
                 </div>
-                <h2 className="text-2xl font-black text-[#0A0B0F]">Scale-to-Zero & Intelligent Auto-Sleep</h2>
+                <h2 className="text-2xl font-black text-[#0A0B0F]">Free-Tier 7-Day Renewable Cycle</h2>
               </div>
               <p className="text-slate-600 leading-relaxed mb-6">
                 Free-tier servers remain active for <strong>7 days (168 hours)</strong> per cycle and automatically email you a 1-click renewal link before pausing so active projects stay online.
@@ -544,6 +545,7 @@ export default function DocsPage() {
                   <p className="text-sm text-slate-600 mb-2">
                     In your domain registrar (Cloudflare, GoDaddy, Namecheap, Google Domains, etc.), add an <strong>A record</strong>:
                   </p>
+                  <p className="text-[11px] text-slate-400 mb-1.5 sm:hidden">Swipe table horizontally &rarr;</p>
                   <div className="overflow-x-auto">
                     <table className="w-full text-xs font-mono border-collapse bg-slate-50 rounded-xl border border-slate-200">
                       <thead>
@@ -1042,7 +1044,7 @@ app.listen(PORT, () => console.log(\`Server running on port \${PORT}\`));`}</Cod
                     <span className="font-bold text-slate-900">5GB NVMe</span>
                   </div>
                   <div className="p-3 bg-white rounded-xl border border-slate-200">
-                    <span className="text-slate-400 block text-[10px]">Auto-Sleep</span>
+                    <span className="text-slate-400 block text-[10px]">Free Cycle</span>
                     <span className="font-bold text-emerald-600">Disabled (24/7)</span>
                   </div>
                 </div>
@@ -1059,6 +1061,7 @@ app.listen(PORT, () => console.log(\`Server running on port \${PORT}\`));`}</Cod
               </div>
 
               <h3 className="text-lg font-black text-[#0A0B0F] mb-3">Project Statuses</h3>
+              <p className="text-[11px] text-slate-400 mb-1.5 sm:hidden">Swipe table horizontally &rarr;</p>
               <div className="overflow-x-auto mb-8">
                 <table className="w-full text-sm border-collapse">
                   <thead>
@@ -1170,6 +1173,7 @@ app.listen(PORT, () => console.log(\`Server running on port \${PORT}\`));`}</Cod
                 <h2 className="text-2xl font-black text-[#0A0B0F]">Limits & Quotas</h2>
               </div>
 
+              <p className="text-[11px] text-slate-400 mb-1.5 sm:hidden">Swipe table horizontally &rarr;</p>
               <div className="overflow-x-auto">
                 <table className="w-full text-sm border-collapse">
                   <thead>

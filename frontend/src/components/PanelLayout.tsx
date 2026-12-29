@@ -85,6 +85,18 @@ export default function PanelLayout({
   }, [user]);
 
   useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return;
+    const mq = window.matchMedia('(min-width: 768px)');
+    const handleBreakpointChange = () => {
+      setIsMobileOpen(false);
+    };
+    mq.addEventListener('change', handleBreakpointChange);
+    return () => {
+      mq.removeEventListener('change', handleBreakpointChange);
+    };
+  }, []);
+
+  useEffect(() => {
     if (walletBalance !== undefined) {
       setCachedWalletBalance(walletBalance);
     }
@@ -229,8 +241,8 @@ export default function PanelLayout({
       {/* Sidebar Drawer */}
       <aside
         className={`
-          fixed inset-y-0 left-0 z-50 bg-white text-slate-600 transition-all duration-200 ease-in-out border-r border-slate-200/80 flex flex-col h-full
-          ${isMobileOpen ? 'translate-x-0 w-64' : '-translate-x-full md:translate-x-0'}
+          fixed inset-y-0 left-0 z-50 w-64 bg-white text-slate-600 transition-transform md:transition-all duration-200 ease-in-out border-r border-slate-200/80 flex flex-col h-full
+          ${isMobileOpen ? 'translate-x-0 visible pointer-events-auto' : '-translate-x-full invisible pointer-events-none md:translate-x-0 md:visible md:pointer-events-auto'}
           ${isSidebarOpen ? 'md:w-[240px]' : 'md:w-[68px]'}
         `}
       >

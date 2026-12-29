@@ -14,7 +14,7 @@ CodeHost removes cloud DevOps complexity with automatic framework detection acro
 - **GitHub**: https://github.com/Arsh-Pathan/CodeHost
 
 ## Compute Tiers & Pricing
-- **Free (INR 0 / Forever)**: 128 MB RAM, 0.5 vCPU, 1 GB NVMe storage, 1 active project (+1 slot for 25 cr), 7-day renewable active cycle, 10 deploys/day, `.code-host.online` subdomain with TLS.
+- **Free (INR 0 / 7-Day Renewable)**: 128 MB RAM, 0.5 vCPU, 1 GB NVMe storage, 1 active project (+1 slot for 25 cr), 7-day renewable active cycle, 10 deploys/day, `.code-host.online` subdomain with TLS.
 - **Basic (50 credits / INR 80 per month)**: 256 MB RAM, 1.0 vCPU, 2 GB NVMe storage, up to 3 projects, 24/7 always-on, custom domains with TLS, unlimited deploys.
 - **Pro (150 credits / INR 240 per month)**: 512 MB RAM, 2.0 vCPU, 5 GB NVMe storage, up to 5 projects, 24/7 always-on, custom domains with TLS, unlimited deploys.
 - **Business (400 credits / INR 640 per month)**: 1.0 GB RAM, 4.0 vCPU, 10 GB NVMe storage, up to 10 projects, 24/7 always-on, custom domains with TLS, unlimited deploys.

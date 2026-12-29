@@ -35,8 +35,8 @@ export function SiteFooter() {
                 </Link>
               </li>
               <li>
-                <Link href="/#features" className="hover:text-blue-600 transition-colors">
-                  Scale-to-Zero Auto-Sleep
+                <Link href="/docs#scale-to-zero" className="hover:text-blue-600 transition-colors">
+                  7-Day Renewable Free Cycle
                 </Link>
               </li>
               <li>

@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
+import { SiteFooter } from '@/components/SiteFooter';
 
 export const metadata = {
   title: 'Terms of Service',
@@ -181,17 +182,7 @@ export default function TermsPage() {
         </div>
       </main>
 
-      {/* Footer */}
-      <footer className="py-12 px-6 bg-white border-t border-slate-100 text-slate-400 font-medium">
-        <div className="max-w-3xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6 text-xs font-bold text-slate-300">
-          <p>&copy; 2026 Arsh Pathan. All rights reserved.</p>
-          <div className="flex space-x-6">
-            <Link href="/terms" className="text-slate-500">Terms</Link>
-            <Link href="/privacy" className="hover:text-slate-500">Privacy</Link>
-            <Link href="/docs" className="hover:text-slate-500">Docs</Link>
-          </div>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }

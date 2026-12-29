@@ -329,10 +329,13 @@ export default function ProjectDetail({ params: paramsPromise }: { params: Promi
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
   const [deleteConfirmName, setDeleteConfirmName] = useState('');
 
-  // Tier state
+  // Tier & Settings inline feedback state
   const [tiers, setTiers] = useState<TierInfo[]>([]);
   const [selectedTier, setSelectedTier] = useState('');
   const [tierLoading, setTierLoading] = useState(false);
+  const [tierFeedback, setTierFeedback] = useState<{ type: 'error' | 'success'; text: string } | null>(null);
+  const [envFeedback, setEnvFeedback] = useState<{ type: 'error' | 'success'; text: string } | null>(null);
+  const isDeletingRef = useRef(false);
 
   // Subdomain change state
   const [newName, setNewName] = useState('');
@@ -434,16 +437,22 @@ export default function ProjectDetail({ params: paramsPromise }: { params: Promi
   }, [params.id, router]);
 
   const pollStatus = useCallback(async () => {
-    // Skip polling if tab is backgrounded
+    // Skip polling if deleting or tab is backgrounded
+    if (isDeletingRef.current) return;
     if (typeof document !== 'undefined' && document.hidden) return;
     try {
       const [projRes, depRes] = await Promise.all([
         fetchApi(`/projects/${params.id}`),
         fetchApi(`/deployments/${params.id}`),
       ]);
+      if (isDeletingRef.current) return;
       setProject(projRes.project);
       setDeployments(depRes.deployments);
-    } catch {}
+    } catch (err: unknown) {
+      if (getErrorStatus(err) === 404) {
+        isDeletingRef.current = true;
+      }
+    }
   }, [params.id]);
 
   const fetchProjectData = pollStatus;
@@ -574,8 +583,10 @@ export default function ProjectDetail({ params: paramsPromise }: { params: Promi
 
     try {
       if (action === 'delete') {
+        isDeletingRef.current = true;
         await fetchApi(`/projects/${params.id}`, { method: 'DELETE' });
-        router.push('/dashboard');
+        router.replace('/dashboard');
+        return;
       } else {
         await fetchApi(`/projects/${params.id}/${action}`, { method: 'POST' });
         if (action === 'redeploy') {
@@ -584,6 +595,9 @@ export default function ProjectDetail({ params: paramsPromise }: { params: Promi
         await fetchProjectData();
       }
     } catch (err: unknown) {
+      if (action === 'delete') {
+        isDeletingRef.current = false;
+      }
       setError(getErrorMessage(err));
     } finally {
       setActionLoading(null);
@@ -645,6 +659,7 @@ export default function ProjectDetail({ params: paramsPromise }: { params: Promi
     setActionLoading('save-settings');
     setError('');
     setSuccessMessage('');
+    setEnvFeedback(null);
     let parsedEnvVars: Record<string, string> = {};
 
     if (overrideEnvVars) {
@@ -657,7 +672,9 @@ export default function ProjectDetail({ params: paramsPromise }: { params: Promi
     } else {
       const parsed = parseEnvVarsInput(settings.envVars);
       if (parsed === null) {
-        setError('Invalid Environment Variables format. Enter valid JSON (e.g. {"PORT": "3000"}) or KEY=VALUE lines.');
+        const msg = 'Invalid Environment Variables format. Enter valid JSON (e.g. {"PORT": "3000"}) or KEY=VALUE lines.';
+        setError(msg);
+        setEnvFeedback({ type: 'error', text: msg });
         setActionLoading(null);
         return;
       }
@@ -672,9 +689,13 @@ export default function ProjectDetail({ params: paramsPromise }: { params: Promi
         body: JSON.stringify(finalSettings)
       });
       await fetchProjectData();
-      showSuccess('Settings saved. Redeploy or restart to apply updated environment variables.');
+      const msg = 'Settings saved. Redeploy or restart to apply updated environment variables.';
+      showSuccess(msg);
+      setEnvFeedback({ type: 'success', text: msg });
     } catch (err: unknown) {
-      setError(getErrorMessage(err));
+      const msg = getErrorMessage(err);
+      setError(msg);
+      setEnvFeedback({ type: 'error', text: msg });
     } finally {
       setActionLoading(null);
     }
@@ -1898,6 +1919,7 @@ export default function ProjectDetail({ params: paramsPromise }: { params: Promi
                     onClick={async () => {
                       setTierLoading(true);
                       setError('');
+                      setTierFeedback(null);
                       try {
                         await fetchApi(`/projects/${params.id}`, {
                           method: 'PUT',
@@ -1905,10 +1927,13 @@ export default function ProjectDetail({ params: paramsPromise }: { params: Promi
                         });
                         await fetchProjectData();
                         const newLabel = tiers.find((t) => t.id === selectedTier)?.label || selectedTier;
-                        showSuccess(`Resource tier updated to ${newLabel}.`);
+                        const msg = `Resource tier updated to ${newLabel}.`;
+                        showSuccess(msg);
+                        setTierFeedback({ type: 'success', text: msg });
                       } catch (err: unknown) {
-                        setError(getErrorMessage(err));
-                        if (typeof window !== 'undefined') window.scrollTo({ top: 0, behavior: 'smooth' });
+                        const msg = getErrorMessage(err);
+                        setError(msg);
+                        setTierFeedback({ type: 'error', text: msg });
                       } finally {
                         setTierLoading(false);
                       }
@@ -1919,6 +1944,26 @@ export default function ProjectDetail({ params: paramsPromise }: { params: Promi
                     {tierLoading ? <Loader2 size={14} className="animate-spin" /> : <Check size={14} />}
                     <span>Apply Tier Change</span>
                   </button>
+                )}
+                {tierFeedback && (
+                  <div
+                    role="status"
+                    className={`mt-4 px-4 py-3 rounded-xl border text-xs font-semibold flex items-center justify-between gap-2 ${
+                      tierFeedback.type === 'error'
+                        ? 'bg-rose-50 border-rose-200 text-rose-700'
+                        : 'bg-emerald-50 border-emerald-200 text-emerald-700'
+                    }`}
+                  >
+                    <span>{tierFeedback.text}</span>
+                    <button
+                      type="button"
+                      onClick={() => setTierFeedback(null)}
+                      className="text-current opacity-60 hover:opacity-100 cursor-pointer shrink-0 font-bold"
+                      aria-label="Dismiss tier message"
+                    >
+                      ✕
+                    </button>
+                  </div>
                 )}
               </div>
 
@@ -1990,6 +2035,26 @@ export default function ProjectDetail({ params: paramsPromise }: { params: Promi
                 <p className="text-xs text-slate-500 mb-4">
                   Add key-value secrets or switch to Raw JSON / <span className="font-mono font-bold text-slate-700">.env</span> paste mode. Redeploy or restart to apply changes.
                 </p>
+                {envFeedback && (
+                  <div
+                    role="status"
+                    className={`mb-4 px-4 py-3 rounded-xl border text-xs font-semibold flex items-center justify-between gap-2 ${
+                      envFeedback.type === 'error'
+                        ? 'bg-rose-50 border-rose-200 text-rose-700'
+                        : 'bg-emerald-50 border-emerald-200 text-emerald-700'
+                    }`}
+                  >
+                    <span>{envFeedback.text}</span>
+                    <button
+                      type="button"
+                      onClick={() => setEnvFeedback(null)}
+                      className="text-current opacity-60 hover:opacity-100 cursor-pointer shrink-0 font-bold"
+                      aria-label="Dismiss settings message"
+                    >
+                      ✕
+                    </button>
+                  </div>
+                )}
 
                 {envMode === 'kv' ? (
                   <div className="space-y-2.5">
@@ -2143,6 +2208,26 @@ export default function ProjectDetail({ params: paramsPromise }: { params: Promi
                   </button>
                 </div>
 
+                {envFeedback && (
+                  <div
+                    role="status"
+                    className={`mb-6 px-4 py-3 rounded-xl border text-xs font-semibold flex items-center justify-between gap-2 ${
+                      envFeedback.type === 'error'
+                        ? 'bg-rose-50 border-rose-200 text-rose-700'
+                        : 'bg-emerald-50 border-emerald-200 text-emerald-700'
+                    }`}
+                  >
+                    <span>{envFeedback.text}</span>
+                    <button
+                      type="button"
+                      onClick={() => setEnvFeedback(null)}
+                      className="text-current opacity-60 hover:opacity-100 cursor-pointer shrink-0 font-bold"
+                      aria-label="Dismiss settings message"
+                    >
+                      ✕
+                    </button>
+                  </div>
+                )}
                 <div className="grid grid-cols-1 gap-6">
                    <div className="space-y-2">
                       <label className="text-[10px] font-black uppercase tracking-widest text-slate-400 px-1">Build Command</label>

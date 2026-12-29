@@ -407,7 +407,7 @@ const TECH_STACKS = [
 ];
 
 export default function Home() {
-  const [serverCount, setServerCount] = React.useState(0);
+  const [serverCount, setServerCount] = React.useState<number | null>(null);
   const isLoggedIn = useHasAuthToken();
   const [copiedPromptSource, setCopiedPromptSource] = React.useState<'hero' | 'cta' | null>(null);
   const [openFaq, setOpenFaq] = React.useState<number | null>(0);
@@ -666,7 +666,7 @@ export default function Home() {
       <section className="gsap-metrics-section py-10 sm:py-14 px-4 sm:px-6 max-w-5xl mx-auto relative z-20">
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10 text-center">
           <div className="gsap-metric">
-            <p className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">{serverCount}+</p>
+            <p className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">{serverCount !== null ? `${serverCount}+` : '—'}</p>
             <p className="text-[11px] font-bold text-slate-500 uppercase tracking-widest mt-1.5">Active Containers</p>
           </div>
           <div className="gsap-metric">
@@ -825,7 +825,7 @@ export default function Home() {
           </p>
 
           {/* Interactive Category Filter Pills */}
-          <div className="flex items-center gap-2 mt-6 sm:mt-8 overflow-x-auto no-scrollbar py-2 max-w-full justify-start sm:justify-center px-1">
+          <div className="flex flex-wrap items-center justify-center gap-2 mt-6 sm:mt-8 py-2 max-w-full px-1">
             {[
               { id: 'all', label: 'All Templates' },
               { id: 'fullstack', label: 'Fullstack & Web' },
@@ -1835,7 +1835,7 @@ export default function Home() {
                 Ready to deploy your next project in 30 seconds?
               </h2>
               <p className="text-slate-500 font-medium text-sm sm:text-base max-w-xl mx-auto lg:mx-0 leading-relaxed">
-                Join students and developers shipping faster on CodeHost. Free tier forever with automatic HTTPS and zero credit card required.
+                Join students and developers shipping faster on CodeHost. Start free at ₹0 (7-day renewable cycle) with automatic HTTPS and zero credit card required.
               </p>
               <div className="pt-2 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5">
                 <Link
@@ -1879,7 +1879,7 @@ export default function Home() {
                 </p>
               )}
               <div className="pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-x-4 gap-y-2 text-[11px] font-mono text-slate-500">
-                <span>Free tier forever</span>
+                <span>Free tier (7-day renewable)</span>
                 <span aria-hidden="true">·</span>
                 <span>Auto HTTPS</span>
                 <span aria-hidden="true">·</span>
@@ -1906,7 +1906,7 @@ export default function Home() {
       <SiteFooter />
 
       {/* Floating Island Navigation for Mobile */}
-      <MobileFloatingIsland isLoggedIn={isLoggedIn} serverCount={serverCount} />
+      <MobileFloatingIsland isLoggedIn={isLoggedIn} serverCount={serverCount ?? 0} />
     </div>
   );
 }

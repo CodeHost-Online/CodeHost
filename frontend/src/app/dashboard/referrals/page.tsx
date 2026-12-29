@@ -86,26 +86,54 @@ export default function ReferralsPage() {
     void loadData();
   }, [router]);
 
-  const handleCopyLink = () => {
-    if (!stats?.referralUrl) return;
-    navigator.clipboard.writeText(stats.referralUrl);
-    setCopiedLink(true);
-    setTimeout(() => setCopiedLink(false), 2000);
+  const copyTextWithFallback = async (text: string): Promise<boolean> => {
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(text);
+        return true;
+      }
+    } catch {
+      // fall through to execCommand fallback
+    }
+    try {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.setAttribute('readonly', '');
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      const ok = document.execCommand('copy');
+      document.body.removeChild(textarea);
+      return ok;
+    } catch {
+      return false;
+    }
   };
 
-  const handleCopyCode = () => {
+  const handleCopyLink = async () => {
+    if (!stats?.referralUrl) return;
+    if (await copyTextWithFallback(stats.referralUrl)) {
+      setCopiedLink(true);
+      setTimeout(() => setCopiedLink(false), 2000);
+    }
+  };
+
+  const handleCopyCode = async () => {
     if (!stats?.referralCode) return;
-    navigator.clipboard.writeText(stats.referralCode);
-    setCopiedCode(true);
-    setTimeout(() => setCopiedCode(false), 2000);
+    if (await copyTextWithFallback(stats.referralCode)) {
+      setCopiedCode(true);
+      setTimeout(() => setCopiedCode(false), 2000);
+    }
   };
 
   const promoMessage = `Join me on CodeHost! Get ${stats?.bonusForReferee || 25} free credits to deploy Node.js, Python, or Docker apps with automated HTTPS and free subdomains:\n${stats?.referralUrl || 'https://code-host.online/signup'}`;
 
-  const handleCopyPromo = () => {
-    navigator.clipboard.writeText(promoMessage);
-    setCopiedPromo(true);
-    setTimeout(() => setCopiedPromo(false), 2000);
+  const handleCopyPromo = async () => {
+    if (await copyTextWithFallback(promoMessage)) {
+      setCopiedPromo(true);
+      setTimeout(() => setCopiedPromo(false), 2000);
+    }
   };
 
   const shareText = `Deploy fullstack apps in seconds with @CodeHost! Use my invite link to get ${stats?.bonusForReferee || 25} free credits:`;
@@ -172,12 +200,15 @@ export default function ReferralsPage() {
 
             <div className="flex flex-col gap-3 mb-6">
               <div className="relative w-full min-w-0">
-                <input
-                  type="text"
-                  readOnly
-                  value={stats?.referralUrl || ''}
-                  className="w-full min-w-0 bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-3 text-[11px] sm:text-sm font-mono text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500 select-all"
-                />
+                <div
+                  role="textbox"
+                  aria-readonly="true"
+                  aria-label="Your personal invite link"
+                  tabIndex={0}
+                  className="w-full min-w-0 bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-3 text-xs sm:text-sm font-mono text-slate-800 break-all select-all focus:outline-none focus:ring-2 focus:ring-blue-500"
+                >
+                  {stats?.referralUrl || ''}
+                </div>
               </div>
               <div className="flex flex-wrap items-center gap-2">
               <button

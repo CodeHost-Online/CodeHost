@@ -212,7 +212,7 @@ export default function StatusPage() {
     latency: null,
   });
   const [webLatency, setWebLatency] = useState<number | null>(null);
-  const [serverCount, setServerCount] = useState<number>(80);
+  const [serverCount, setServerCount] = useState<number | null>(null);
   const [lastUpdated, setLastUpdated] = useState<string>('Checking...');
   const [countdown, setCountdown] = useState<number>(30);
   const [isRefreshing, setIsRefreshing] = useState<boolean>(false);
@@ -272,6 +272,7 @@ export default function StatusPage() {
       if (statsRes.ok) {
         const statsJson = (await statsRes.json()) as Record<string, unknown>;
         const candidate =
+          statsJson.runningServers ??
           statsJson.activeServers ??
           statsJson.totalServers ??
           statsJson.totalProjects ??
@@ -550,7 +551,7 @@ export default function StatusPage() {
                 Web & CDN Edge
               </div>
               <div className="mt-1 flex items-baseline gap-2">
-                <span className="text-xl font-bold text-[#0A0B0F] tabular-nums">
+                <span className="text-xl font-bold text-[#0A0B0F] tabular-nums whitespace-nowrap">
                   {webLatency !== null ? `${webLatency} ms` : '—'}
                 </span>
                 <span className="text-[11px] font-medium text-emerald-600">Anycast PoP</span>
@@ -562,7 +563,7 @@ export default function StatusPage() {
                 API Gateway RTT
               </div>
               <div className="mt-1 flex items-baseline gap-2">
-                <span className="text-xl font-bold text-[#0A0B0F] tabular-nums">
+                <span className="text-xl font-bold text-[#0A0B0F] tabular-nums whitespace-nowrap">
                   {apiHealth.latency !== null ? `${apiHealth.latency} ms` : '—'}
                 </span>
                 <span
@@ -580,8 +581,8 @@ export default function StatusPage() {
                 Active Workloads
               </div>
               <div className="mt-1 flex items-baseline gap-2">
-                <span className="text-xl font-bold text-[#0A0B0F] tabular-nums">
-                  {serverCount}+
+                <span className="text-xl font-bold text-[#0A0B0F] tabular-nums whitespace-nowrap">
+                  {serverCount !== null ? `${serverCount}+` : '—'}
                 </span>
                 <span className="text-[11px] font-medium text-slate-500">Live Containers</span>
               </div>

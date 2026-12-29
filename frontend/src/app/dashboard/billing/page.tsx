@@ -397,7 +397,7 @@ function BillingContent() {
                   <p className="text-[11px] text-slate-500 font-medium">Prepaid balance &middot; Credits never expire</p>
                 </div>
               </div>
-              <div className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[11px] font-bold">
+              <div className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[11px] font-bold whitespace-nowrap shrink-0">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                 <span>Live Balance</span>
               </div>
@@ -579,7 +579,15 @@ function BillingContent() {
                   <div>
                     <div className="flex items-center justify-between mb-3">
                       <span className="text-[11px] font-black uppercase tracking-wider text-slate-400">
-                        {pkg.label || 'Compute Pack'}
+                        {pkg.credits === 50
+                          ? 'Starter Pack'
+                          : pkg.credits === 100
+                            ? 'Developer Pack'
+                            : pkg.credits === 300
+                              ? 'Team Pack'
+                              : pkg.credits === 600
+                                ? 'Pro Scale Pack'
+                                : pkg.label || 'Compute Pack'}
                       </span>
                       <Zap size={18} className={isPopular ? "text-amber-500" : "text-slate-400"} />
                     </div>

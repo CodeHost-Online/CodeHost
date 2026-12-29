@@ -4,6 +4,24 @@ import { useEffect, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { Search, X } from 'lucide-react';
 
+function filterDocsSections(rawQuery: string): number | null {
+  const normalized = rawQuery.trim().toLowerCase();
+  const sections = document.querySelectorAll<HTMLElement>('main section[id]');
+  let matches = 0;
+  sections.forEach((section) => {
+    if (!normalized) {
+      section.style.display = '';
+      matches++;
+      return;
+    }
+    const text = (section.textContent || '').toLowerCase();
+    const hit = text.includes(normalized);
+    section.style.display = hit ? '' : 'none';
+    if (hit) matches++;
+  });
+  return normalized ? matches : null;
+}
+
 export default function DocsSearch() {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -12,25 +30,15 @@ export default function DocsSearch() {
   const [matchCount, setMatchCount] = useState<number | null>(null);
 
   useEffect(() => {
-    const normalized = query.trim().toLowerCase();
-    const sections = document.querySelectorAll<HTMLElement>('main section[id]');
-    let matches = 0;
-    sections.forEach((section) => {
-      if (!normalized) {
-        section.style.display = '';
-        matches++;
-        return;
-      }
-      const text = (section.textContent || '').toLowerCase();
-      const hit = text.includes(normalized);
-      section.style.display = hit ? '' : 'none';
-      if (hit) matches++;
+    const raf = requestAnimationFrame(() => {
+      setMatchCount(filterDocsSections(query));
     });
-    setMatchCount(normalized ? matches : null);
+    return () => cancelAnimationFrame(raf);
   }, [query]);
 
   const updateUrlQuery = (next: string) => {
     setQuery(next);
+    setMatchCount(filterDocsSections(next));
     const params = new URLSearchParams(searchParams.toString());
     if (next.trim()) {
       params.set('search', next);
@@ -50,7 +58,7 @@ export default function DocsSearch() {
           role="searchbox"
           value={query}
           onChange={(e) => updateUrlQuery(e.target.value)}
-          placeholder="Search documentation (e.g. MCP, Python, Hackathon)..."
+          placeholder="Search docs (MCP, Python, Billing)..."
           aria-label="Search documentation"
           className="w-full pl-10 pr-9 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-500 focus:bg-white transition-all"
         />
