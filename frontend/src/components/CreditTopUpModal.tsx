@@ -37,10 +37,10 @@ interface PackageItem {
 }
 
 const DEFAULT_PRESET_PACKAGES: PackageItem[] = [
-  { credits: 50, priceInr: 80, priceUsd: 1.00, label: 'Starter', badge: null, desc: '1 mo Basic tier' },
-  { credits: 100, priceInr: 160, priceUsd: 2.00, label: 'Developer', badge: 'Popular', desc: 'Standard pack' },
-  { credits: 300, priceInr: 400, priceUsd: 5.00, label: 'Team', badge: '17% OFF', desc: 'Best value for 2+ apps' },
-  { credits: 600, priceInr: 720, priceUsd: 9.00, label: 'Pro Scale', badge: '25% OFF', desc: 'Heavy production loads' },
+  { credits: 50, priceInr: 80, priceUsd: 1.00, label: 'Starter', badge: null, desc: '₹1.60/cr · Great to try paid' },
+  { credits: 100, priceInr: 160, priceUsd: 2.00, label: 'Developer', badge: 'Popular', desc: '₹1.60/cr · Standard pack' },
+  { credits: 300, priceInr: 400, priceUsd: 5.00, label: 'Team', badge: '17% OFF', desc: '₹1.33/cr · Best for 2+ apps' },
+  { credits: 600, priceInr: 720, priceUsd: 9.00, label: 'Pro Scale', badge: '25% OFF', desc: '₹1.20/cr · Heavy workloads' },
 ];
 
 interface CreditPackageApiItem {
@@ -277,9 +277,15 @@ export default function CreditTopUpModal({
   };
 
   return (
-    <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-3 sm:p-4 animate-in fade-in duration-200">
-      <div 
-        className="bg-white rounded-3xl shadow-2xl border border-slate-100 max-w-lg w-full p-6 sm:p-8 relative max-h-[92vh] overflow-y-auto"
+    <div
+      className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-3 sm:p-4 animate-in fade-in duration-200"
+      onClick={onClose}
+    >
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="buy-credits-modal-title"
+        className="bg-white rounded-3xl shadow-2xl border border-slate-100 max-w-lg w-full p-5 sm:p-8 relative max-h-[92vh] overflow-y-auto"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Close Button */}
@@ -297,8 +303,8 @@ export default function CreditTopUpModal({
             <Zap size={22} className="fill-current text-blue-600" />
           </div>
           <div>
-            <h2 className="text-xl font-black text-slate-900 tracking-tight">Buy Compute Credits</h2>
-            <p className="text-xs text-slate-500 font-medium">Keep your servers active with zero interruption</p>
+            <h2 id="buy-credits-modal-title" className="text-xl font-black text-slate-900 tracking-tight">Buy Compute Credits</h2>
+            <p className="text-xs text-slate-500 font-medium">Keep your projects active with zero interruption</p>
           </div>
         </div>
 
@@ -307,7 +313,7 @@ export default function CreditTopUpModal({
           <button
             type="button"
             onClick={() => setMode('packages')}
-            className={`flex-1 py-2 rounded-xl transition-all cursor-pointer ${
+            className={`flex-1 py-2 px-2 rounded-xl transition-all cursor-pointer whitespace-nowrap ${
               mode === 'packages'
                 ? 'bg-white text-blue-600 shadow-xs'
                 : 'text-slate-500 hover:text-slate-800'
@@ -318,14 +324,14 @@ export default function CreditTopUpModal({
           <button
             type="button"
             onClick={() => setMode('hackathon')}
-            className={`flex-1 py-2 rounded-xl transition-all flex items-center justify-center space-x-1 cursor-pointer ${
+            className={`flex-1 py-2 px-2 rounded-xl transition-all flex items-center justify-center space-x-1 cursor-pointer whitespace-nowrap ${
               mode === 'hackathon'
                 ? 'bg-white text-orange-600 shadow-xs'
                 : 'text-slate-500 hover:text-slate-800'
             }`}
           >
-            <Flame size={13} className="text-orange-500 fill-orange-500" />
-            <span>Weekend Pass</span>
+            <Flame size={13} className="text-orange-500 fill-orange-500 shrink-0" />
+            <span>Pass</span>
           </button>
           <button
             type="button"
@@ -355,7 +361,7 @@ export default function CreditTopUpModal({
 
         {/* Content Mode 1: Credit Packages */}
         {mode === 'packages' && (
-          <div className="grid grid-cols-2 gap-3 mb-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
             {packages.map((pkg) => {
               const isSelected = selectedCredits === pkg.credits;
               return (
@@ -363,18 +369,20 @@ export default function CreditTopUpModal({
                   key={pkg.credits}
                   type="button"
                   onClick={() => setSelectedCredits(pkg.credits)}
-                  className={`p-4 rounded-2xl border-2 text-left transition-all relative cursor-pointer ${
+                  className={`p-4 rounded-2xl border-2 text-left transition-all cursor-pointer ${
                     isSelected
                       ? 'border-blue-600 bg-blue-50/50 shadow-md shadow-blue-500/10'
                       : 'border-slate-100 hover:border-slate-300 bg-white'
                   }`}
                 >
-                  {pkg.badge && (
-                    <span className="absolute top-2.5 right-2.5 text-[9px] font-black uppercase tracking-wider bg-blue-600 text-white px-2 py-0.5 rounded-full">
-                      {pkg.badge}
-                    </span>
-                  )}
-                  <div className="text-xs font-bold text-slate-400 uppercase tracking-wider">{pkg.label}</div>
+                  <div className="flex items-center justify-between gap-2 mb-0.5">
+                    <span className="text-xs font-bold text-slate-400 uppercase tracking-wider truncate">{pkg.label}</span>
+                    {pkg.badge && (
+                      <span className="text-[9px] font-black uppercase tracking-wider bg-blue-600 text-white px-2 py-0.5 rounded-full whitespace-nowrap shrink-0">
+                        {pkg.badge}
+                      </span>
+                    )}
+                  </div>
                   <div className="text-lg font-black text-slate-900 mt-0.5">
                     {pkg.credits} <span className="text-xs font-semibold text-slate-400">credits</span>
                   </div>
@@ -415,7 +423,7 @@ export default function CreditTopUpModal({
             </div>
             <div className="mt-4 pt-3 border-t border-orange-200/60 flex items-center justify-between">
               <span className="text-xs font-semibold text-slate-500">Flat one-time fee:</span>
-              <span className="text-xl font-black text-orange-600">₹49 <span className="text-xs font-bold text-slate-400">(~$0.59)</span></span>
+              <span className="text-xl font-black text-orange-600">₹49 <span className="text-xs font-bold text-slate-400">(~$0.61)</span></span>
             </div>
           </div>
         )}
@@ -486,7 +494,7 @@ export default function CreditTopUpModal({
         </button>
 
         {/* Trust Badges */}
-        <div className="mt-4 flex items-center justify-center space-x-4 text-[10px] font-bold text-slate-400 uppercase tracking-widest">
+        <div className="mt-4 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[10px] font-bold text-slate-400 uppercase tracking-wider text-center">
           <div className="flex items-center space-x-1">
             <ShieldCheck size={12} className="text-emerald-500" />
             <span>256-Bit SSL Secure</span>

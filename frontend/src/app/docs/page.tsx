@@ -128,10 +128,11 @@ export default function DocsPage() {
           </Suspense>
 
           {/* Mobile & Tablet Section Navigation Drawer */}
-          <details className="lg:hidden mb-10 rounded-2xl border border-slate-200 bg-slate-50/70 p-4">
+          <details className="group lg:hidden mb-10 rounded-2xl border border-slate-200 bg-slate-50/70 p-4">
             <summary className="text-xs font-black uppercase tracking-widest text-slate-700 cursor-pointer flex items-center justify-between select-none">
               <span>Jump to Section</span>
-              <span className="text-[10px] font-bold text-[#0052FF]">Tap to expand</span>
+              <span className="text-[10px] font-bold text-[#0052FF] group-open:hidden">Tap to expand</span>
+              <span className="text-[10px] font-bold text-[#0052FF] hidden group-open:inline">Tap to collapse</span>
             </summary>
             <div className="mt-4 pt-3 border-t border-slate-200 grid grid-cols-2 sm:grid-cols-3 gap-x-4 gap-y-2 text-xs font-semibold text-slate-600">
               <a href="#what-is-codehost" className="hover:text-[#0052FF]">What is CodeHost?</a>
@@ -293,7 +294,7 @@ export default function DocsPage() {
                 </div>
                 <div className="flex items-start gap-4 p-5 rounded-2xl bg-slate-50 border border-slate-100">
                   <span className="text-[10px] font-black text-[#0052FF] uppercase tracking-widest bg-blue-50 px-2 py-1 rounded-lg flex-shrink-0">4. Run</span>
-                  <p className="text-sm text-slate-600">A container is created from the image with resource limits applied. Traefik routes traffic to your container automatically.</p>
+                  <p className="text-sm text-slate-600">A container is created from the image with resource limits applied. Nginx + ACME routes HTTPS traffic to your container automatically.</p>
                 </div>
                 <div className="flex items-start gap-4 p-5 rounded-2xl bg-slate-50 border border-slate-100">
                   <span className="text-[10px] font-black text-[#0052FF] uppercase tracking-widest bg-blue-50 px-2 py-1 rounded-lg flex-shrink-0">5. Live</span>
@@ -515,7 +516,7 @@ export default function DocsPage() {
                 </div>
               </div>
               <p className="text-xs text-slate-500">
-                <em>Note: If you run background WebSocket bots or continuous Cron jobs that must stay warm 24/7, you can toggle Always-On in project settings.</em>
+                <em>Note: Paid tiers (Basic, Pro, Business) run 24/7 uninterrupted with no weekly renewals — ideal for WebSocket bots, APIs, and continuous workloads.</em>
               </p>
             </section>
 
@@ -969,19 +970,27 @@ app.listen(PORT, () => console.log(\`Server running on port \${PORT}\`));`}</Cod
                   <p className="text-sm font-bold text-blue-600 mt-2">₹160 ($2.00)</p>
                   <p className="text-[10px] text-slate-400 mt-1">Standard pack</p>
                 </div>
-                <div className="p-4 rounded-xl border border-blue-100 bg-blue-50/30 shadow-sm relative overflow-hidden">
-                   <div className="absolute top-0 right-0 px-2 py-0.5 bg-blue-600 text-white text-[8px] font-black uppercase tracking-tighter">Save 17%</div>
-                  <p className="text-xs font-black text-slate-400 uppercase tracking-widest mb-1">Team</p>
-                  <p className="text-xl font-black text-slate-900">300 Credits</p>
-                  <p className="text-sm font-bold text-blue-600 mt-2">₹400 ($5.00)</p>
-                  <p className="text-[10px] text-slate-400 mt-1">2+ apps</p>
+                <div className="p-4 rounded-xl border border-blue-200 bg-blue-50/40 shadow-sm flex flex-col justify-between">
+                  <div>
+                    <div className="flex items-center justify-between gap-1 mb-1">
+                      <p className="text-xs font-black text-slate-500 uppercase tracking-widest">Team</p>
+                      <span className="px-1.5 py-0.5 rounded bg-blue-600 text-white text-[9px] font-black uppercase whitespace-nowrap">Save 17%</span>
+                    </div>
+                    <p className="text-xl font-black text-slate-900">300 Credits</p>
+                    <p className="text-sm font-bold text-blue-600 mt-2">₹400 ($5.00)</p>
+                  </div>
+                  <p className="text-[10px] text-slate-500 mt-1">2+ apps · ₹1.33/cr</p>
                 </div>
-                <div className="p-4 rounded-xl border border-slate-100 bg-white shadow-sm relative overflow-hidden">
-                   <div className="absolute top-0 right-0 px-2 py-0.5 bg-emerald-600 text-white text-[8px] font-black uppercase tracking-tighter">Save 25%</div>
-                  <p className="text-xs font-black text-slate-400 uppercase tracking-widest mb-1">Pro Scale</p>
-                  <p className="text-xl font-black text-slate-900">600 Credits</p>
-                  <p className="text-sm font-bold text-blue-600 mt-2">₹720 ($9.00)</p>
-                  <p className="text-[10px] text-slate-400 mt-1">Heavy workloads</p>
+                <div className="p-4 rounded-xl border border-emerald-200 bg-emerald-50/30 shadow-sm flex flex-col justify-between">
+                  <div>
+                    <div className="flex items-center justify-between gap-1 mb-1">
+                      <p className="text-xs font-black text-slate-500 uppercase tracking-widest">Pro Scale</p>
+                      <span className="px-1.5 py-0.5 rounded bg-emerald-600 text-white text-[9px] font-black uppercase whitespace-nowrap">Save 25%</span>
+                    </div>
+                    <p className="text-xl font-black text-slate-900">600 Credits</p>
+                    <p className="text-sm font-bold text-blue-600 mt-2">₹720 ($9.00)</p>
+                  </div>
+                  <p className="text-[10px] text-slate-500 mt-1">Heavy loads · ₹1.20/cr</p>
                 </div>
                 <div className="p-4 rounded-xl border border-purple-100 bg-purple-50/30 shadow-sm relative overflow-hidden">
                   <p className="text-xs font-black text-purple-600 uppercase tracking-widest mb-1">Custom</p>
@@ -1203,7 +1212,7 @@ app.listen(PORT, () => console.log(\`Server running on port \${PORT}\`));`}</Cod
                     </tr>
                     <tr className="border-b border-slate-50">
                       <td className="py-3 pr-4 font-semibold">Credits/Month</td>
-                      <td className="py-3 pr-4">0 (Free Forever)</td>
+                      <td className="py-3 pr-4">0 (7-day renewable)</td>
                       <td className="py-3 pr-4">50 (₹80)</td>
                       <td className="py-3 pr-4">150 (₹240)</td>
                       <td className="py-3">400 (₹640)</td>

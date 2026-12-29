@@ -62,7 +62,7 @@ export default function EmptyServersState({ isUnverified }: EmptyServersStatePro
             <div className="bg-white rounded-xl border border-slate-200/90 p-3 flex items-center justify-center shadow-2xs">
               <Image
                 src="/illustrations/launch-first-server.png"
-                alt="Launch your first CodeHost server"
+                alt="Launch your first CodeHost project"
                 width={420}
                 height={315}
                 className="w-full max-w-[260px] h-auto object-contain mix-blend-multiply"
@@ -135,7 +135,7 @@ export default function EmptyServersState({ isUnverified }: EmptyServersStatePro
           )}
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3.5">
           {FEATURED_TEMPLATE_IDS.map((tplId) => {
             const tpl = STARTER_TEMPLATES_MAP[tplId];
             if (!tpl) return null;

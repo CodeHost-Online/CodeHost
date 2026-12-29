@@ -147,10 +147,10 @@ export default function McpSetupCard({
       </button>
 
       {/* Compact 3-step micro-guide */}
-      <div className="grid grid-cols-3 gap-1.5 bg-slate-50 border border-slate-200/80 rounded-xl p-2 text-[11px] font-semibold text-slate-600 text-center">
-        <span className="truncate">1. Copy prompt</span>
-        <span className="truncate border-x border-slate-200/80 px-1">2. Paste in AI chat</span>
-        <span className="truncate">3. Press Enter</span>
+      <div className="grid grid-cols-3 gap-1 bg-slate-50 border border-slate-200/80 rounded-xl p-2 text-[10px] sm:text-[11px] font-semibold text-slate-600 text-center">
+        <span className="leading-tight">1. Copy</span>
+        <span className="leading-tight border-x border-slate-200/80 px-1">2. Paste in AI</span>
+        <span className="leading-tight">3. Enter</span>
       </div>
 
       {mcpToken && (

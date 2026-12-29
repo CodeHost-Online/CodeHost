@@ -1,6 +1,6 @@
 # CodeHost
 
-> Developer-first Cloud Platform & PaaS for students and engineering teams. Deploy Next.js, Node.js, Python (FastAPI/Django/Flask), Go, Rust, Docker containers, and databases in seconds with automated Let's Encrypt TLS, isolated cgroups, transparent prepaid credits, and a native Model Context Protocol (MCP) server for AI-driven deployments.
+> Developer-first Cloud Platform & PaaS for students and engineering teams. Deploy Next.js, Node.js, Python (FastAPI/Django/Flask), Go, Rust, and Docker containers in seconds (external DB URLs supported; managed DBs coming soon) with automated Let's Encrypt TLS, isolated cgroups, transparent prepaid credits, and a native Model Context Protocol (MCP) server for AI-driven deployments.
 
 ## Overview
 CodeHost removes cloud DevOps complexity with automatic framework detection across 20+ stacks, instant `https://<project-name>.code-host.online` subdomains, and predictable prepaid compute credits (`1 credit = ₹1.60 / $0.02`).

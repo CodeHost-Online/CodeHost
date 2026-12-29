@@ -175,7 +175,7 @@ export default function TermsPage() {
             <h2 className="text-xl font-black text-[#0A0B0F] mb-4">Contact</h2>
             <p>
               If you have any questions about these Terms, reach out to us at{' '}
-              <a href="mailto:support@code-host.online" className="text-[#0052FF] font-semibold hover:underline">support@code-host.online</a>.
+              <a href="mailto:contact@code-host.online" className="text-[#0052FF] font-semibold hover:underline">contact@code-host.online</a>.
             </p>
           </section>
         </div>

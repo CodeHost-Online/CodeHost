@@ -838,8 +838,10 @@ router.get('/trustpilot-prompt', requireAuth, async (req: AuthRequest, res) => {
     }
 
     const accountAgeMs = Date.now() - new Date(dbUser.createdAt).getTime();
+    // Avoid interrupting brand-new users on their first deploy or undeployed project
     const hasMeaningfulUsage =
-      successfulDeployments >= 1 || (projectCount >= 1 && accountAgeMs >= 5 * 60 * 1000);
+      successfulDeployments >= 2 ||
+      (successfulDeployments >= 1 && projectCount >= 1 && accountAgeMs >= 24 * 60 * 60 * 1000);
 
     return res.json({
       eligible: hasMeaningfulUsage,

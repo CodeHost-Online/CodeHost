@@ -130,8 +130,15 @@ function SignupForm() {
       return;
     }
 
+    const trimmedUsername = username.trim();
+    if (trimmedUsername.length < 3 || trimmedUsername.length > 30) {
+      setError('Username must be between 3 and 30 characters.');
+      setLoading(false);
+      return;
+    }
+
     const usernameRegex = /^[a-zA-Z0-9_-]+$/;
-    if (!usernameRegex.test(username)) {
+    if (!usernameRegex.test(trimmedUsername)) {
       setError('Username can only contain letters, numbers, underscores and hyphens.');
       setLoading(false);
       return;
@@ -179,7 +186,7 @@ function SignupForm() {
         <div className="hidden lg:flex lg:col-span-5 bg-slate-50/80 border-r border-slate-200/80 p-7 flex-col justify-center gap-6">
           <div>
             <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-white border border-slate-200 text-[10px] font-mono font-bold uppercase tracking-wider text-[#0052FF]">
-              Free Forever Tier
+              Free Tier · 7-Day Renewable
             </span>
             <h3 className="text-xl font-black text-[#0A0B0F] tracking-tight mt-3">
               Your project live in under 30 seconds.
@@ -264,7 +271,7 @@ function SignupForm() {
           />
         )}
 
-        <form className="space-y-3 relative" onSubmit={handleSubmit}>
+        <form className="space-y-2.5 relative" onSubmit={handleSubmit} noValidate>
           {/* Off-screen honeypot trap for automated signup scripts */}
           <div
             aria-hidden="true"
@@ -298,7 +305,9 @@ function SignupForm() {
               <input
                 type="text"
                 required
-                className="block w-full rounded-xl border border-slate-200 py-2 px-3.5 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 sm:text-sm"
+                minLength={3}
+                maxLength={30}
+                className="block w-full rounded-xl border border-slate-200 py-1.5 px-3.5 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 sm:text-sm"
                 placeholder="alexdev"
                 value={username}
                 onChange={(e) => setUsername(e.target.value.toLowerCase())}
@@ -343,7 +352,7 @@ function SignupForm() {
                 <button
                   type="button"
                   onClick={() => setShowPassword((v) => !v)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 cursor-pointer"
+                  className="absolute right-1.5 top-1/2 -translate-y-1/2 p-2 text-slate-400 hover:text-slate-700 cursor-pointer"
                   aria-label={showPassword ? 'Hide password' : 'Show password'}
                 >
                   {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}

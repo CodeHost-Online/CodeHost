@@ -61,9 +61,9 @@ export default function OverviewMetricsBar({
 
   return (
     <div className="bg-white rounded-2xl border border-slate-200/85 overflow-hidden shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
-      <div className="grid grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-2 xl:grid-cols-4">
         {/* 1. Active Projects */}
-        <div className="p-4 sm:p-5 border-b border-r border-slate-200/80 lg:border-b-0 flex flex-col justify-between min-w-0">
+        <div className="p-4 sm:p-5 border-b border-r border-slate-200/80 xl:border-b-0 flex flex-col justify-between min-w-0">
           <div className="flex items-center justify-between gap-2">
             <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400 truncate">
               Active Projects
@@ -87,17 +87,17 @@ export default function OverviewMetricsBar({
         </div>
 
         {/* 2. Project Slots */}
-        <div className="p-4 sm:p-5 border-b border-slate-200/80 lg:border-b-0 lg:border-r flex flex-col justify-between min-w-0">
-          <div className="flex items-center justify-between gap-2">
+        <div className="p-4 sm:p-5 border-b border-slate-200/80 xl:border-b-0 xl:border-r flex flex-col justify-between min-w-0">
+          <div className="flex items-center justify-between gap-1.5 min-w-0">
             <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400 truncate">
-              Project Slots
+              Slots
             </span>
             {isLimitReached ? (
-              <span className="text-[10px] font-semibold text-amber-700 bg-amber-50 border border-amber-200/80 px-1.5 py-0.5 rounded-md">
-                Limit reached
+              <span className="text-[10px] font-semibold text-amber-700 bg-amber-50 border border-amber-200/80 px-1.5 py-0.5 rounded-md whitespace-nowrap shrink-0">
+                Full
               </span>
             ) : (
-              <span className="text-[10px] font-mono font-medium text-slate-500 tabular-nums">
+              <span className="text-[10px] font-mono font-medium text-slate-500 tabular-nums whitespace-nowrap shrink-0">
                 {serverLimit - projects.length} free
               </span>
             )}

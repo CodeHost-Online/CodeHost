@@ -70,7 +70,7 @@ export function SiteFooter() {
                 </Link>
               </li>
               <li>
-                <Link href="/docs" className="hover:text-blue-600 transition-colors">
+                <Link href="/docs#how-to-deploy" className="hover:text-blue-600 transition-colors">
                   Dockerfile Custom Sandboxes
                 </Link>
               </li>
@@ -80,7 +80,7 @@ export function SiteFooter() {
                 </Link>
               </li>
               <li>
-                <Link href="/dashboard/profile" className="hover:text-blue-600 transition-colors">
+                <Link href="/docs#mcp-server" className="hover:text-blue-600 transition-colors">
                   AI &amp; MCP Setup
                 </Link>
               </li>
@@ -175,9 +175,9 @@ export function SiteFooter() {
                 </Link>
               </li>
               <li>
-                <Link href="/#pricing" className="hover:text-blue-600 transition-colors flex items-center space-x-1.5">
-                  <span>Student Hackathon Grants</span>
-                  <span className="text-[9px] font-black uppercase px-1.5 py-0.2 bg-emerald-100 text-emerald-700 rounded-full">Apply</span>
+                <Link href="/#hackathon" className="hover:text-blue-600 transition-colors flex items-center space-x-1.5">
+                  <span>Weekend Hackathon Pass</span>
+                  <span className="text-[9px] font-black uppercase px-1.5 py-0.2 bg-amber-100 text-amber-700 rounded-full">₹49</span>
                 </Link>
               </li>
               <li>

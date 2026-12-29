@@ -18,7 +18,7 @@ export const STARTER_TEMPLATES_MAP: Record<string, StarterTemplateDefinition> = 
     name: 'Next.js Fullstack Starter',
     tag: 'React & Next.js',
     badge: 'Popular',
-    description: 'App Router starter pre-configured for standalone zero-DevOps production hosting.',
+    description: 'App Router starter ready for instant cloud hosting.',
     files: [
       {
         path: 'package.json',
@@ -132,7 +132,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     name: 'Python FastAPI & AI Agent',
     tag: 'Python & FastAPI',
     badge: 'AI Ready',
-    description: 'Async Python API microservice with interactive Swagger docs and /predict endpoint.',
+    description: 'Async Python API with Swagger docs and /predict.',
     files: [
       {
         path: 'requirements.txt',
@@ -179,7 +179,7 @@ async def predict(prompt: str = "Hello CodeHost"):
     name: 'Node Express Microservice',
     tag: 'Node.js & Express',
     badge: 'Real-time',
-    description: 'Clean Express REST service with health check endpoint and environment awareness.',
+    description: 'Lightweight Express REST API with /health endpoint.',
     files: [
       {
         path: 'package.json',
@@ -233,7 +233,7 @@ app.listen(port, '0.0.0.0', () => {
     name: 'Modern Static Portfolio',
     tag: 'HTML5 & CDN',
     badge: 'Instant CDN',
-    description: 'Zero-overhead static portfolio site served via Nginx with automatic HTTPS.',
+    description: 'Fast static portfolio site with automatic HTTPS.',
     files: [
       {
         path: 'index.html',
@@ -243,6 +243,7 @@ app.listen(port, '0.0.0.0', () => {
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Developer Portfolio — Hosted on CodeHost</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230052FF'/%3E%3Ctext x='16' y='21' font-size='16' font-family='sans-serif' font-weight='bold' text-anchor='middle' fill='white'%3EC%3C/text%3E%3C/svg%3E" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>

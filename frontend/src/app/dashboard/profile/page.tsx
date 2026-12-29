@@ -370,11 +370,11 @@ export default function ProfilePage() {
                 <label className="text-[10px] font-black uppercase tracking-widest text-slate-400 block mb-1">Email Address</label>
                 <div className="p-4 bg-slate-50 rounded-2xl border border-slate-100 flex items-center space-x-3">
                   <Mail size={16} className="text-slate-400 shrink-0" />
-                  <span className="text-sm font-bold text-slate-900 truncate">{user?.email}</span>
+                  <span className="text-xs sm:text-sm font-bold text-slate-900 break-all">{user?.email}</span>
                 </div>
               </div>
               <div>
-                <label className="text-[10px] font-black uppercase tracking-widest text-slate-400 block mb-1">Server Limit</label>
+                <label className="text-[10px] font-black uppercase tracking-widest text-slate-400 block mb-1">Project Limit</label>
                 <div className="p-4 bg-slate-50 rounded-2xl border border-slate-100 flex items-center space-x-3">
                   <Server size={16} className="text-slate-400 shrink-0" />
                   <span className="text-sm font-bold text-slate-900">
@@ -537,9 +537,9 @@ export default function ProfilePage() {
                   <button
                     type="submit"
                     disabled={passwordLoading}
-                    className="flex-1 py-2.5 bg-[#0052FF] hover:bg-blue-700 text-white rounded-xl text-xs font-black uppercase tracking-wider transition disabled:opacity-50 cursor-pointer"
+                    className="flex-1 py-2.5 px-3 bg-[#0052FF] hover:bg-blue-700 text-white rounded-xl text-xs font-bold transition disabled:opacity-50 cursor-pointer whitespace-nowrap"
                   >
-                    {passwordLoading ? 'Saving...' : 'Update Password'}
+                    {passwordLoading ? 'Saving...' : 'Save Password'}
                   </button>
                 </div>
               </form>

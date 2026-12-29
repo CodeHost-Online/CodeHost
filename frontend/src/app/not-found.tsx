@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowLeft, Gamepad2, Home } from 'lucide-react';
@@ -11,6 +11,10 @@ import { SiteFooter } from '@/components/SiteFooter';
 export default function NotFound() {
   const currentPath = useClientPathname('/requested-route');
   const [playMode, setPlayMode] = useState(false);
+
+  useEffect(() => {
+    document.title = '404 — Page Not Found | CodeHost';
+  }, []);
 
   return (
     <div className="min-h-screen bg-white text-[#0A0B0F] flex flex-col justify-between">
@@ -24,7 +28,7 @@ export default function NotFound() {
                 <span className="text-amber-500">4</span>
               </h1>
               <h2 className="text-3xl sm:text-4xl font-black tracking-tight text-[#0A0B0F] mt-3">
-                Oops! Something went <span className="text-[#0052FF]">wrong.</span>
+                Page not <span className="text-[#0052FF]">found.</span>
               </h2>
               <p className="text-sm sm:text-base text-slate-500 mt-3 leading-relaxed max-w-md mx-auto lg:mx-0">
                 We couldn&apos;t find <span className="font-mono text-slate-700">{currentPath}</span>. Head back home or launch our mini-game while you&apos;re here.

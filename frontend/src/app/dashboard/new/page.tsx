@@ -222,7 +222,7 @@ function NewProjectContent() {
           </div>
         )}
 
-        {isLimitReached && (
+        {!tiersLoading && isLimitReached && (
           <div className="rounded-2xl bg-white border border-amber-300 p-5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex items-start space-x-3">
               <div className="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200 text-amber-600 flex items-center justify-center shrink-0">
@@ -292,8 +292,18 @@ function NewProjectContent() {
           </ol>
         </nav>
 
+        {tiersLoading && (
+          <div className="bg-white rounded-3xl border border-slate-200/90 p-8 sm:p-10 space-y-6 animate-pulse">
+            <div className="h-8 w-64 bg-slate-100 rounded-xl mx-auto" />
+            <div className="h-14 max-w-2xl bg-slate-100 rounded-2xl mx-auto" />
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 max-w-3xl mx-auto">
+              {[1, 2, 3].map((n) => <div key={n} className="h-24 bg-slate-100 rounded-2xl" />)}
+            </div>
+          </div>
+        )}
+
         {/* Step 1: Name & Starter */}
-        {step === 1 && (
+        {!tiersLoading && step === 1 && (
           <div className="bg-white rounded-3xl shadow-xs border border-slate-200/90 p-5 sm:p-8 lg:p-10 space-y-8">
             <div className="text-center max-w-lg mx-auto">
               <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">Create a New Project</h2>
@@ -351,6 +361,21 @@ function NewProjectContent() {
                 </p>
               )}
             </div>
+
+            {selectedTemplateId !== 'blank' && STARTER_TEMPLATES_MAP[selectedTemplateId] && (
+              <div className="max-w-2xl mx-auto px-3.5 py-2 rounded-xl bg-blue-50/70 border border-blue-200/80 flex items-center justify-between gap-2 text-xs">
+                <span className="font-semibold text-slate-700 truncate">
+                  Selected template: <strong className="text-[#0052FF]">{STARTER_TEMPLATES_MAP[selectedTemplateId].name}</strong>
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setSelectedTemplateId('blank')}
+                  className="text-[11px] font-bold text-slate-500 hover:text-slate-800 shrink-0 cursor-pointer"
+                >
+                  Change
+                </button>
+              </div>
+            )}
 
             {/* Starter Templates Picker */}
             <div className="max-w-3xl mx-auto space-y-3 pt-1">
@@ -434,11 +459,18 @@ function NewProjectContent() {
 
               <button
                 type="button"
-                onClick={() => { setError(''); setStep(2); }}
-                disabled={loading || !isNameValid || isLimitReached}
+                onClick={() => {
+                  if (isLimitReached) {
+                    void handleUnlockSlot();
+                  } else {
+                    setError('');
+                    setStep(2);
+                  }
+                }}
+                disabled={loading || unlockingSlot || (!isLimitReached && !isNameValid)}
                 className="w-full rounded-2xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 px-6 py-3.5 text-xs font-bold disabled:opacity-40 disabled:cursor-not-allowed transition-all flex items-center justify-center space-x-2 cursor-pointer"
               >
-                <span>Customize Plan &amp; 24/7 Uptime</span>
+                <span>{isLimitReached ? (unlockingSlot ? 'Unlocking Slot...' : 'Unlock +1 Slot (25 cr)') : 'Customize Plan & 24/7 Uptime'}</span>
                 <ArrowRight size={14} />
               </button>
 

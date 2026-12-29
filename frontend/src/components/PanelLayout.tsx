@@ -135,14 +135,18 @@ export default function PanelLayout({
   const handleLogout = async () => {
     const token = localStorage.getItem('token');
     const refreshToken = localStorage.getItem('refreshToken');
+    clearClientAuth();
     if (token && refreshToken) {
-      await fetchApi('/auth/logout', {
+      void fetch(`${process.env.NEXT_PUBLIC_API_URL || 'https://api.code-host.online'}/auth/logout`, {
         method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`,
+        },
         body: JSON.stringify({ refreshToken }),
       }).catch(() => {});
     }
-    clearClientAuth();
-    router.push('/');
+    router.replace('/login');
   };
 
   const workspaceNavItems: NavItem[] = [
@@ -373,7 +377,7 @@ export default function PanelLayout({
             </button>
 
             {isProfileMenuOpen && (
-              <div className="absolute bottom-full left-0 mb-2 w-64 bg-white rounded-xl border border-slate-200/90 shadow-lg p-3 z-50 animate-fadeIn">
+              <div className="absolute bottom-full left-0 mb-2 w-64 bg-white rounded-xl border border-slate-200 shadow-xl p-3 z-50">
                 <div className="flex items-center space-x-2.5 pb-2.5 mb-2 border-b border-slate-100">
                   {effectiveUser ? (
                     <>

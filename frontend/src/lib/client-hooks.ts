@@ -25,6 +25,8 @@ export function useHasAuthToken(): boolean {
 
 export function useClientPathname(fallback = '/requested-route'): string {
   const pathname = usePathname();
+  const mounted = useIsMounted();
+  if (!mounted) return fallback;
   return pathname || fallback;
 }
 

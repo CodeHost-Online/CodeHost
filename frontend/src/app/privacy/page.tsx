@@ -81,7 +81,7 @@ export default function PrivacyPage() {
             <p className="mb-4">CodeHost relies on the following third-party infrastructure and services:</p>
             <ul className="list-disc pl-6 space-y-2">
               <li><strong>Docker:</strong> Used for building and running project containers in isolated environments.</li>
-              <li><strong>Traefik:</strong> Reverse proxy handling dynamic routing and SSL termination.</li>
+              <li><strong>Nginx + ACME:</strong> Reverse proxy handling dynamic routing and automated SSL termination.</li>
               <li><strong>PostgreSQL:</strong> Database for storing user accounts, project metadata, and deployment records.</li>
               <li><strong>Redis:</strong> Used for caching, session management, and real-time event handling.</li>
               <li><strong>Google OAuth:</strong> If you choose to sign in with Google, we exchange an authorization code with Google&apos;s servers to receive your name, email address, and Google user ID. We do not store your Google password or access token beyond the initial sign-in.</li>
@@ -90,7 +90,7 @@ export default function PrivacyPage() {
               <li><strong>SMTP (Email):</strong> We use an email delivery service to send verification emails. Only your email address and the verification link are transmitted.</li>
             </ul>
             <p className="mt-4">
-              Infrastructure services (Docker, Traefik, PostgreSQL, Redis) operate within our own servers and do not receive your personal data directly. OAuth providers only receive data as part of the standard OAuth 2.0 authorization flow initiated by you.
+              Infrastructure services (Docker, Nginx + ACME, PostgreSQL, Redis) operate within our own servers and do not receive your personal data directly. OAuth providers only receive data as part of the standard OAuth 2.0 authorization flow initiated by you.
             </p>
           </section>
 
@@ -106,7 +106,7 @@ export default function PrivacyPage() {
             </ul>
             <p className="mt-4">
               To exercise any of these rights, contact us at{' '}
-              <a href="mailto:support@code-host.online" className="text-[#0052FF] font-semibold hover:underline">support@code-host.online</a>.
+              <a href="mailto:contact@code-host.online" className="text-[#0052FF] font-semibold hover:underline">contact@code-host.online</a>.
             </p>
           </section>
 
@@ -123,7 +123,7 @@ export default function PrivacyPage() {
             <h2 className="text-xl font-black text-[#0A0B0F] mb-4">Contact</h2>
             <p>
               If you have questions or concerns about this Privacy Policy, reach out to us at{' '}
-              <a href="mailto:support@code-host.online" className="text-[#0052FF] font-semibold hover:underline">support@code-host.online</a>.
+              <a href="mailto:contact@code-host.online" className="text-[#0052FF] font-semibold hover:underline">contact@code-host.online</a>.
             </p>
           </section>
         </div>

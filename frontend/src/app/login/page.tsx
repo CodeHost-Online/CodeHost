@@ -130,7 +130,7 @@ function LoginForm() {
   const signupHref = signupQuery.toString() ? `/signup?${signupQuery.toString()}` : '/signup';
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#FAFAFA] px-4 pt-24 pb-12 sm:px-6 lg:px-8">
+    <div className="flex min-h-screen items-center justify-center bg-[#FAFAFA] px-4 pt-24 pb-12 sm:px-6 lg:px-8 overflow-x-hidden">
       <div className="w-full max-w-4xl bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden grid grid-cols-1 lg:grid-cols-12">
         <div className="hidden lg:flex lg:col-span-5 bg-slate-50/80 border-r border-slate-200/80 p-8 flex-col justify-between">
           <div>
@@ -265,7 +265,7 @@ function LoginForm() {
                   <button
                     type="button"
                     onClick={() => setShowPassword((v) => !v)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 cursor-pointer"
+                    className="absolute right-1.5 top-1/2 -translate-y-1/2 p-2 text-slate-400 hover:text-slate-700 cursor-pointer"
                     aria-label={showPassword ? 'Hide password' : 'Show password'}
                   >
                     {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}

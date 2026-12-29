@@ -65,7 +65,7 @@ function BillingContent() {
   const [purchasing, setPurchasing] = useState<number | null>(null);
   const [customAmount, setCustomAmount] = useState<number | string>(() => {
     const parsed = initialCredits ? parseInt(initialCredits, 10) : NaN;
-    return !isNaN(parsed) && parsed >= 10 ? parsed : 250;
+    return !isNaN(parsed) && parsed >= 10 ? parsed : 100;
   });
   const [razorpayKeyId, setRazorpayKeyId] = useState<string>('');
   const [paymentError, setPaymentError] = useState<string | null>(null);
@@ -457,17 +457,17 @@ function BillingContent() {
             {/* Scale-to-Zero Savings Card */}
             <div className="bg-white rounded-3xl p-6 border border-slate-200/90 shadow-sm flex flex-col justify-between flex-1">
               <div className="flex items-center justify-between mb-3">
-                <span className="text-[10px] font-black uppercase tracking-wider text-slate-400">Efficiency</span>
-                <span className="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-bold text-[10px] border border-emerald-100">
-                  Scale-to-Zero
+                <span className="text-[10px] font-black uppercase tracking-wider text-slate-400">Plan Burn Rates</span>
+                <span className="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-bold text-[10px] border border-emerald-100 whitespace-nowrap">
+                  7-Day Free Cycle
                 </span>
               </div>
               <div>
-                <div className="text-2xl font-black text-slate-900 flex items-center space-x-1">
-                  <span>₹0.00 / hr</span>
+                <div className="text-xl font-black text-slate-900">
+                  <span>Free ₹0 · Paid from 50 cr/mo</span>
                 </div>
                 <p className="text-xs text-slate-500 mt-1 leading-relaxed">
-                  Free-tier servers run for 7 days and email a 1-click renewal reminder before pausing. Paid plans stay online 24/7 uninterrupted.
+                  Basic 50 cr/mo · Pro 150 cr/mo · Business 400 cr/mo. Free projects renew weekly via email in 1 click; paid plans run 24/7.
                 </p>
               </div>
               <div className="mt-4 pt-3 border-t border-slate-100 flex items-center text-[11px] text-emerald-600 font-bold space-x-1">
@@ -515,18 +515,18 @@ function BillingContent() {
               </div>
             </div>
 
-            <div className="flex sm:flex-col items-center sm:items-end justify-between w-full lg:w-auto gap-4 shrink-0 pt-4 lg:pt-0 border-t lg:border-t-0 border-slate-200">
-              <div className="text-left sm:text-right">
-                <div className="flex items-baseline space-x-1">
+            <div className="flex flex-col sm:flex-row lg:flex-col items-stretch sm:items-center lg:items-end justify-between w-full lg:w-auto gap-3 shrink-0 pt-4 lg:pt-0 border-t lg:border-t-0 border-slate-200">
+              <div className="text-left lg:text-right">
+                <div className="flex items-baseline gap-1 whitespace-nowrap">
                   <span className="text-4xl font-black text-slate-900 font-mono">₹49</span>
-                  <span className="text-xs font-bold text-slate-500 uppercase">/ 72h</span>
+                  <span className="text-xs font-bold text-slate-500 uppercase whitespace-nowrap">/ 72h</span>
                 </div>
-                <span className="block text-[10px] font-bold text-amber-600 uppercase tracking-wider">One-time payment</span>
+                <span className="block text-[10px] font-bold text-amber-600 uppercase tracking-wider whitespace-nowrap">One-time payment</span>
               </div>
               <button
                 onClick={handlePurchaseHackathon}
                 disabled={purchasing !== null}
-                className="px-7 py-3.5 bg-slate-900 hover:bg-slate-800 text-white rounded-2xl text-xs font-black uppercase tracking-wider transition-colors disabled:opacity-50 flex items-center space-x-2 cursor-pointer"
+                className="px-6 py-3.5 bg-slate-900 hover:bg-slate-800 text-white rounded-2xl text-xs font-black uppercase tracking-wider transition-colors disabled:opacity-50 flex items-center justify-center space-x-2 cursor-pointer whitespace-nowrap shrink-0"
               >
                 {purchasing === -1 ? (
                   <Loader2 size={16} className="animate-spin" />
@@ -556,7 +556,7 @@ function BillingContent() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5 items-stretch">
             {packages.map((pkg, idx) => {
               const has100 = packages.some((p) => p.credits === 100);
               const isPopular = has100 ? pkg.credits === 100 : idx === 1;
@@ -661,7 +661,7 @@ function BillingContent() {
               <div className="mt-6 space-y-4">
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="text-xs font-bold text-slate-400 mr-2">Quick Presets:</span>
-                  {[50, 100, 250, 500, 1000].map((preset) => (
+                  {[50, 100, 150, 200].map((preset) => (
                     <button
                       key={preset}
                       type="button"
@@ -695,8 +695,31 @@ function BillingContent() {
                   </div>
                 </div>
 
-                <div className="flex flex-col sm:flex-row items-center gap-4 pt-2">
-                  <div className="relative w-full sm:w-64 shrink-0">
+                {!isNaN(parsedCustomCredits) && parsedCustomCredits >= 250 && (
+                  <div className="rounded-2xl border border-blue-200 bg-blue-50 px-4 py-3 text-xs text-blue-900 flex flex-wrap items-center justify-between gap-2">
+                    <span>
+                      <strong>Better value available:</strong>{' '}
+                      {parsedCustomCredits >= 450
+                        ? 'The Pro Scale pack gives 600 credits for ₹720 (25% off).'
+                        : 'The Team pack gives 300 credits for ₹400 (17% off) — same or lower cost than custom.'}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        parsedCustomCredits >= 450
+                          ? handlePurchase(600, 'Pro Scale (600 Credits)')
+                          : handlePurchase(300, 'Team (300 Credits)')
+                      }
+                      disabled={purchasing !== null}
+                      className="px-3 py-1.5 rounded-xl bg-[#0052FF] hover:bg-blue-700 text-white font-bold text-[11px] whitespace-nowrap cursor-pointer"
+                    >
+                      {parsedCustomCredits >= 450 ? 'Buy 600 cr (₹720)' : 'Buy 300 cr (₹400)'}
+                    </button>
+                  </div>
+                )}
+
+                <div className="flex flex-wrap items-center gap-3 pt-2">
+                  <div className="relative w-full sm:w-52 shrink-0">
                     <input
                       type="number"
                       min="10"
@@ -709,21 +732,19 @@ function BillingContent() {
                     <span className="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400 uppercase pointer-events-none">credits</span>
                   </div>
 
-                  <div className="flex items-center space-x-3 text-left w-full sm:w-auto">
-                    <div>
-                      <span className="text-2xl sm:text-3xl font-black text-slate-900 font-mono">
-                        ₹{customPriceInr}
-                      </span>
-                      <span className="text-xs font-bold text-slate-400 ml-1.5">
-                        (${customPriceUsd} USD)
-                      </span>
-                    </div>
+                  <div className="flex items-baseline gap-1.5 whitespace-nowrap">
+                    <span className="text-2xl sm:text-3xl font-black text-slate-900 font-mono">
+                      ₹{customPriceInr}
+                    </span>
+                    <span className="text-xs font-bold text-slate-400 whitespace-nowrap">
+                      (${customPriceUsd} USD)
+                    </span>
                   </div>
 
                   <button
                     onClick={() => handlePurchase(parsedCustomCredits, `Custom (${parsedCustomCredits} Credits)`)}
                     disabled={purchasing !== null || isNaN(parsedCustomCredits) || parsedCustomCredits < 10}
-                    className="w-full sm:w-auto ml-auto px-8 py-3.5 bg-blue-600 hover:bg-blue-500 text-white rounded-2xl text-xs font-black uppercase tracking-wider transition-all shadow-lg shadow-blue-600/25 disabled:opacity-50 flex items-center justify-center space-x-2 shrink-0 cursor-pointer active:scale-95"
+                    className="w-full sm:w-auto sm:ml-auto px-6 py-3.5 bg-blue-600 hover:bg-blue-500 text-white rounded-2xl text-xs font-black uppercase tracking-wider transition-all shadow-lg shadow-blue-600/25 disabled:opacity-50 flex items-center justify-center space-x-2 shrink-0 whitespace-nowrap cursor-pointer active:scale-95"
                   >
                     {purchasing === parsedCustomCredits ? (
                       <Loader2 size={16} className="animate-spin" />

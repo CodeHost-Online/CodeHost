@@ -666,6 +666,9 @@ function DashboardContent() {
           onClick={() => setIsAiPromptOpen(false)}
         >
           <div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Deploy with AI Prompt"
             className="w-full max-w-xl bg-white rounded-3xl border border-slate-200 shadow-2xl p-6 space-y-4 relative"
             onClick={(e) => e.stopPropagation()}
           >

@@ -367,32 +367,32 @@ const TECH_STACKS = [
   {
     name: "PostgreSQL 16",
     category: "databases",
-    tag: "Managed ACID Relational DB",
-    detect: "1-Click DB",
+    tag: "External DB Today · Managed Soon",
+    detect: "DATABASE_URL",
     icon: PostgresIcon,
     accent: "#336791",
     glow: "rgba(51, 103, 145, 0.16)",
-    badge: "Database"
+    badge: "Soon"
   },
   {
     name: "Redis 7 Cache",
     category: "databases",
-    tag: "In-Memory Sub-ms Pub/Sub",
-    detect: "1-Click Cache",
+    tag: "External Cache Today · Managed Soon",
+    detect: "REDIS_URL",
     icon: RedisIcon,
     accent: "#DC382D",
     glow: "rgba(220, 56, 45, 0.16)",
-    badge: "In-Memory"
+    badge: "Soon"
   },
   {
     name: "MongoDB",
     category: "databases",
-    tag: "Document Store & NoSQL",
-    detect: "1-Click NoSQL",
+    tag: "External Atlas URL Supported",
+    detect: "MONGODB_URI",
     icon: MongoIcon,
     accent: "#47A248",
     glow: "rgba(71, 162, 72, 0.16)",
-    badge: "NoSQL"
+    badge: "External"
   },
   {
     name: "Custom Docker",
@@ -1172,7 +1172,9 @@ export default function Home() {
                   </div>
 
                   <div className="mt-3.5 pt-2.5 border-t border-slate-100 flex items-center justify-between text-[10px] font-mono">
-                    <span className="text-slate-500 font-sans font-medium text-[9px] uppercase tracking-wider">Detects</span>
+                    <span className="text-slate-500 font-sans font-medium text-[9px] uppercase tracking-wider">
+                      {stack.category === 'databases' && stack.name !== 'Custom Docker' ? 'Connect' : 'Detects'}
+                    </span>
                     <span className="font-bold text-slate-700 bg-slate-50 px-1.5 py-0.5 rounded border border-slate-200/60 group-hover:bg-blue-50 group-hover:text-blue-700 transition-colors">
                       {stack.detect}
                     </span>
@@ -1213,7 +1215,9 @@ export default function Home() {
                   </div>
 
                   <div className="mt-3.5 pt-2.5 border-t border-slate-100 flex items-center justify-between text-[10px] font-mono">
-                    <span className="text-slate-500 font-sans font-medium text-[9px] uppercase tracking-wider">Detects</span>
+                    <span className="text-slate-500 font-sans font-medium text-[9px] uppercase tracking-wider">
+                      {stack.category === 'databases' && stack.name !== 'Custom Docker' ? 'Connect' : 'Detects'}
+                    </span>
                     <span className="font-bold text-slate-700 bg-slate-50 px-1.5 py-0.5 rounded border border-slate-200/60 group-hover:bg-blue-50 group-hover:text-blue-700 transition-colors">
                       {stack.detect}
                     </span>
@@ -1403,11 +1407,11 @@ export default function Home() {
                 </div>
                 <div className="flex items-start space-x-2.5">
                   <CheckCircle2 size={16} className="text-emerald-500 shrink-0 mt-0.5" />
-                  <span><strong>Scale-to-Zero in 280ms:</strong> Pay ₹0 when sleeping</span>
+                  <span><strong>7-Day Free Renewal:</strong> Click once weekly to stay online at ₹0</span>
                 </div>
                 <div className="flex items-start space-x-2.5">
                   <CheckCircle2 size={16} className="text-emerald-500 shrink-0 mt-0.5" />
-                  <span><strong>Forever Free Tier:</strong> 1 live project forever at ₹0</span>
+                  <span><strong>Free Tier at ₹0:</strong> 1 live project with no credit card</span>
                 </div>
                 <div className="flex items-start space-x-2.5">
                   <CheckCircle2 size={16} className="text-emerald-500 shrink-0 mt-0.5" />
@@ -1490,7 +1494,7 @@ export default function Home() {
       </section>
 
       {/* Pricing Section */}
-      <section id="pricing" className="py-16 sm:py-24 px-4 sm:px-6 bg-slate-50 border-t border-slate-100">
+      <section id="pricing" className="py-16 sm:py-24 px-4 sm:px-6 bg-slate-50 border-t border-slate-100 scroll-mt-20">
         <div className="max-w-7xl mx-auto">
           <div className="pricing-heading text-center mb-12 sm:mb-16">
             <h2 className="text-sm font-black uppercase tracking-[0.3em] text-brand-gradient mb-4">Transparent Pricing</h2>
@@ -1511,7 +1515,7 @@ export default function Home() {
                    <p className="text-xs font-medium text-slate-500 mb-5">For students &amp; class projects</p>
                    <div className="flex items-baseline space-x-1 pb-6 mb-6 border-b border-slate-100">
                       <span className="text-4xl font-black text-slate-900 tracking-tight">₹0</span>
-                      <span className="text-slate-500 font-semibold text-xs">/ forever</span>
+                      <span className="text-slate-500 font-semibold text-xs">/ 7-day renewable</span>
                    </div>
                    <ul className="space-y-3 mb-8">
                       <li className="flex items-center space-x-2.5 text-xs font-medium text-slate-600">
@@ -1525,6 +1529,10 @@ export default function Home() {
                       <li className="flex items-center space-x-2.5 text-xs font-medium text-slate-600">
                          <CheckCircle2 size={15} className="text-emerald-500 shrink-0" />
                          <span>1GB NVMe Storage</span>
+                      </li>
+                      <li className="flex items-center space-x-2.5 text-xs font-medium text-slate-600">
+                         <CheckCircle2 size={15} className="text-emerald-500 shrink-0" />
+                         <span>1-click weekly email renewal</span>
                       </li>
                       <li className="flex items-center space-x-2.5 text-xs font-medium text-slate-600">
                          <CheckCircle2 size={15} className="text-emerald-500 shrink-0" />
@@ -1741,8 +1749,10 @@ export default function Home() {
               className="bg-white rounded-2xl border border-slate-200 overflow-hidden transition-all"
             >
               <button
+                type="button"
+                aria-expanded={openFaq === idx}
                 onClick={() => setOpenFaq(openFaq === idx ? null : idx)}
-                className="w-full px-6 py-5 flex items-center justify-between text-left font-black text-slate-900 text-base hover:text-blue-600 transition-colors"
+                className="w-full px-6 py-5 flex items-center justify-between text-left font-black text-slate-900 text-base hover:text-blue-600 transition-colors cursor-pointer"
               >
                 <span>{item.q}</span>
                 <ChevronDown
@@ -1779,12 +1789,12 @@ export default function Home() {
                 ))}
               </div>
               <span className="text-[11px] font-black uppercase tracking-wider text-slate-800">
-                Verified on Trustpilot
+                Community Feedback
               </span>
             </div>
 
             <h2 className="text-2xl sm:text-3xl font-black text-[#0A0B0F] tracking-tight">
-              We&apos;re officially on Trustpilot
+              Share your experience on Trustpilot
             </h2>
             <p className="text-sm text-slate-600 font-medium leading-relaxed">
               Deployed a class project, hackathon demo, or side hustle on CodeHost? Take 1 minute to share an honest review on Trustpilot and help fellow developers discover zero-DevOps hosting.

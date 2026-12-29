@@ -108,7 +108,7 @@ export default function InvoicePage() {
               </div>
               <p className="text-sm text-slate-500 font-medium max-w-xs">
                 CodeHost Online Services<br/>
-                support@code-host.online
+                contact@code-host.online
               </p>
             </div>
             <div className="text-right">

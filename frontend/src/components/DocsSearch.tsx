@@ -9,18 +9,24 @@ export default function DocsSearch() {
   const searchParams = useSearchParams();
   const urlQuery = searchParams.get('search') || '';
   const [query, setQuery] = useState(urlQuery);
+  const [matchCount, setMatchCount] = useState<number | null>(null);
 
   useEffect(() => {
     const normalized = query.trim().toLowerCase();
     const sections = document.querySelectorAll<HTMLElement>('main section[id]');
+    let matches = 0;
     sections.forEach((section) => {
       if (!normalized) {
         section.style.display = '';
+        matches++;
         return;
       }
       const text = (section.textContent || '').toLowerCase();
-      section.style.display = text.includes(normalized) ? '' : 'none';
+      const hit = text.includes(normalized);
+      section.style.display = hit ? '' : 'none';
+      if (hit) matches++;
     });
+    setMatchCount(normalized ? matches : null);
   }, [query]);
 
   const updateUrlQuery = (next: string) => {
@@ -40,7 +46,8 @@ export default function DocsSearch() {
       <div className="relative max-w-md">
         <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
         <input
-          type="search"
+          type="text"
+          role="searchbox"
           value={query}
           onChange={(e) => updateUrlQuery(e.target.value)}
           placeholder="Search documentation (e.g. MCP, Python, Hackathon)..."
@@ -52,12 +59,26 @@ export default function DocsSearch() {
             type="button"
             onClick={() => updateUrlQuery('')}
             aria-label="Clear search"
-            className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 cursor-pointer"
+            className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-700 cursor-pointer"
           >
             <X size={14} />
           </button>
         )}
       </div>
+      {matchCount === 0 && (
+        <div className="mt-4 max-w-md rounded-2xl border border-slate-200 bg-slate-50 px-5 py-4 text-sm text-slate-600 flex items-center justify-between gap-3">
+          <span>
+            No documentation sections match <strong className="text-slate-900">&ldquo;{query.trim()}&rdquo;</strong>.
+          </span>
+          <button
+            type="button"
+            onClick={() => updateUrlQuery('')}
+            className="shrink-0 px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-bold text-[#0052FF] hover:bg-blue-50 cursor-pointer"
+          >
+            Clear
+          </button>
+        </div>
+      )}
     </div>
   );
 }

@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import { ExternalLink, Star, X } from 'lucide-react';
-import { fetchApi } from '@/lib/api';
+import { AUTH_CHANGE_EVENT, fetchApi } from '@/lib/api';
 
 const TRUSTPILOT_URL = 'https://www.trustpilot.com/evaluate/code-host.online';
 
@@ -61,9 +61,19 @@ export default function TrustpilotReviewPrompt({ userKey }: TrustpilotReviewProm
         });
     }, 1800);
 
+    const onAuthChange = () => {
+      if (!localStorage.getItem('token')) {
+        cancelled = true;
+        clearTimeout(timer);
+        setVisible(false);
+      }
+    };
+    window.addEventListener(AUTH_CHANGE_EVENT, onAuthChange);
+
     return () => {
       cancelled = true;
       clearTimeout(timer);
+      window.removeEventListener(AUTH_CHANGE_EVENT, onAuthChange);
     };
   }, [userKey]);
 
