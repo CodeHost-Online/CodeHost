@@ -153,7 +153,7 @@ Launch pre-configured, production-ready fullstack applications and APIs with zer
 
 ### 2. Clone Repository
 ```bash
-git clone https://github.com/Arsh-Pathan/CodeHost.git
+git clone https://github.com/CodeHost-Online/CodeHost.git
 cd CodeHost
 ```
 

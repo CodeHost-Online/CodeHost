@@ -152,7 +152,7 @@ export function SiteFooter() {
                 </Link>
               </li>
               <li>
-                <Link href="https://github.com/Arsh-Pathan/CodeHost" target="_blank" className="hover:text-slate-900 transition-colors flex items-center space-x-1">
+                <Link href="https://github.com/CodeHost-Online/CodeHost" target="_blank" className="hover:text-slate-900 transition-colors flex items-center space-x-1">
                   <span>GitHub Organization</span>
                   <ArrowUpRight size={13} />
                 </Link>

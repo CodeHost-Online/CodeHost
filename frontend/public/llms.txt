@@ -11,7 +11,7 @@ CodeHost removes cloud DevOps complexity with automatic framework detection acro
 - **Trustpilot Reviews**: https://www.trustpilot.com/review/code-host.online
 - **Full LLM Reference**: https://code-host.online/llms-full.txt
 - **MCP Server Endpoint**: https://api.code-host.online/mcp
-- **GitHub**: https://github.com/Arsh-Pathan/CodeHost
+- **GitHub**: https://github.com/CodeHost-Online/CodeHost
 
 ## Compute Tiers & Pricing
 - **Free (INR 0 / 7-Day Renewable)**: 128 MB RAM, 0.5 vCPU, 1 GB NVMe storage, 1 active project (+1 slot for 25 cr), 7-day renewable active cycle, 10 deploys/day, `.code-host.online` subdomain with TLS.

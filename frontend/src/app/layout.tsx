@@ -126,7 +126,7 @@ const jsonLd = {
         "url": "https://code-host.online/logo.png",
       },
       "sameAs": [
-        "https://github.com/Arsh-Pathan/CodeHost",
+        "https://github.com/CodeHost-Online/CodeHost",
         "https://discord.gg/gsh2qpEXT4",
         "https://www.trustpilot.com/review/code-host.online"
       ]

@@ -40,7 +40,7 @@ services:
 
   # --- CodeHost Services ---
   api:
-    image: ghcr.io/arsh-pathan/codehost-api:latest
+    image: ghcr.io/codehost-online/codehost-api:latest
     container_name: codehost-api
     user: "${PUID:-1000}:${PGID:-1000}"
     group_add:
@@ -81,7 +81,7 @@ services:
         max-size: "10m"
 
   web:
-    image: ghcr.io/arsh-pathan/codehost-web:latest
+    image: ghcr.io/codehost-online/codehost-web:latest
     container_name: codehost-web
     user: "${PUID:-1000}:${PGID:-1000}"
     depends_on:
