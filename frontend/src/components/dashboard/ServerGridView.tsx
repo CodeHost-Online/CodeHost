@@ -73,7 +73,7 @@ export default function ServerGridView({
           <div
             key={project.id}
             style={{ animationDelay: staggerDelay }}
-            className="group bg-white rounded-2xl border border-slate-200/85 overflow-hidden hover:border-slate-300 hover:shadow-md transition-all flex flex-col justify-between animate-fadeIn shadow-[0_1px_2px_rgba(15,23,42,0.03)]"
+            className="group bg-white dark:bg-[#11131A] rounded-2xl border border-slate-200/85 dark:border-slate-800 overflow-hidden hover:border-slate-300 dark:hover:border-slate-700 hover:shadow-md transition-all flex flex-col justify-between animate-fadeIn shadow-[0_1px_2px_rgba(15,23,42,0.03)]"
           >
             <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
               {/* Card Header */}
@@ -89,13 +89,13 @@ export default function ServerGridView({
                     <div className="min-w-0">
                       <Link
                         href={`/dashboard/project/${project.id}`}
-                        className="block text-base font-bold text-[#0A0B0F] group-hover:text-[#0052FF] transition-colors truncate"
+                        className="block text-base font-bold text-[#0A0B0F] dark:text-slate-50 group-hover:text-[#0052FF] transition-colors truncate"
                       >
                         {project.name}
                       </Link>
                       <div className="flex flex-wrap items-center gap-1.5 mt-0.5">
                         {project.customDomain ? (
-                          <span className="text-[10px] font-mono font-semibold text-[#0052FF]">
+                          <span className="text-[10px] font-mono font-semibold text-[#0052FF] dark:text-blue-400">
                             Custom domain
                           </span>
                         ) : (
@@ -104,7 +104,7 @@ export default function ServerGridView({
                         {showOwner && project.user && (
                           <span
                             title={project.user.email}
-                            className="text-[10px] font-mono font-semibold px-1.5 py-0.2 rounded bg-slate-100 text-slate-700 border border-slate-200/80"
+                            className="text-[10px] font-mono font-semibold px-1.5 py-0.2 rounded bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-800"
                           >
                             @{project.user.username}
                           </span>
@@ -112,7 +112,7 @@ export default function ServerGridView({
                         {renewSoon && (
                           <Link
                             href={`/dashboard/project/${project.id}?renew=1`}
-                            className="text-[9px] font-mono font-bold uppercase px-1.5 py-0.2 rounded bg-amber-50 text-amber-700 border border-amber-200/90 hover:bg-amber-100"
+                            className="text-[9px] font-mono font-bold uppercase px-1.5 py-0.2 rounded bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-400 border border-amber-200/90 hover:bg-amber-100"
                           >
                             Renew soon
                           </Link>
@@ -134,12 +134,12 @@ export default function ServerGridView({
                 </div>
 
                 {/* Recessed URL Bar */}
-                <div className="bg-slate-50/90 border border-slate-200/80 rounded-xl px-3 py-2 flex items-center justify-between gap-2">
+                <div className="bg-slate-50/90 dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-800 rounded-xl px-3 py-2 flex items-center justify-between gap-2">
                   <div className="flex items-center space-x-2 min-w-0">
                     <Globe size={13} className={isRunning ? 'text-[#0052FF] shrink-0' : 'text-slate-400 shrink-0'} />
                     <span
                       className={`text-xs font-mono truncate ${
-                        isRunning ? 'text-slate-700' : 'text-slate-400'
+                        isRunning ? 'text-slate-700 dark:text-slate-200' : 'text-slate-400'
                       }`}
                     >
                       {domain}
@@ -151,7 +151,7 @@ export default function ServerGridView({
                       onClick={() => onCopyUrl(project.id, domain)}
                       title="Copy server URL"
                       aria-label={`Copy URL for ${project.name}`}
-                      className="p-1 rounded-md text-slate-400 hover:text-slate-700 hover:bg-slate-200/60 transition-colors cursor-pointer"
+                      className="p-1 rounded-md text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-200/60 transition-colors cursor-pointer"
                     >
                       {copiedId === project.id ? (
                         <Check size={13} className="text-emerald-600" />
@@ -176,28 +176,28 @@ export default function ServerGridView({
 
                 {/* 2-Cell Inset Metadata Strip */}
                 <div className="grid grid-cols-2 gap-2.5">
-                  <div className="rounded-xl border border-slate-200/75 bg-slate-50/40 px-3 py-2 min-w-0">
+                  <div className="rounded-xl border border-slate-200/75 dark:border-slate-800 bg-slate-50/40 dark:bg-slate-900/50 px-3 py-2 min-w-0">
                     <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
                       Source
                     </p>
                     <div className="mt-1 flex items-center space-x-1.5 min-w-0">
                       {repoSlug ? (
                         <>
-                          <GitBranch size={12} className="text-[#0052FF] shrink-0" />
-                          <span className="text-xs font-medium text-slate-700 truncate" title={repoSlug}>
+                          <GitBranch size={12} className="text-[#0052FF] dark:text-blue-400 shrink-0" />
+                          <span className="text-xs font-medium text-slate-700 dark:text-slate-200 truncate" title={repoSlug}>
                             {repoSlug}
                           </span>
                         </>
                       ) : (
                         <>
                           <FolderCode size={12} className="text-slate-400 shrink-0" />
-                          <span className="text-xs font-medium text-slate-600 truncate">Files / ZIP</span>
+                          <span className="text-xs font-medium text-slate-600 dark:text-slate-300 truncate">Files / ZIP</span>
                         </>
                       )}
                     </div>
                   </div>
 
-                  <div className="rounded-xl border border-slate-200/75 bg-slate-50/40 px-3 py-2 min-w-0">
+                  <div className="rounded-xl border border-slate-200/75 dark:border-slate-800 bg-slate-50/40 dark:bg-slate-900/50 px-3 py-2 min-w-0">
                     <div className="flex items-center justify-between gap-1">
                       <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
                         Compute
@@ -208,7 +208,7 @@ export default function ServerGridView({
                         {tier.label}
                       </span>
                     </div>
-                    <p className="mt-1 text-xs font-mono font-semibold text-slate-700 truncate tabular-nums">
+                    <p className="mt-1 text-xs font-mono font-semibold text-slate-700 dark:text-slate-200 truncate tabular-nums">
                       {tier.cpus} vCPU · {formatRamMb(tier.ramMb)}
                     </p>
                   </div>
@@ -216,7 +216,7 @@ export default function ServerGridView({
               </div>
 
               {/* Footer */}
-              <div className="pt-3.5 border-t border-slate-100 flex items-center justify-between gap-2">
+              <div className="pt-3.5 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between gap-2">
                 <span
                   title={formatExactTime(updatedAt)}
                   className="text-[11px] text-slate-400 font-medium truncate"
@@ -232,8 +232,8 @@ export default function ServerGridView({
                       disabled={busy}
                       className={`h-8 px-2.5 inline-flex items-center space-x-1 rounded-lg text-[11px] font-semibold border transition-colors cursor-pointer disabled:opacity-50 ${
                         isRunning
-                          ? 'bg-white border-slate-200/90 text-slate-600 hover:text-rose-600 hover:border-rose-200'
-                          : 'bg-emerald-50 border-emerald-200/80 text-emerald-700 hover:bg-emerald-100'
+                          ? 'bg-white dark:bg-slate-900 border-slate-200/90 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:text-rose-600 dark:hover:text-rose-400 hover:border-rose-200 dark:hover:border-rose-800/70'
+                          : 'bg-emerald-50 dark:bg-emerald-950/60 border-emerald-200/80 dark:border-emerald-800/70 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-900/60'
                       }`}
                     >
                       {busy ? (
@@ -249,7 +249,7 @@ export default function ServerGridView({
 
                   <Link
                     href={`/dashboard/project/${project.id}`}
-                    className="h-8 px-2.5 inline-flex items-center space-x-1 rounded-lg bg-slate-900 hover:bg-[#0052FF] text-white text-[11px] font-semibold transition-colors"
+                    className="h-8 px-2.5 inline-flex items-center space-x-1 rounded-lg bg-slate-900 dark:bg-slate-800 dark:border dark:border-slate-700 hover:bg-[#0052FF] dark:hover:bg-[#0052FF] dark:hover:border-[#0052FF] text-white text-[11px] font-semibold transition-colors"
                   >
                     <Terminal size={12} />
                     <span>Console</span>

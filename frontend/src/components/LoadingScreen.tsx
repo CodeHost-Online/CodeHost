@@ -60,7 +60,7 @@ export const LoadingScreen = () => {
     return (
         <div
             ref={containerRef}
-            className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-white"
+            className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-white dark:bg-[#11131A]"
         >
             <div className="absolute inset-0 z-0 pointer-events-none opacity-[0.1]"
                  style={{ backgroundImage: 'radial-gradient(#0052FF 2px, transparent 2px)', backgroundSize: '60px 60px' }} />
@@ -70,7 +70,7 @@ export const LoadingScreen = () => {
                 style={{ opacity: 0, filter: "blur(24px)", scale: 3 }}
             >
                 <Logo className="w-20 h-20 drop-shadow-2xl" />
-                <div className="text-5xl font-black tracking-tighter text-[#0A0B0F]">
+                <div className="text-5xl font-black tracking-tighter text-[#0A0B0F] dark:text-slate-50">
                     Code<span className="text-brand-gradient">Host</span>
                 </div>
             </div>

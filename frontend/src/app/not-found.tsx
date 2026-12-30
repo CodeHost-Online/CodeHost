@@ -17,21 +17,21 @@ export default function NotFound() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-white text-[#0A0B0F] flex flex-col justify-between">
+    <div className="min-h-screen bg-white dark:bg-[#11131A] text-[#0A0B0F] dark:text-slate-50 flex flex-col justify-between">
       <main className="flex-1 flex items-center justify-center px-6 pt-32 pb-20">
         <div className="w-full max-w-5xl grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* Left Copy & Actions */}
           <div className="lg:col-span-6 space-y-5 text-center lg:text-left">
             <div>
-              <h1 className="text-7xl sm:text-8xl font-black tracking-tighter leading-none text-[#0A0B0F] select-none">
-                4<span className="text-[#0052FF]">0</span>
+              <h1 className="text-7xl sm:text-8xl font-black tracking-tighter leading-none text-[#0A0B0F] dark:text-slate-50 select-none">
+                4<span className="text-[#0052FF] dark:text-blue-400">0</span>
                 <span className="text-amber-500">4</span>
               </h1>
-              <h2 className="text-3xl sm:text-4xl font-black tracking-tight text-[#0A0B0F] mt-3">
-                Page not <span className="text-[#0052FF]">found.</span>
+              <h2 className="text-3xl sm:text-4xl font-black tracking-tight text-[#0A0B0F] dark:text-slate-50 mt-3">
+                Page not <span className="text-[#0052FF] dark:text-blue-400">found.</span>
               </h2>
-              <p className="text-sm sm:text-base text-slate-500 mt-3 leading-relaxed max-w-md mx-auto lg:mx-0">
-                We couldn&apos;t find <span className="font-mono text-slate-700">{currentPath}</span>. Head back home or launch our mini-game while you&apos;re here.
+              <p className="text-sm sm:text-base text-slate-500 dark:text-slate-400 mt-3 leading-relaxed max-w-md mx-auto lg:mx-0">
+                We couldn&apos;t find <span className="font-mono text-slate-700 dark:text-slate-200">{currentPath}</span>. Head back home or launch our mini-game while you&apos;re here.
               </p>
             </div>
 
@@ -64,13 +64,13 @@ export default function NotFound() {
             {playMode ? (
               <div className="w-full max-w-md space-y-2">
                 <div className="flex items-center justify-between px-1">
-                  <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-slate-500">
+                  <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                     Edge Mini-Game &middot; Catch 200 OK
                   </span>
                   <button
                     type="button"
                     onClick={() => setPlayMode(false)}
-                    className="text-xs font-semibold text-[#0052FF] hover:underline inline-flex items-center space-x-1 cursor-pointer"
+                    className="text-xs font-semibold text-[#0052FF] dark:text-blue-400 hover:underline inline-flex items-center space-x-1 cursor-pointer"
                   >
                     <ArrowLeft size={12} />
                     <span>Illustration</span>

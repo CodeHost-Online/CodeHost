@@ -568,7 +568,7 @@ export default function Home() {
   }, []);
 
    return (
-     <div ref={pageRef} className="min-h-screen bg-white font-sans text-slate-900 selection:bg-blue-100 selection:text-blue-900 overflow-x-clip">
+     <div ref={pageRef} className="min-h-screen bg-white dark:bg-[#11131A] font-sans text-slate-900 dark:text-slate-50 selection:bg-blue-100 selection:text-blue-900 overflow-x-clip">
        {/* Fixed Scroll Progress Bar */}
        <div aria-hidden="true" className="scroll-progress-bar fixed top-0 left-0 right-0 h-[2.5px] bg-[#0052FF] z-[60] pointer-events-none" />
 
@@ -592,19 +592,19 @@ export default function Home() {
           <div className="lg:col-span-6 flex flex-col items-center lg:items-start text-center lg:text-left">
             <Link
               href="#mcp"
-              className="hero-badge mb-6 inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-xs font-semibold text-slate-700 hover:border-blue-300 hover:text-[#0052FF] transition-colors shadow-2xs"
+              className="hero-badge mb-6 inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-white dark:bg-[#11131A] border border-slate-200 dark:border-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:border-blue-300 hover:text-[#0052FF] transition-colors shadow-2xs"
             >
-              <Sparkles size={13} className="text-[#0052FF]" />
+              <Sparkles size={13} className="text-[#0052FF] dark:text-blue-400" />
               <span>NEW · Deploy your app directly using AI (Claude, Cursor &amp; Antigravity)</span>
               <ArrowRight size={12} />
             </Link>
 
-            <h1 className="hero-title text-4xl sm:text-6xl xl:text-7xl font-black tracking-tightest leading-[1.03] mb-6 text-[#0A0B0F]">
+            <h1 className="hero-title text-4xl sm:text-6xl xl:text-7xl font-black tracking-tightest leading-[1.03] mb-6 text-[#0A0B0F] dark:text-slate-50">
               <span className="block">Cloud, Made</span>
               <span className="block text-brand-gradient">Simple</span>
             </h1>
 
-            <p className="hero-subtext text-base sm:text-lg text-slate-500 font-medium max-w-xl mb-8">
+            <p className="hero-subtext text-base sm:text-lg text-slate-500 dark:text-slate-400 font-medium max-w-xl mb-8">
               The simplest cloud platform for students &amp; developers. Deploy via GitHub, ZIP, or directly using AI agents — with zero DevOps.
             </p>
 
@@ -629,18 +629,18 @@ export default function Home() {
                   </>
                 ) : (
                   <>
-                    <Copy size={15} className="text-[#0052FF]" />
+                    <Copy size={15} className="text-[#0052FF] dark:text-blue-400" />
                     <span>Copy AI Prompt</span>
                   </>
                 )}
               </button>
             </div>
             {copiedPromptSource === 'hero' && (
-              <div className="mt-3 w-full max-w-xl rounded-xl border border-emerald-200 bg-emerald-50/90 px-3.5 py-2.5 text-left text-xs text-emerald-900 flex items-center justify-between gap-2">
+              <div className="mt-3 w-full max-w-xl rounded-xl border border-emerald-200 dark:border-emerald-800/70 bg-emerald-50/90 px-3.5 py-2.5 text-left text-xs text-emerald-900 flex items-center justify-between gap-2">
                 <span>
                   <strong>Prompt copied!</strong> Paste it into <strong>Cursor, Claude Code, Antigravity,</strong> or ChatGPT to connect CodeHost MCP.
                 </span>
-                <Link href="/dashboard/profile" className="shrink-0 font-bold text-emerald-700 underline hover:no-underline">
+                <Link href="/dashboard/profile" className="shrink-0 font-bold text-emerald-700 dark:text-emerald-400 underline hover:no-underline">
                   Get Token
                 </Link>
               </div>
@@ -666,20 +666,20 @@ export default function Home() {
       <section className="gsap-metrics-section py-10 sm:py-14 px-4 sm:px-6 max-w-5xl mx-auto relative z-20">
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10 text-center">
           <div className="gsap-metric">
-            <p className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">{serverCount !== null ? `${serverCount}+` : '—'}</p>
-            <p className="text-[11px] font-bold text-slate-500 uppercase tracking-widest mt-1.5">Active Containers</p>
+            <p className="text-3xl sm:text-4xl font-black text-slate-900 dark:text-slate-50 tracking-tight">{serverCount !== null ? `${serverCount}+` : '—'}</p>
+            <p className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest mt-1.5">Active Containers</p>
           </div>
           <div className="gsap-metric">
-            <p className="text-3xl sm:text-4xl font-black text-[#0052FF] tracking-tight">&lt;30s</p>
-            <p className="text-[11px] font-bold text-slate-500 uppercase tracking-widest mt-1.5">Avg. Deploy Time</p>
+            <p className="text-3xl sm:text-4xl font-black text-[#0052FF] dark:text-blue-400 tracking-tight">&lt;30s</p>
+            <p className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest mt-1.5">Avg. Deploy Time</p>
           </div>
           <div className="gsap-metric">
-            <p className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">99.98%</p>
-            <p className="text-[11px] font-bold text-slate-500 uppercase tracking-widest mt-1.5">Observed Uptime</p>
+            <p className="text-3xl sm:text-4xl font-black text-slate-900 dark:text-slate-50 tracking-tight">99.98%</p>
+            <p className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest mt-1.5">Observed Uptime</p>
           </div>
           <div className="gsap-metric">
             <p className="text-3xl sm:text-4xl font-black text-emerald-600 tracking-tight">0 Lines</p>
-            <p className="text-[11px] font-bold text-slate-500 uppercase tracking-widest mt-1.5">Server Config</p>
+            <p className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest mt-1.5">Server Config</p>
           </div>
         </div>
       </section>
@@ -687,50 +687,50 @@ export default function Home() {
       {/* 3-Step Process */}
       <section className="py-14 sm:py-20 px-4 sm:px-6 max-w-7xl mx-auto">
         <div className="gsap-steps-heading text-center mb-16">
-          <span className="text-[11px] font-black uppercase tracking-[0.25em] text-blue-600 bg-blue-50 px-3.5 py-1.5 rounded-full border border-blue-100">
+          <span className="text-[11px] font-black uppercase tracking-[0.25em] text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/50 px-3.5 py-1.5 rounded-full border border-blue-100 dark:border-blue-900/60">
             Frictionless Flow
           </span>
-          <h2 className="text-3xl md:text-5xl font-black text-slate-900 tracking-tight mt-4">
+          <h2 className="text-3xl md:text-5xl font-black text-slate-900 dark:text-slate-50 tracking-tight mt-4">
             How CodeHost works in 3 steps
           </h2>
-          <p className="text-slate-500 font-medium max-w-xl mx-auto mt-3">
+          <p className="text-slate-500 dark:text-slate-400 font-medium max-w-xl mx-auto mt-3">
             Go from local code on your laptop to a live, SSL-secured URL on the internet in under a minute.
           </p>
         </div>
 
         <div className="gsap-steps-grid grid grid-cols-1 md:grid-cols-3 gap-8">
-          <div className="bg-white rounded-3xl p-8 border border-slate-200/80 shadow-sm hover:shadow-xl transition-all relative overflow-hidden group flex flex-col justify-between">
+          <div className="bg-white dark:bg-[#11131A] rounded-3xl p-8 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-xl transition-all relative overflow-hidden group flex flex-col justify-between">
             <div>
-              <div className="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center font-black text-lg mb-6 group-hover:scale-110 transition-transform">
+              <div className="w-12 h-12 rounded-2xl bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 flex items-center justify-center font-black text-lg mb-6 group-hover:scale-110 transition-transform">
                 1
               </div>
-              <h3 className="text-xl font-black text-slate-900 mb-3">Connect or Upload</h3>
-              <p className="text-sm text-slate-500 font-medium leading-relaxed">
-                Link your GitHub repository with one click, or simply drag and drop a project <code className="text-blue-600 font-mono bg-blue-50 px-1.5 py-0.5 rounded text-xs">.zip</code> archive directly from your desktop.
+              <h3 className="text-xl font-black text-slate-900 dark:text-slate-50 mb-3">Connect or Upload</h3>
+              <p className="text-sm text-slate-500 dark:text-slate-400 font-medium leading-relaxed">
+                Link your GitHub repository with one click, or simply drag and drop a project <code className="text-blue-600 dark:text-blue-400 font-mono bg-blue-50 dark:bg-blue-950/50 px-1.5 py-0.5 rounded text-xs">.zip</code> archive directly from your desktop.
               </p>
             </div>
-            <div className="mt-6 rounded-2xl bg-slate-50 border border-slate-200/80 p-3.5 space-y-2">
-              <div className="flex items-center justify-between text-[11px] font-mono text-slate-700 bg-white px-3 py-2 rounded-xl border border-slate-200/70">
-                <span className="inline-flex items-center space-x-1.5 truncate"><GitBranch size={12} className="text-blue-600 shrink-0" /><span className="truncate">github.com/student/app</span></span>
-                <span className="text-[9px] font-sans font-bold text-blue-600 bg-blue-50 px-1.5 py-0.5 rounded">main</span>
+            <div className="mt-6 rounded-2xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 p-3.5 space-y-2">
+              <div className="flex items-center justify-between text-[11px] font-mono text-slate-700 dark:text-slate-200 bg-white dark:bg-[#11131A] px-3 py-2 rounded-xl border border-slate-200/70">
+                <span className="inline-flex items-center space-x-1.5 truncate"><GitBranch size={12} className="text-blue-600 dark:text-blue-400 shrink-0" /><span className="truncate">github.com/student/app</span></span>
+                <span className="text-[9px] font-sans font-bold text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/50 px-1.5 py-0.5 rounded">main</span>
               </div>
-              <div className="border border-dashed border-slate-300 rounded-xl py-2 text-center text-[10px] font-semibold text-slate-500">
+              <div className="border border-dashed border-slate-300 dark:border-slate-700 rounded-xl py-2 text-center text-[10px] font-semibold text-slate-500 dark:text-slate-400">
                 or drop project.zip here
               </div>
             </div>
           </div>
 
-          <div className="bg-white rounded-3xl p-8 border border-slate-200/80 shadow-sm hover:shadow-xl transition-all relative overflow-hidden group flex flex-col justify-between">
+          <div className="bg-white dark:bg-[#11131A] rounded-3xl p-8 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-xl transition-all relative overflow-hidden group flex flex-col justify-between">
             <div>
-              <div className="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center font-black text-lg mb-6 group-hover:scale-110 transition-transform">
+              <div className="w-12 h-12 rounded-2xl bg-amber-50 dark:bg-amber-950/50 text-amber-600 flex items-center justify-center font-black text-lg mb-6 group-hover:scale-110 transition-transform">
                 2
               </div>
-              <h3 className="text-xl font-black text-slate-900 mb-3">Auto-Detect & Build</h3>
-              <p className="text-sm text-slate-500 font-medium leading-relaxed">
+              <h3 className="text-xl font-black text-slate-900 dark:text-slate-50 mb-3">Auto-Detect & Build</h3>
+              <p className="text-sm text-slate-500 dark:text-slate-400 font-medium leading-relaxed">
                 Our intelligent builder automatically detects whether you&apos;re using Next.js, Python, Go, or a custom Dockerfile, installs dependencies, and compiles the container.
               </p>
             </div>
-            <div className="mt-6 rounded-2xl bg-slate-50 border border-slate-200/80 p-3.5 space-y-2.5">
+            <div className="mt-6 rounded-2xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 p-3.5 space-y-2.5">
               <div className="flex flex-wrap gap-1.5">
                 {["Next.js", "Python", "Go", "Dockerfile"].map((fw, idx) => (
                   <span key={fw} className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded-md border ${idx === 0 ? "bg-blue-600 text-white border-blue-600" : "bg-white text-slate-500 border-slate-200"}`}>
@@ -739,36 +739,36 @@ export default function Home() {
                 ))}
               </div>
               <div className="space-y-1">
-                <div className="flex justify-between text-[10px] font-mono text-slate-500">
+                <div className="flex justify-between text-[10px] font-mono text-slate-500 dark:text-slate-400">
                   <span>Building image...</span>
                   <span className="text-emerald-600 font-bold">100%</span>
                 </div>
-                <div className="h-1.5 bg-slate-200 rounded-full overflow-hidden">
+                <div className="h-1.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
                   <div className="h-full w-full bg-emerald-500 rounded-full" />
                 </div>
               </div>
             </div>
           </div>
 
-          <div className="bg-white rounded-3xl p-8 border border-slate-200/80 shadow-sm hover:shadow-xl transition-all relative overflow-hidden group flex flex-col justify-between">
+          <div className="bg-white dark:bg-[#11131A] rounded-3xl p-8 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-xl transition-all relative overflow-hidden group flex flex-col justify-between">
             <div>
-              <div className="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-black text-lg mb-6 group-hover:scale-110 transition-transform">
+              <div className="w-12 h-12 rounded-2xl bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 flex items-center justify-center font-black text-lg mb-6 group-hover:scale-110 transition-transform">
                 3
               </div>
-              <h3 className="text-xl font-black text-slate-900 mb-3">Live with Free SSL</h3>
-              <p className="text-sm text-slate-500 font-medium leading-relaxed">
-                Your container boots inside an isolated sandbox, automatically wired to our reverse proxy with an instant, secure <code className="text-emerald-600 font-mono bg-emerald-50 px-1.5 py-0.5 rounded text-xs">*.code-host.online</code> domain.
+              <h3 className="text-xl font-black text-slate-900 dark:text-slate-50 mb-3">Live with Free SSL</h3>
+              <p className="text-sm text-slate-500 dark:text-slate-400 font-medium leading-relaxed">
+                Your container boots inside an isolated sandbox, automatically wired to our reverse proxy with an instant, secure <code className="text-emerald-600 font-mono bg-emerald-50 dark:bg-emerald-950/50 px-1.5 py-0.5 rounded text-xs">*.code-host.online</code> domain.
               </p>
             </div>
-            <div className="mt-6 rounded-2xl bg-slate-50 border border-slate-200/80 p-3.5 space-y-2">
-              <div className="flex items-center justify-between bg-white px-3 py-2 rounded-xl border border-emerald-200">
-                <span className="inline-flex items-center space-x-1.5 text-[11px] font-mono text-slate-800 truncate">
+            <div className="mt-6 rounded-2xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 p-3.5 space-y-2">
+              <div className="flex items-center justify-between bg-white dark:bg-[#11131A] px-3 py-2 rounded-xl border border-emerald-200 dark:border-emerald-800/70">
+                <span className="inline-flex items-center space-x-1.5 text-[11px] font-mono text-slate-800 dark:text-slate-100 truncate">
                   <Globe size={12} className="text-emerald-600 shrink-0" />
                   <span className="truncate">https://app.code-host.online</span>
                 </span>
-                <span className="text-[9px] font-mono font-bold text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded shrink-0">200 OK</span>
+                <span className="text-[9px] font-mono font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/50 px-1.5 py-0.5 rounded shrink-0">200 OK</span>
               </div>
-              <div className="flex items-center justify-between text-[10px] text-slate-500 px-1">
+              <div className="flex items-center justify-between text-[10px] text-slate-500 dark:text-slate-400 px-1">
                 <span>Let&apos;s Encrypt TLS 1.3</span>
                 <span className="text-emerald-600 font-bold">Active</span>
               </div>
@@ -780,11 +780,11 @@ export default function Home() {
         <div className="mt-20 sm:mt-28 space-y-16 sm:space-y-24">
           <div className="gsap-showcase-row grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             <div className="lg:col-span-5 space-y-4">
-              <span className="text-[11px] font-black uppercase tracking-widest text-blue-600">Zero Terminal Needed</span>
-              <h3 className="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight">
+              <span className="text-[11px] font-black uppercase tracking-widest text-blue-600 dark:text-blue-400">Zero Terminal Needed</span>
+              <h3 className="text-2xl sm:text-4xl font-black text-slate-900 dark:text-slate-50 tracking-tight">
                 Instant Cloud Builds
               </h3>
-              <p className="text-sm sm:text-base text-slate-500 font-medium leading-relaxed">
+              <p className="text-sm sm:text-base text-slate-500 dark:text-slate-400 font-medium leading-relaxed">
                 Push to GitHub or upload a ZIP from your browser. CodeHost detects your runtime, builds an isolated container, and swaps traffic with zero downtime.
               </p>
             </div>
@@ -798,11 +798,11 @@ export default function Home() {
               <CodeEditorMockup />
             </div>
             <div className="lg:col-span-5 space-y-4 order-1 lg:order-2">
-              <span className="text-[11px] font-black uppercase tracking-widest text-blue-600">Built for Students</span>
-              <h3 className="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight">
+              <span className="text-[11px] font-black uppercase tracking-widest text-blue-600 dark:text-blue-400">Built for Students</span>
+              <h3 className="text-2xl sm:text-4xl font-black text-slate-900 dark:text-slate-50 tracking-tight">
                 Write Code, Not Config
               </h3>
-              <p className="text-sm sm:text-base text-slate-500 font-medium leading-relaxed">
+              <p className="text-sm sm:text-base text-slate-500 dark:text-slate-400 font-medium leading-relaxed">
                 Focus on your hackathon project or college assignment. No Nginx configs, no SSH keys, and no surprise cloud bills—ever.
               </p>
             </div>
@@ -811,16 +811,16 @@ export default function Home() {
       </section>
 
       {/* 1-CLICK STARTER TEMPLATE MARKETPLACE */}
-      <section id="templates" className="py-14 sm:py-20 px-4 sm:px-6 max-w-7xl mx-auto border-t border-slate-100 scroll-mt-16">
+      <section id="templates" className="py-14 sm:py-20 px-4 sm:px-6 max-w-7xl mx-auto border-t border-slate-100 dark:border-slate-800/80 scroll-mt-16">
         <div className="gsap-templates-heading text-center mb-10 sm:mb-16">
-          <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-100 text-blue-600 text-[11px] font-black uppercase tracking-widest">
-            <Rocket size={13} className="text-blue-600" />
+          <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-blue-50 dark:bg-blue-950/50 border border-blue-100 dark:border-blue-900/60 text-blue-600 dark:text-blue-400 text-[11px] font-black uppercase tracking-widest">
+            <Rocket size={13} className="text-blue-600 dark:text-blue-400" />
             <span>1-Click Starter Marketplace</span>
           </div>
-          <h2 className="text-2xl sm:text-3xl md:text-5xl font-black text-slate-900 tracking-tight mt-4">
+          <h2 className="text-2xl sm:text-3xl md:text-5xl font-black text-slate-900 dark:text-slate-50 tracking-tight mt-4">
             Skip the setup. Launch in seconds.
           </h2>
-          <p className="text-slate-500 font-medium text-sm sm:text-base max-w-2xl mx-auto mt-3 px-2">
+          <p className="text-slate-500 dark:text-slate-400 font-medium text-sm sm:text-base max-w-2xl mx-auto mt-3 px-2">
             Choose from production-grade templates pre-configured with Docker sandboxes, health checks, and instant SSL routing.
           </p>
 
@@ -868,14 +868,14 @@ export default function Home() {
                       <span className={`text-[10px] font-black uppercase tracking-widest px-2.5 py-1 rounded-lg border ${t.badgeColor}`}>
                         {t.badge}
                       </span>
-                      <span className="text-[11px] font-mono text-slate-500 font-bold">{t.time}</span>
+                      <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400 font-bold">{t.time}</span>
                     </div>
-                    <h3 className="font-black text-slate-900 text-base mb-1">{t.name}</h3>
-                    <p className="text-xs text-slate-500 font-medium leading-relaxed mb-4">{t.desc}</p>
+                    <h3 className="font-black text-slate-900 dark:text-slate-50 text-base mb-1">{t.name}</h3>
+                    <p className="text-xs text-slate-500 dark:text-slate-400 font-medium leading-relaxed mb-4">{t.desc}</p>
                   </div>
 
-                  <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
-                    <span className="font-mono text-[10px] text-slate-500 font-bold">{t.tag}</span>
+                  <div className="pt-3 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-xs">
+                    <span className="font-mono text-[10px] text-slate-500 dark:text-slate-400 font-bold">{t.tag}</span>
                     <span className={`font-black text-xs flex items-center space-x-1 ${isSelected ? 'text-blue-600' : 'text-slate-500'}`}>
                       <span>{isSelected ? 'Selected' : 'Preview'}</span>
                       <ArrowRight size={12} />
@@ -939,48 +939,48 @@ export default function Home() {
       </section>
 
       {/* Core Platform Bento Grid */}
-      <section id="features" className="py-14 sm:py-20 px-4 sm:px-6 max-w-7xl mx-auto border-t border-slate-100 scroll-mt-24">
+      <section id="features" className="py-14 sm:py-20 px-4 sm:px-6 max-w-7xl mx-auto border-t border-slate-100 dark:border-slate-800/80 scroll-mt-24">
         <div className="gsap-bento-heading text-center mb-12 sm:mb-16">
-          <span className="inline-block px-3.5 py-1 rounded-full bg-blue-50 border border-blue-100 text-blue-600 text-[11px] font-black uppercase tracking-widest">
+          <span className="inline-block px-3.5 py-1 rounded-full bg-blue-50 dark:bg-blue-950/50 border border-blue-100 dark:border-blue-900/60 text-blue-600 dark:text-blue-400 text-[11px] font-black uppercase tracking-widest">
             Core Platform
           </span>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-[#0A0B0F] tracking-tight mt-4">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-[#0A0B0F] dark:text-slate-50 tracking-tight mt-4">
             Everything you need to <span className="text-brand-gradient">ship.</span>
           </h2>
-          <p className="text-slate-500 font-medium text-sm sm:text-base max-w-xl mx-auto mt-3">
+          <p className="text-slate-500 dark:text-slate-400 font-medium text-sm sm:text-base max-w-xl mx-auto mt-3">
             Four essential cloud building blocks — zero DevOps boilerplate.
           </p>
         </div>
 
         <div className="gsap-bento-grid grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6">
           {/* Card 1: GitHub Import & Redeploys */}
-          <div className="lg:col-span-7 bg-white rounded-3xl border border-slate-200/90 p-6 sm:p-8 flex flex-col justify-between shadow-xs hover:border-slate-300 transition-colors">
+          <div className="lg:col-span-7 bg-white dark:bg-[#11131A] rounded-3xl border border-slate-200/90 dark:border-slate-800 p-6 sm:p-8 flex flex-col justify-between shadow-xs hover:border-slate-300 dark:hover:border-slate-700 transition-colors">
             <div>
-              <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-blue-600">
+              <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">
                 01 &middot; GitHub &amp; ZIP Deploys
               </span>
-              <h3 className="text-xl sm:text-2xl font-black text-[#0A0B0F] tracking-tight mt-2">
+              <h3 className="text-xl sm:text-2xl font-black text-[#0A0B0F] dark:text-slate-50 tracking-tight mt-2">
                 Import from GitHub. Live in seconds.
               </h3>
-              <p className="text-sm text-slate-500 font-medium mt-2 leading-relaxed">
+              <p className="text-sm text-slate-500 dark:text-slate-400 font-medium mt-2 leading-relaxed">
                 Paste any GitHub repo URL &amp; branch (or upload a ZIP) to build in an isolated container and swap traffic live. <span className="text-slate-400">(Auto push webhooks coming soon.)</span>
               </p>
             </div>
 
-            <div className="mt-6 bg-slate-50/90 border border-slate-200/80 rounded-2xl p-4 sm:p-5 space-y-3">
+            <div className="mt-6 bg-slate-50/90 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 sm:p-5 space-y-3">
               <div className="flex items-center justify-between gap-2 pb-3 border-b border-slate-200/70">
-                <div className="inline-flex items-center space-x-2 font-mono text-xs font-semibold text-slate-700">
-                  <GitBranch size={13} className="text-blue-600" />
+                <div className="inline-flex items-center space-x-2 font-mono text-xs font-semibold text-slate-700 dark:text-slate-200">
+                  <GitBranch size={13} className="text-blue-600 dark:text-blue-400" />
                   <span>main &middot; 4a9c2f1</span>
                 </div>
-                <span className="px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 font-mono text-[10px] font-bold">
+                <span className="px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800/70 text-emerald-700 dark:text-emerald-400 font-mono text-[10px] font-bold">
                   HTTP 200 OK
                 </span>
               </div>
 
               <div className="space-y-2 text-xs font-mono">
                 <div className="flex items-center justify-between py-1">
-                  <div className="flex items-center space-x-2.5 text-slate-700">
+                  <div className="flex items-center space-x-2.5 text-slate-700 dark:text-slate-200">
                     <span className="w-5 h-5 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0">
                       <Check size={12} className="stroke-[2.5]" />
                     </span>
@@ -990,7 +990,7 @@ export default function Home() {
                 </div>
 
                 <div className="flex items-center justify-between py-1">
-                  <div className="flex items-center space-x-2.5 text-slate-700">
+                  <div className="flex items-center space-x-2.5 text-slate-700 dark:text-slate-200">
                     <span className="w-5 h-5 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0">
                       <Check size={12} className="stroke-[2.5]" />
                     </span>
@@ -1000,17 +1000,17 @@ export default function Home() {
                 </div>
 
                 <div className="flex items-center justify-between py-1">
-                  <div className="flex items-center space-x-2.5 text-slate-900">
-                    <span className="w-5 h-5 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center shrink-0">
+                  <div className="flex items-center space-x-2.5 text-slate-900 dark:text-slate-50">
+                    <span className="w-5 h-5 rounded-full bg-blue-100 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
                       <span className="w-2 h-2 rounded-full bg-blue-600 animate-pulse" />
                     </span>
                     <span className="font-semibold">Zero-downtime SSL edge swap</span>
                   </div>
-                  <span className="text-blue-600 font-bold text-[11px]">Active</span>
+                  <span className="text-blue-600 dark:text-blue-400 font-bold text-[11px]">Active</span>
                 </div>
               </div>
 
-              <div className="pt-3 border-t border-slate-200/70 flex items-center justify-between text-xs font-mono text-slate-600">
+              <div className="pt-3 border-t border-slate-200/70 flex items-center justify-between text-xs font-mono text-slate-600 dark:text-slate-300">
                 <span className="inline-flex items-center space-x-1.5 truncate">
                   <Globe size={13} className="text-emerald-600 shrink-0" />
                   <span className="truncate">https://webapp.code-host.online</span>
@@ -1066,53 +1066,53 @@ export default function Home() {
           </div>
 
           {/* Card 3: Databases (External Today, Managed Coming Soon) */}
-          <div id="databases" className="lg:col-span-5 bg-white rounded-3xl border border-slate-200/90 p-6 sm:p-8 flex flex-col justify-between shadow-xs hover:border-slate-300 transition-colors scroll-mt-24">
+          <div id="databases" className="lg:col-span-5 bg-white dark:bg-[#11131A] rounded-3xl border border-slate-200/90 dark:border-slate-800 p-6 sm:p-8 flex flex-col justify-between shadow-xs hover:border-slate-300 dark:hover:border-slate-700 transition-colors scroll-mt-24">
             <div>
               <div className="flex items-center justify-between gap-2">
                 <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-emerald-600">
                   03 &middot; Databases
                 </span>
-                <span className="px-2 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-700 font-mono text-[9px] font-bold uppercase tracking-wider">
+                <span className="px-2 py-0.5 rounded-full bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800/70 text-amber-700 dark:text-amber-400 font-mono text-[9px] font-bold uppercase tracking-wider">
                   Managed Soon
                 </span>
               </div>
-              <h3 className="text-xl sm:text-2xl font-black text-[#0A0B0F] tracking-tight mt-2">
+              <h3 className="text-xl sm:text-2xl font-black text-[#0A0B0F] dark:text-slate-50 tracking-tight mt-2">
                 Connect any DB today.
               </h3>
-              <p className="text-sm text-slate-500 font-medium mt-2 leading-relaxed">
+              <p className="text-sm text-slate-500 dark:text-slate-400 font-medium mt-2 leading-relaxed">
                 Plug in any external Neon, Supabase, or Atlas URL via environment variables today. 1-click managed Postgres &amp; Redis are coming soon.
               </p>
             </div>
 
             <div className="mt-6 space-y-3">
               <div className="grid grid-cols-2 gap-3">
-                <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 flex flex-col justify-between gap-2">
+                <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 flex flex-col justify-between gap-2">
                   <div className="flex items-center justify-between">
                     <PostgresIcon size={22} />
-                    <span className="px-2 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-700 font-mono text-[9px] font-bold uppercase">
+                    <span className="px-2 py-0.5 rounded-full bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800/70 text-amber-700 dark:text-amber-400 font-mono text-[9px] font-bold uppercase">
                       Soon
                     </span>
                   </div>
-                  <span className="text-xs font-black text-slate-900">PostgreSQL 16</span>
+                  <span className="text-xs font-black text-slate-900 dark:text-slate-50">PostgreSQL 16</span>
                 </div>
 
-                <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 flex flex-col justify-between gap-2">
+                <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 flex flex-col justify-between gap-2">
                   <div className="flex items-center justify-between">
                     <RedisIcon size={22} />
-                    <span className="px-2 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-700 font-mono text-[9px] font-bold uppercase">
+                    <span className="px-2 py-0.5 rounded-full bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800/70 text-amber-700 dark:text-amber-400 font-mono text-[9px] font-bold uppercase">
                       Soon
                     </span>
                   </div>
-                  <span className="text-xs font-black text-slate-900">Redis 7</span>
+                  <span className="text-xs font-black text-slate-900 dark:text-slate-50">Redis 7</span>
                 </div>
               </div>
 
-              <div className="bg-slate-50 border border-slate-200/80 rounded-xl px-3.5 py-2.5 space-y-1">
-                <div className="flex items-center justify-between text-[10px] font-bold text-slate-500 uppercase tracking-wider">
+              <div className="bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 rounded-xl px-3.5 py-2.5 space-y-1">
+                <div className="flex items-center justify-between text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
                   <span>DATABASE_URL</span>
                   <span className="text-emerald-600">External DBs Supported</span>
                 </div>
-                <div className="font-mono text-[11px] text-slate-700 truncate">
+                <div className="font-mono text-[11px] text-slate-700 dark:text-slate-200 truncate">
                   postgres://user:••••@your-db-host:5432/app
                 </div>
               </div>
@@ -1125,16 +1125,16 @@ export default function Home() {
       </section>
 
       {/* Supported Stacks & Technologies - Infinite 2-Row Dual Marquee */}
-      <section id="stacks" className="gsap-stacks-section py-14 sm:py-20 max-w-7xl mx-auto border-t border-slate-100 scroll-mt-20 overflow-hidden">
+      <section id="stacks" className="gsap-stacks-section py-14 sm:py-20 max-w-7xl mx-auto border-t border-slate-100 dark:border-slate-800/80 scroll-mt-20 overflow-hidden">
         <div className="text-center mb-10 sm:mb-14 px-4 sm:px-6">
-          <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-slate-100 text-slate-700 text-[11px] font-black uppercase tracking-widest border border-slate-200">
-            <Cpu size={13} className="text-blue-600" />
+          <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 text-[11px] font-black uppercase tracking-widest border border-slate-200 dark:border-slate-800">
+            <Cpu size={13} className="text-blue-600 dark:text-blue-400" />
             <span>Universal Compatibility</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-slate-900 tracking-tight mt-4">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-slate-900 dark:text-slate-50 tracking-tight mt-4">
             Deploy your favorite stack in seconds
           </h2>
-          <p className="text-slate-500 font-medium text-sm sm:text-base max-w-2xl mx-auto mt-3 px-2">
+          <p className="text-slate-500 dark:text-slate-400 font-medium text-sm sm:text-base max-w-2xl mx-auto mt-3 px-2">
             Native multi-runtime builder detects manifests, installs dependencies, and compiles production sandboxes with zero Dockerfile required.
           </p>
         </div>
@@ -1148,34 +1148,34 @@ export default function Home() {
               return (
                 <div
                   key={`row1-${stack.name}-${i}`}
-                  className="w-[230px] sm:w-[260px] shrink-0 p-4 sm:p-5 rounded-3xl bg-white border border-slate-200/90 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group cursor-pointer"
+                  className="w-[230px] sm:w-[260px] shrink-0 p-4 sm:p-5 rounded-3xl bg-white dark:bg-[#11131A] border border-slate-200/90 dark:border-slate-800 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group cursor-pointer"
                 >
                   <div className="flex items-center justify-between mb-3.5">
                     <div
-                      className="w-11 h-11 rounded-2xl flex items-center justify-center p-2.5 border border-slate-100 group-hover:scale-110 transition-transform shadow-xs"
+                      className="w-11 h-11 rounded-2xl flex items-center justify-center p-2.5 border border-slate-100 dark:border-slate-800/80 group-hover:scale-110 transition-transform shadow-xs"
                       style={{ backgroundColor: `${stack.accent}0D` }}
                     >
                       <IconComp size={24} className="w-full h-full object-contain" />
                     </div>
-                    <span className="text-[9px] font-black uppercase tracking-wider px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 border border-slate-200/60 font-mono">
+                    <span className="text-[9px] font-black uppercase tracking-wider px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 border border-slate-200/60 font-mono">
                       {stack.badge}
                     </span>
                   </div>
 
                   <div>
-                    <h3 className="text-sm font-black text-slate-900 group-hover:text-blue-600 transition-colors">
+                    <h3 className="text-sm font-black text-slate-900 dark:text-slate-50 group-hover:text-blue-600 transition-colors">
                       {stack.name}
                     </h3>
-                    <p className="text-[11px] text-slate-500 font-medium mt-0.5 truncate">
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400 font-medium mt-0.5 truncate">
                       {stack.tag}
                     </p>
                   </div>
 
-                  <div className="mt-3.5 pt-2.5 border-t border-slate-100 flex items-center justify-between text-[10px] font-mono">
-                    <span className="text-slate-500 font-sans font-medium text-[9px] uppercase tracking-wider">
+                  <div className="mt-3.5 pt-2.5 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-[10px] font-mono">
+                    <span className="text-slate-500 dark:text-slate-400 font-sans font-medium text-[9px] uppercase tracking-wider">
                       {stack.category === 'databases' && stack.name !== 'Custom Docker' ? 'Connect' : 'Detects'}
                     </span>
-                    <span className="font-bold text-slate-700 bg-slate-50 px-1.5 py-0.5 rounded border border-slate-200/60 group-hover:bg-blue-50 group-hover:text-blue-700 transition-colors">
+                    <span className="font-bold text-slate-700 dark:text-slate-200 bg-slate-50 dark:bg-slate-900/60 px-1.5 py-0.5 rounded border border-slate-200/60 group-hover:bg-blue-50 group-hover:text-blue-700 transition-colors">
                       {stack.detect}
                     </span>
                   </div>
@@ -1191,34 +1191,34 @@ export default function Home() {
               return (
                 <div
                   key={`row2-${stack.name}-${i}`}
-                  className="w-[230px] sm:w-[260px] shrink-0 p-4 sm:p-5 rounded-3xl bg-white border border-slate-200/90 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group cursor-pointer"
+                  className="w-[230px] sm:w-[260px] shrink-0 p-4 sm:p-5 rounded-3xl bg-white dark:bg-[#11131A] border border-slate-200/90 dark:border-slate-800 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group cursor-pointer"
                 >
                   <div className="flex items-center justify-between mb-3.5">
                     <div
-                      className="w-11 h-11 rounded-2xl flex items-center justify-center p-2.5 border border-slate-100 group-hover:scale-110 transition-transform shadow-xs"
+                      className="w-11 h-11 rounded-2xl flex items-center justify-center p-2.5 border border-slate-100 dark:border-slate-800/80 group-hover:scale-110 transition-transform shadow-xs"
                       style={{ backgroundColor: `${stack.accent}0D` }}
                     >
                       <IconComp size={24} className="w-full h-full object-contain" />
                     </div>
-                    <span className="text-[9px] font-black uppercase tracking-wider px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 border border-slate-200/60 font-mono">
+                    <span className="text-[9px] font-black uppercase tracking-wider px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 border border-slate-200/60 font-mono">
                       {stack.badge}
                     </span>
                   </div>
 
                   <div>
-                    <h3 className="text-sm font-black text-slate-900 group-hover:text-blue-600 transition-colors">
+                    <h3 className="text-sm font-black text-slate-900 dark:text-slate-50 group-hover:text-blue-600 transition-colors">
                       {stack.name}
                     </h3>
-                    <p className="text-[11px] text-slate-500 font-medium mt-0.5 truncate">
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400 font-medium mt-0.5 truncate">
                       {stack.tag}
                     </p>
                   </div>
 
-                  <div className="mt-3.5 pt-2.5 border-t border-slate-100 flex items-center justify-between text-[10px] font-mono">
-                    <span className="text-slate-500 font-sans font-medium text-[9px] uppercase tracking-wider">
+                  <div className="mt-3.5 pt-2.5 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-[10px] font-mono">
+                    <span className="text-slate-500 dark:text-slate-400 font-sans font-medium text-[9px] uppercase tracking-wider">
                       {stack.category === 'databases' && stack.name !== 'Custom Docker' ? 'Connect' : 'Detects'}
                     </span>
-                    <span className="font-bold text-slate-700 bg-slate-50 px-1.5 py-0.5 rounded border border-slate-200/60 group-hover:bg-blue-50 group-hover:text-blue-700 transition-colors">
+                    <span className="font-bold text-slate-700 dark:text-slate-200 bg-slate-50 dark:bg-slate-900/60 px-1.5 py-0.5 rounded border border-slate-200/60 group-hover:bg-blue-50 group-hover:text-blue-700 transition-colors">
                       {stack.detect}
                     </span>
                   </div>
@@ -1252,15 +1252,15 @@ export default function Home() {
       </section>
 
       {/* Comparative Breakdown - Modern Visual Cards (Replaces rigid table) */}
-      <section className="py-14 sm:py-20 px-4 sm:px-6 max-w-7xl mx-auto border-t border-slate-100">
+      <section className="py-14 sm:py-20 px-4 sm:px-6 max-w-7xl mx-auto border-t border-slate-100 dark:border-slate-800/80">
         <div className="gsap-compare-heading text-center mb-14 sm:mb-20">
-          <span className="text-[11px] font-black uppercase tracking-[0.25em] text-blue-600 bg-blue-50 px-4 py-1.5 rounded-full border border-blue-100">
+          <span className="text-[11px] font-black uppercase tracking-[0.25em] text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/50 px-4 py-1.5 rounded-full border border-blue-100 dark:border-blue-900/60">
             Market Comparison
           </span>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-slate-900 tracking-tight mt-4">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-slate-900 dark:text-slate-50 tracking-tight mt-4">
             CodeHost vs The Alternatives
           </h2>
-          <p className="text-slate-500 font-medium text-sm sm:text-base max-w-2xl mx-auto mt-3 px-2">
+          <p className="text-slate-500 dark:text-slate-400 font-medium text-sm sm:text-base max-w-2xl mx-auto mt-3 px-2">
             See how CodeHost eliminates DevOps complexity, unpredictable billing traps, and server maintenance compared to traditional options.
           </p>
         </div>
@@ -1268,15 +1268,15 @@ export default function Home() {
         {/* 4 Modern Comparative Cards */}
         <div className="gsap-compare-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
           {/* Card 1: Traditional VPS */}
-          <div className="bg-white rounded-3xl border border-slate-200/90 p-6 sm:p-7 flex flex-col justify-between shadow-xs hover:border-slate-300 transition-all">
+          <div className="bg-white dark:bg-[#11131A] rounded-3xl border border-slate-200/90 dark:border-slate-800 p-6 sm:p-7 flex flex-col justify-between shadow-xs hover:border-slate-300 dark:hover:border-slate-700 transition-all">
             <div>
-              <div className="w-11 h-11 rounded-2xl bg-slate-100 flex items-center justify-center text-slate-700 mb-5">
+              <div className="w-11 h-11 rounded-2xl bg-slate-100 dark:bg-slate-800/80 flex items-center justify-center text-slate-700 dark:text-slate-200 mb-5">
                 <Server size={22} />
               </div>
-              <h3 className="text-lg font-black text-slate-900">Traditional VPS</h3>
-              <p className="text-xs text-slate-500 font-medium mt-0.5">DigitalOcean, Linode, Hetzner</p>
+              <h3 className="text-lg font-black text-slate-900 dark:text-slate-50">Traditional VPS</h3>
+              <p className="text-xs text-slate-500 dark:text-slate-400 font-medium mt-0.5">DigitalOcean, Linode, Hetzner</p>
 
-              <div className="mt-6 space-y-3.5 text-xs text-slate-600">
+              <div className="mt-6 space-y-3.5 text-xs text-slate-600 dark:text-slate-300">
                 <div className="flex items-start space-x-2.5">
                   <span className="text-rose-500 font-black text-sm leading-none mt-0.5">&times;</span>
                   <span><strong>1 - 3 hours</strong> manual Linux, SSH &amp; Nginx configuration</span>
@@ -1299,21 +1299,21 @@ export default function Home() {
                 </div>
               </div>
             </div>
-            <div className="mt-8 pt-4 border-t border-slate-100 text-[11px] font-bold text-slate-500 uppercase tracking-wider">
+            <div className="mt-8 pt-4 border-t border-slate-100 dark:border-slate-800/80 text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
               Verdict: High Maintenance
             </div>
           </div>
 
           {/* Card 2: Legacy PaaS */}
-          <div className="bg-white rounded-3xl border border-slate-200/90 p-6 sm:p-7 flex flex-col justify-between shadow-xs hover:border-slate-300 transition-all">
+          <div className="bg-white dark:bg-[#11131A] rounded-3xl border border-slate-200/90 dark:border-slate-800 p-6 sm:p-7 flex flex-col justify-between shadow-xs hover:border-slate-300 dark:hover:border-slate-700 transition-all">
             <div>
-              <div className="w-11 h-11 rounded-2xl bg-amber-50 flex items-center justify-center text-amber-600 mb-5">
+              <div className="w-11 h-11 rounded-2xl bg-amber-50 dark:bg-amber-950/50 flex items-center justify-center text-amber-600 mb-5">
                 <Zap size={22} />
               </div>
-              <h3 className="text-lg font-black text-slate-900">Legacy PaaS</h3>
-              <p className="text-xs text-slate-500 font-medium mt-0.5">Heroku, Render</p>
+              <h3 className="text-lg font-black text-slate-900 dark:text-slate-50">Legacy PaaS</h3>
+              <p className="text-xs text-slate-500 dark:text-slate-400 font-medium mt-0.5">Heroku, Render</p>
 
-              <div className="mt-6 space-y-3.5 text-xs text-slate-600">
+              <div className="mt-6 space-y-3.5 text-xs text-slate-600 dark:text-slate-300">
                 <div className="flex items-start space-x-2.5">
                   <span className="text-rose-500 font-black text-sm leading-none mt-0.5">&times;</span>
                   <span>Painful <strong>20 - 45s cold starts</strong> on container sleep wake</span>
@@ -1336,21 +1336,21 @@ export default function Home() {
                 </div>
               </div>
             </div>
-            <div className="mt-8 pt-4 border-t border-slate-100 text-[11px] font-bold text-slate-500 uppercase tracking-wider">
+            <div className="mt-8 pt-4 border-t border-slate-100 dark:border-slate-800/80 text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
               Verdict: Expensive Scaling
             </div>
           </div>
 
           {/* Card 3: Hyperscalers */}
-          <div className="bg-white rounded-3xl border border-slate-200/90 p-6 sm:p-7 flex flex-col justify-between shadow-xs hover:border-slate-300 transition-all">
+          <div className="bg-white dark:bg-[#11131A] rounded-3xl border border-slate-200/90 dark:border-slate-800 p-6 sm:p-7 flex flex-col justify-between shadow-xs hover:border-slate-300 dark:hover:border-slate-700 transition-all">
             <div>
-              <div className="w-11 h-11 rounded-2xl bg-blue-50 flex items-center justify-center text-blue-600 mb-5">
+              <div className="w-11 h-11 rounded-2xl bg-blue-50 dark:bg-blue-950/50 flex items-center justify-center text-blue-600 dark:text-blue-400 mb-5">
                 <Cloud size={22} />
               </div>
-              <h3 className="text-lg font-black text-slate-900">Hyperscalers</h3>
-              <p className="text-xs text-slate-500 font-medium mt-0.5">AWS, GCP, Azure</p>
+              <h3 className="text-lg font-black text-slate-900 dark:text-slate-50">Hyperscalers</h3>
+              <p className="text-xs text-slate-500 dark:text-slate-400 font-medium mt-0.5">AWS, GCP, Azure</p>
 
-              <div className="mt-6 space-y-3.5 text-xs text-slate-600">
+              <div className="mt-6 space-y-3.5 text-xs text-slate-600 dark:text-slate-300">
                 <div className="flex items-start space-x-2.5">
                   <span className="text-rose-500 font-black text-sm leading-none mt-0.5">&times;</span>
                   <span>Labyrinth of 200+ complex, confusing services</span>
@@ -1373,13 +1373,13 @@ export default function Home() {
                 </div>
               </div>
             </div>
-            <div className="mt-8 pt-4 border-t border-slate-100 text-[11px] font-bold text-slate-500 uppercase tracking-wider">
+            <div className="mt-8 pt-4 border-t border-slate-100 dark:border-slate-800/80 text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
               Verdict: Enterprise Bloat
             </div>
           </div>
 
           {/* Card 4: CodeHost (THE CROWNED WINNER) */}
-          <div className="bg-white rounded-3xl border-2 border-blue-600 p-6 sm:p-7 flex flex-col justify-between shadow-xl shadow-slate-900/5 relative lg:-translate-y-2 ring-4 ring-blue-500/10">
+          <div className="bg-white dark:bg-[#11131A] rounded-3xl border-2 border-blue-600 p-6 sm:p-7 flex flex-col justify-between shadow-xl shadow-slate-900/5 relative lg:-translate-y-2 ring-4 ring-blue-500/10">
             <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-blue-600 text-white text-[10px] font-black uppercase tracking-wider px-3 py-1 rounded-full shadow-md flex items-center space-x-1 whitespace-nowrap">
               <Sparkles size={11} />
               <span>Recommended Choice</span>
@@ -1389,10 +1389,10 @@ export default function Home() {
               <div className="w-11 h-11 rounded-2xl bg-blue-600 flex items-center justify-center text-white mb-5 shadow-md shadow-blue-500/30">
                 <Rocket size={22} />
               </div>
-              <h3 className="text-xl font-black text-slate-900">CodeHost</h3>
-              <p className="text-xs text-blue-600 font-bold mt-0.5">Cloud, Made Simple</p>
+              <h3 className="text-xl font-black text-slate-900 dark:text-slate-50">CodeHost</h3>
+              <p className="text-xs text-blue-600 dark:text-blue-400 font-bold mt-0.5">Cloud, Made Simple</p>
 
-              <div className="mt-6 space-y-3.5 text-xs text-slate-800">
+              <div className="mt-6 space-y-3.5 text-xs text-slate-800 dark:text-slate-100">
                 <div className="flex items-start space-x-2.5">
                   <CheckCircle2 size={16} className="text-emerald-500 shrink-0 mt-0.5" />
                   <span><strong>&lt; 30s Deploy Velocity:</strong> 1-Click Git push or ZIP upload</span>
@@ -1420,7 +1420,7 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="mt-8 pt-4 border-t border-blue-100">
+            <div className="mt-8 pt-4 border-t border-blue-100 dark:border-blue-900/60">
               <Link
                 href="/signup"
                 className="w-full py-3 bg-blue-600 hover:bg-blue-500 text-white text-xs font-black uppercase tracking-wider rounded-xl transition-all shadow-lg shadow-blue-600/30 flex items-center justify-center space-x-1.5 active:scale-95"
@@ -1434,10 +1434,10 @@ export default function Home() {
       </section>
 
       {/* Features Section */}
-      <section id="capabilities" className="features-section py-16 sm:py-20 px-4 sm:px-6 max-w-7xl mx-auto scroll-mt-20 border-t border-slate-100">
+      <section id="capabilities" className="features-section py-16 sm:py-20 px-4 sm:px-6 max-w-7xl mx-auto scroll-mt-20 border-t border-slate-100 dark:border-slate-800/80">
          <div className="features-heading text-center mb-12 sm:mb-16">
             <h2 className="text-sm font-black uppercase tracking-[0.3em] text-brand-gradient mb-4">Infrastructure Redefined</h2>
-            <h3 className="text-4xl md:text-5xl font-black tracking-tight text-[#0A0B0F] max-w-3xl mx-auto leading-tight">
+            <h3 className="text-4xl md:text-5xl font-black tracking-tight text-[#0A0B0F] dark:text-slate-50 max-w-3xl mx-auto leading-tight">
                Built for Absolute Simplicity.
             </h3>
          </div>
@@ -1481,136 +1481,136 @@ export default function Home() {
                 color: "#0052FF"
               }
             ].map((f, i) => (
-              <div key={i} className="feature-card group p-8 bg-white rounded-[2.5rem] border border-slate-100 shadow-sm hover:shadow-xl hover:shadow-blue-500/5 transition-all hover:-translate-y-2">
+              <div key={i} className="feature-card group p-8 bg-white dark:bg-[#11131A] rounded-[2.5rem] border border-slate-100 dark:border-slate-800/80 shadow-sm hover:shadow-xl hover:shadow-blue-500/5 transition-all hover:-translate-y-2">
                  <div className="w-14 h-14 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform"
                       style={{ backgroundColor: `${f.color}15`, color: f.color }}>
                     {f.icon}
                  </div>
-                 <h4 className="text-xl font-black text-[#0A0B0F] mb-3">{f.title}</h4>
-                 <p className="text-slate-500 font-medium leading-relaxed text-sm">{f.desc}</p>
+                 <h4 className="text-xl font-black text-[#0A0B0F] dark:text-slate-50 mb-3">{f.title}</h4>
+                 <p className="text-slate-500 dark:text-slate-400 font-medium leading-relaxed text-sm">{f.desc}</p>
               </div>
             ))}
          </div>
       </section>
 
       {/* Pricing Section */}
-      <section id="pricing" className="py-16 sm:py-24 px-4 sm:px-6 bg-slate-50 border-t border-slate-100 scroll-mt-20">
+      <section id="pricing" className="py-16 sm:py-24 px-4 sm:px-6 bg-slate-50 dark:bg-slate-900/60 border-t border-slate-100 dark:border-slate-800/80 scroll-mt-20">
         <div className="max-w-7xl mx-auto">
           <div className="pricing-heading text-center mb-12 sm:mb-16">
             <h2 className="text-sm font-black uppercase tracking-[0.3em] text-brand-gradient mb-4">Transparent Pricing</h2>
-            <h3 className="text-4xl md:text-5xl font-black tracking-tight text-slate-900">Choose your scale.</h3>
-            <p className="mt-4 text-slate-500 font-medium max-w-xl mx-auto">
+            <h3 className="text-4xl md:text-5xl font-black tracking-tight text-slate-900 dark:text-slate-50">Choose your scale.</h3>
+            <p className="mt-4 text-slate-500 dark:text-slate-400 font-medium max-w-xl mx-auto">
               Prepaid credits model. 1 credit = ₹1.60 ($0.02). Buy preset bundles or any custom credit amount you need.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 w-full items-stretch">
              {/* Free Tier */}
-             <div className="pricing-card bg-white rounded-3xl p-7 border border-slate-200/90 shadow-xs hover:shadow-md transition-all flex flex-col justify-between">
+             <div className="pricing-card bg-white dark:bg-[#11131A] rounded-3xl p-7 border border-slate-200/90 dark:border-slate-800 shadow-xs hover:shadow-md transition-all flex flex-col justify-between">
                 <div>
                    <div className="flex items-center justify-between mb-1">
-                     <h4 className="text-lg font-black text-slate-900">Free</h4>
-                     <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 bg-slate-100 px-2.5 py-0.5 rounded-full">Starter</span>
+                     <h4 className="text-lg font-black text-slate-900 dark:text-slate-50">Free</h4>
+                     <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800/80 px-2.5 py-0.5 rounded-full">Starter</span>
                    </div>
-                   <p className="text-xs font-medium text-slate-500 mb-5">For students &amp; class projects</p>
-                   <div className="flex items-baseline space-x-1 pb-6 mb-6 border-b border-slate-100">
-                      <span className="text-4xl font-black text-slate-900 tracking-tight">₹0</span>
-                      <span className="text-slate-500 font-semibold text-xs">/ 7-day renewable</span>
+                   <p className="text-xs font-medium text-slate-500 dark:text-slate-400 mb-5">For students &amp; class projects</p>
+                   <div className="flex items-baseline space-x-1 pb-6 mb-6 border-b border-slate-100 dark:border-slate-800/80">
+                      <span className="text-4xl font-black text-slate-900 dark:text-slate-50 tracking-tight">₹0</span>
+                      <span className="text-slate-500 dark:text-slate-400 font-semibold text-xs">/ 7-day renewable</span>
                    </div>
                    <ul className="space-y-3 mb-8">
-                      <li className="flex items-center space-x-2.5 text-xs font-medium text-slate-600">
+                      <li className="flex items-center space-x-2.5 text-xs font-medium text-slate-600 dark:text-slate-300">
                          <CheckCircle2 size={15} className="text-emerald-500 shrink-0" />
                          <span>1 Active Project</span>
                       </li>
-                      <li className="flex items-center space-x-2.5 text-xs font-medium text-slate-600">
+                      <li className="flex items-center space-x-2.5 text-xs font-medium text-slate-600 dark:text-slate-300">
                          <CheckCircle2 size={15} className="text-emerald-500 shrink-0" />
                          <span>128MB RAM &middot; 0.5 CPU</span>
                       </li>
-                      <li className="flex items-center space-x-2.5 text-xs font-medium text-slate-600">
+                      <li className="flex items-center space-x-2.5 text-xs font-medium text-slate-600 dark:text-slate-300">
                          <CheckCircle2 size={15} className="text-emerald-500 shrink-0" />
                          <span>1GB NVMe Storage</span>
                       </li>
-                      <li className="flex items-center space-x-2.5 text-xs font-medium text-slate-600">
+                      <li className="flex items-center space-x-2.5 text-xs font-medium text-slate-600 dark:text-slate-300">
                          <CheckCircle2 size={15} className="text-emerald-500 shrink-0" />
                          <span>1-click weekly email renewal</span>
                       </li>
-                      <li className="flex items-center space-x-2.5 text-xs font-medium text-slate-600">
+                      <li className="flex items-center space-x-2.5 text-xs font-medium text-slate-600 dark:text-slate-300">
                          <CheckCircle2 size={15} className="text-emerald-500 shrink-0" />
                          <span>Free SSL Subdomain</span>
                       </li>
                    </ul>
                 </div>
-                <Link href="/signup" className="w-full py-3.5 bg-slate-100 text-slate-900 text-xs font-bold uppercase tracking-wider rounded-xl hover:bg-slate-900 hover:text-white transition-all text-center">
+                <Link href="/signup" className="w-full py-3.5 bg-slate-100 dark:bg-slate-800/80 text-slate-900 dark:text-slate-50 text-xs font-bold uppercase tracking-wider rounded-xl hover:bg-slate-900 hover:text-white transition-all text-center">
                    Get Started Free
                 </Link>
              </div>
 
              {/* Basic Tier */}
-             <div className="pricing-card bg-white rounded-3xl p-7 border border-slate-200/90 shadow-xs hover:shadow-md transition-all flex flex-col justify-between">
+             <div className="pricing-card bg-white dark:bg-[#11131A] rounded-3xl p-7 border border-slate-200/90 dark:border-slate-800 shadow-xs hover:shadow-md transition-all flex flex-col justify-between">
                 <div>
                    <div className="flex items-center justify-between mb-1">
-                     <h4 className="text-lg font-black text-slate-900">Basic</h4>
-                     <span className="text-[10px] font-mono font-bold text-slate-500 bg-slate-100 px-2.5 py-0.5 rounded-full">50 cr</span>
+                     <h4 className="text-lg font-black text-slate-900 dark:text-slate-50">Basic</h4>
+                     <span className="text-[10px] font-mono font-bold text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800/80 px-2.5 py-0.5 rounded-full">50 cr</span>
                    </div>
-                   <p className="text-xs font-medium text-slate-500 mb-5">For hobbyists &amp; portfolios</p>
-                   <div className="flex items-baseline space-x-1 pb-6 mb-6 border-b border-slate-100">
-                      <span className="text-4xl font-black text-slate-900 tracking-tight">₹80</span>
-                      <span className="text-slate-500 font-semibold text-xs">/ month</span>
+                   <p className="text-xs font-medium text-slate-500 dark:text-slate-400 mb-5">For hobbyists &amp; portfolios</p>
+                   <div className="flex items-baseline space-x-1 pb-6 mb-6 border-b border-slate-100 dark:border-slate-800/80">
+                      <span className="text-4xl font-black text-slate-900 dark:text-slate-50 tracking-tight">₹80</span>
+                      <span className="text-slate-500 dark:text-slate-400 font-semibold text-xs">/ month</span>
                    </div>
                    <ul className="space-y-3 mb-8">
-                      <li className="flex items-center space-x-2.5 text-xs font-medium text-slate-600">
+                      <li className="flex items-center space-x-2.5 text-xs font-medium text-slate-600 dark:text-slate-300">
                          <CheckCircle2 size={15} className="text-emerald-500 shrink-0" />
                          <span>3 Active Projects</span>
                       </li>
-                      <li className="flex items-center space-x-2.5 text-xs font-medium text-slate-600">
+                      <li className="flex items-center space-x-2.5 text-xs font-medium text-slate-600 dark:text-slate-300">
                          <CheckCircle2 size={15} className="text-emerald-500 shrink-0" />
                          <span>256MB RAM &middot; 1 CPU</span>
                       </li>
-                      <li className="flex items-center space-x-2.5 text-xs font-medium text-slate-600">
+                      <li className="flex items-center space-x-2.5 text-xs font-medium text-slate-600 dark:text-slate-300">
                          <CheckCircle2 size={15} className="text-emerald-500 shrink-0" />
                          <span>2GB NVMe Storage</span>
                       </li>
-                      <li className="flex items-center space-x-2.5 text-xs font-medium text-slate-600">
+                      <li className="flex items-center space-x-2.5 text-xs font-medium text-slate-600 dark:text-slate-300">
                          <CheckCircle2 size={15} className="text-emerald-500 shrink-0" />
                          <span>24/7 Uptime &amp; Backups</span>
                       </li>
                    </ul>
                 </div>
-                <Link href="/signup" className="w-full py-3.5 bg-slate-100 text-slate-900 text-xs font-bold uppercase tracking-wider rounded-xl hover:bg-slate-900 hover:text-white transition-all text-center">
+                <Link href="/signup" className="w-full py-3.5 bg-slate-100 dark:bg-slate-800/80 text-slate-900 dark:text-slate-50 text-xs font-bold uppercase tracking-wider rounded-xl hover:bg-slate-900 hover:text-white transition-all text-center">
                    Get Started
                 </Link>
              </div>
 
              {/* Pro Tier */}
-             <div className="pricing-card bg-white rounded-3xl p-7 border-2 border-blue-600 ring-4 ring-blue-500/10 shadow-xl shadow-blue-500/10 flex flex-col justify-between transition-all relative">
+             <div className="pricing-card bg-white dark:bg-[#11131A] rounded-3xl p-7 border-2 border-blue-600 ring-4 ring-blue-500/10 shadow-xl shadow-blue-500/10 flex flex-col justify-between transition-all relative">
                 <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-3.5 py-0.5 bg-blue-600 text-white text-[10px] font-black uppercase tracking-widest rounded-full shadow-sm">
                    Most Popular
                 </div>
                 <div>
                    <div className="flex items-center justify-between mb-1">
-                     <h4 className="text-lg font-black text-slate-900">Pro</h4>
-                     <span className="text-[10px] font-mono font-bold text-blue-700 bg-blue-50 border border-blue-200 px-2.5 py-0.5 rounded-full">150 cr</span>
+                     <h4 className="text-lg font-black text-slate-900 dark:text-slate-50">Pro</h4>
+                     <span className="text-[10px] font-mono font-bold text-blue-700 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/50 border border-blue-200 dark:border-blue-800/70 px-2.5 py-0.5 rounded-full">150 cr</span>
                    </div>
-                   <p className="text-xs font-medium text-blue-600 mb-5">For full-stack builders</p>
-                   <div className="flex items-baseline space-x-1 pb-6 mb-6 border-b border-slate-100">
-                      <span className="text-4xl font-black text-slate-900 tracking-tight">₹240</span>
-                      <span className="text-slate-500 font-semibold text-xs">/ month</span>
+                   <p className="text-xs font-medium text-blue-600 dark:text-blue-400 mb-5">For full-stack builders</p>
+                   <div className="flex items-baseline space-x-1 pb-6 mb-6 border-b border-slate-100 dark:border-slate-800/80">
+                      <span className="text-4xl font-black text-slate-900 dark:text-slate-50 tracking-tight">₹240</span>
+                      <span className="text-slate-500 dark:text-slate-400 font-semibold text-xs">/ month</span>
                    </div>
                    <ul className="space-y-3 mb-8">
-                      <li className="flex items-center space-x-2.5 text-xs font-medium text-slate-700">
-                         <CheckCircle2 size={15} className="text-blue-600 shrink-0" />
+                      <li className="flex items-center space-x-2.5 text-xs font-medium text-slate-700 dark:text-slate-200">
+                         <CheckCircle2 size={15} className="text-blue-600 dark:text-blue-400 shrink-0" />
                          <span><strong>5 Active Projects</strong></span>
                       </li>
-                      <li className="flex items-center space-x-2.5 text-xs font-medium text-slate-700">
-                         <CheckCircle2 size={15} className="text-blue-600 shrink-0" />
+                      <li className="flex items-center space-x-2.5 text-xs font-medium text-slate-700 dark:text-slate-200">
+                         <CheckCircle2 size={15} className="text-blue-600 dark:text-blue-400 shrink-0" />
                          <span>512MB RAM &middot; 2 CPUs</span>
                       </li>
-                      <li className="flex items-center space-x-2.5 text-xs font-medium text-slate-700">
-                         <CheckCircle2 size={15} className="text-blue-600 shrink-0" />
+                      <li className="flex items-center space-x-2.5 text-xs font-medium text-slate-700 dark:text-slate-200">
+                         <CheckCircle2 size={15} className="text-blue-600 dark:text-blue-400 shrink-0" />
                          <span>5GB NVMe Storage</span>
                       </li>
-                      <li className="flex items-center space-x-2.5 text-xs font-medium text-slate-700">
-                         <CheckCircle2 size={15} className="text-blue-600 shrink-0" />
+                      <li className="flex items-center space-x-2.5 text-xs font-medium text-slate-700 dark:text-slate-200">
+                         <CheckCircle2 size={15} className="text-blue-600 dark:text-blue-400 shrink-0" />
                          <span>Priority Build Queue</span>
                       </li>
                    </ul>
@@ -1621,66 +1621,66 @@ export default function Home() {
              </div>
 
              {/* Business Tier */}
-             <div className="pricing-card bg-white rounded-3xl p-7 border border-slate-200/90 shadow-xs hover:shadow-md transition-all flex flex-col justify-between">
+             <div className="pricing-card bg-white dark:bg-[#11131A] rounded-3xl p-7 border border-slate-200/90 dark:border-slate-800 shadow-xs hover:shadow-md transition-all flex flex-col justify-between">
                 <div>
                    <div className="flex items-center justify-between mb-1">
-                     <h4 className="text-lg font-black text-slate-900">Business</h4>
-                     <span className="text-[10px] font-mono font-bold text-slate-500 bg-slate-100 px-2.5 py-0.5 rounded-full">400 cr</span>
+                     <h4 className="text-lg font-black text-slate-900 dark:text-slate-50">Business</h4>
+                     <span className="text-[10px] font-mono font-bold text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800/80 px-2.5 py-0.5 rounded-full">400 cr</span>
                    </div>
-                   <p className="text-xs font-medium text-slate-500 mb-5">For high-traffic apps</p>
-                   <div className="flex items-baseline space-x-1 pb-6 mb-6 border-b border-slate-100">
-                      <span className="text-4xl font-black text-slate-900 tracking-tight">₹640</span>
-                      <span className="text-slate-500 font-semibold text-xs">/ month</span>
+                   <p className="text-xs font-medium text-slate-500 dark:text-slate-400 mb-5">For high-traffic apps</p>
+                   <div className="flex items-baseline space-x-1 pb-6 mb-6 border-b border-slate-100 dark:border-slate-800/80">
+                      <span className="text-4xl font-black text-slate-900 dark:text-slate-50 tracking-tight">₹640</span>
+                      <span className="text-slate-500 dark:text-slate-400 font-semibold text-xs">/ month</span>
                    </div>
                    <ul className="space-y-3 mb-8">
-                      <li className="flex items-center space-x-2.5 text-xs font-medium text-slate-600">
+                      <li className="flex items-center space-x-2.5 text-xs font-medium text-slate-600 dark:text-slate-300">
                          <CheckCircle2 size={15} className="text-emerald-500 shrink-0" />
                          <span>10 Active Projects</span>
                       </li>
-                      <li className="flex items-center space-x-2.5 text-xs font-medium text-slate-600">
+                      <li className="flex items-center space-x-2.5 text-xs font-medium text-slate-600 dark:text-slate-300">
                          <CheckCircle2 size={15} className="text-emerald-500 shrink-0" />
                          <span>1GB RAM &middot; 4 CPUs</span>
                       </li>
-                      <li className="flex items-center space-x-2.5 text-xs font-medium text-slate-600">
+                      <li className="flex items-center space-x-2.5 text-xs font-medium text-slate-600 dark:text-slate-300">
                          <CheckCircle2 size={15} className="text-emerald-500 shrink-0" />
                          <span>10GB NVMe Storage</span>
                       </li>
-                      <li className="flex items-center space-x-2.5 text-xs font-medium text-slate-600">
+                      <li className="flex items-center space-x-2.5 text-xs font-medium text-slate-600 dark:text-slate-300">
                          <CheckCircle2 size={15} className="text-emerald-500 shrink-0" />
                          <span>Dedicated 24/7 Support</span>
                       </li>
                    </ul>
                 </div>
-                <Link href="/signup" className="w-full py-3.5 bg-slate-100 text-slate-900 text-xs font-bold uppercase tracking-wider rounded-xl hover:bg-slate-900 hover:text-white transition-all text-center">
+                <Link href="/signup" className="w-full py-3.5 bg-slate-100 dark:bg-slate-800/80 text-slate-900 dark:text-slate-50 text-xs font-bold uppercase tracking-wider rounded-xl hover:bg-slate-900 hover:text-white transition-all text-center">
                    Get Started
                 </Link>
              </div>
           </div>
 
           {/* Weekend Hackathon Pass Banner */}
-          <div id="hackathon" className="mt-8 sm:mt-10 w-full rounded-2xl sm:rounded-3xl bg-white p-6 sm:p-8 md:p-10 border border-slate-200 shadow-sm text-slate-900 flex flex-col md:flex-row items-center justify-between gap-6 sm:gap-8 relative overflow-hidden group scroll-mt-16">
+          <div id="hackathon" className="mt-8 sm:mt-10 w-full rounded-2xl sm:rounded-3xl bg-white dark:bg-[#11131A] p-6 sm:p-8 md:p-10 border border-slate-200 dark:border-slate-800 shadow-sm text-slate-900 dark:text-slate-50 flex flex-col md:flex-row items-center justify-between gap-6 sm:gap-8 relative overflow-hidden group scroll-mt-16">
             <div className="space-y-3 max-w-2xl relative z-10">
-              <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-700 text-[10px] font-black uppercase tracking-widest">
+              <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800/70 text-amber-700 dark:text-amber-400 text-[10px] font-black uppercase tracking-widest">
                 <Flame size={12} className="text-amber-500" />
                 <span>Hackathon Special</span>
               </div>
-              <h3 className="text-xl sm:text-2xl md:text-3xl font-black tracking-tight text-slate-900">
+              <h3 className="text-xl sm:text-2xl md:text-3xl font-black tracking-tight text-slate-900 dark:text-slate-50">
                 Weekend Hackathon Pass — Just ₹49 for <span className="whitespace-nowrap">72 Hours</span>
               </h3>
-              <p className="text-slate-600 text-xs sm:text-sm font-medium leading-relaxed">
+              <p className="text-slate-600 dark:text-slate-300 text-xs sm:text-sm font-medium leading-relaxed">
                 Competing in a college hackathon or presenting an MVP to investors? Get instant Pro power (2 vCPUs, 512MB RAM, 5GB NVMe, up to 5 projects, +50 bonus credits, unlimited fast builds) for 3 full days with zero recurring commitments.
               </p>
               <div className="flex flex-wrap gap-2 pt-1">
                 {['2 vCPUs Dedicated', '512MB High-Speed RAM', 'Priority Build Sandboxes', 'Instant Let\'s Encrypt SSL', 'Zero Monthly Lock-In'].map((tag, idx) => (
-                  <span key={idx} className="px-2.5 py-1 rounded-lg bg-slate-50 text-slate-700 font-mono text-[10px] font-bold border border-slate-200">
+                  <span key={idx} className="px-2.5 py-1 rounded-lg bg-slate-50 dark:bg-slate-900/60 text-slate-700 dark:text-slate-200 font-mono text-[10px] font-bold border border-slate-200 dark:border-slate-800">
                     ✓ {tag}
                   </span>
                 ))}
               </div>
             </div>
-            <div className="shrink-0 text-center md:text-right relative z-10 w-full md:w-auto pt-4 md:pt-0 border-t md:border-t-0 border-slate-200">
-              <p className="text-3xl sm:text-4xl font-black text-slate-900 mb-1">₹49</p>
-              <p className="text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-4">3 Days (72h) Pro Access</p>
+            <div className="shrink-0 text-center md:text-right relative z-10 w-full md:w-auto pt-4 md:pt-0 border-t md:border-t-0 border-slate-200 dark:border-slate-800">
+              <p className="text-3xl sm:text-4xl font-black text-slate-900 dark:text-slate-50 mb-1">₹49</p>
+              <p className="text-[10px] font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400 mb-4">3 Days (72h) Pro Access</p>
               <Link
                 href="/signup"
                 className="inline-flex w-full md:w-auto px-8 py-3.5 sm:py-4 bg-slate-900 text-white rounded-xl text-xs font-black uppercase tracking-widest hover:bg-slate-800 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:scale-105 active:scale-95 shadow-sm items-center justify-center space-x-2 cursor-pointer"
@@ -1694,13 +1694,13 @@ export default function Home() {
       </section>
 
       {/* Interactive FAQ Section */}
-      <section id="faq" className="py-14 sm:py-20 px-4 sm:px-6 max-w-7xl mx-auto border-t border-slate-100 scroll-mt-16">
+      <section id="faq" className="py-14 sm:py-20 px-4 sm:px-6 max-w-7xl mx-auto border-t border-slate-100 dark:border-slate-800/80 scroll-mt-16">
         <div className="max-w-4xl mx-auto">
         <div className="text-center mb-10 sm:mb-12">
-          <span className="text-[11px] font-black uppercase tracking-[0.25em] text-blue-600 bg-blue-50 px-3.5 py-1.5 rounded-full border border-blue-100">
+          <span className="text-[11px] font-black uppercase tracking-[0.25em] text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/50 px-3.5 py-1.5 rounded-full border border-blue-100 dark:border-blue-900/60">
             Got Questions?
           </span>
-          <h2 className="text-2xl sm:text-3xl md:text-5xl font-black text-slate-900 tracking-tight mt-4">
+          <h2 className="text-2xl sm:text-3xl md:text-5xl font-black text-slate-900 dark:text-slate-50 tracking-tight mt-4">
             Frequently Asked Questions
           </h2>
         </div>
@@ -1746,13 +1746,13 @@ export default function Home() {
           ].map((item, idx) => (
             <div
               key={idx}
-              className="bg-white rounded-2xl border border-slate-200 overflow-hidden transition-all"
+              className="bg-white dark:bg-[#11131A] rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden transition-all"
             >
               <button
                 type="button"
                 aria-expanded={openFaq === idx}
                 onClick={() => setOpenFaq(openFaq === idx ? null : idx)}
-                className="w-full px-6 py-5 flex items-center justify-between text-left font-black text-slate-900 text-base hover:text-blue-600 transition-colors cursor-pointer"
+                className="w-full px-6 py-5 flex items-center justify-between text-left font-black text-slate-900 dark:text-slate-50 text-base hover:text-blue-600 transition-colors cursor-pointer"
               >
                 <span>{item.q}</span>
                 <ChevronDown
@@ -1761,7 +1761,7 @@ export default function Home() {
                 />
               </button>
               {openFaq === idx && (
-                <div className="px-6 pb-5 text-sm text-slate-600 font-medium leading-relaxed border-t border-slate-100 pt-4">
+                <div className="px-6 pb-5 text-sm text-slate-600 dark:text-slate-300 font-medium leading-relaxed border-t border-slate-100 dark:border-slate-800/80 pt-4">
                   {item.a}
                 </div>
               )}
@@ -1773,9 +1773,9 @@ export default function Home() {
 
       {/* Trustpilot Community Review Section */}
       <section id="reviews" className="py-8 sm:py-12 px-4 sm:px-6 max-w-7xl mx-auto scroll-mt-20">
-        <div className="gsap-reviews-card bg-[#F8F9FB] rounded-3xl border border-slate-200/90 p-7 sm:p-10 flex flex-col md:flex-row items-center justify-between gap-6">
+        <div className="gsap-reviews-card bg-[#F8F9FB] dark:bg-[#0A0B0F] rounded-3xl border border-slate-200/90 dark:border-slate-800 p-7 sm:p-10 flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="space-y-3 text-center md:text-left max-w-2xl">
-            <div className="inline-flex items-center gap-2.5 px-3 py-1 rounded-full bg-white border border-slate-200 shadow-2xs">
+            <div className="inline-flex items-center gap-2.5 px-3 py-1 rounded-full bg-white dark:bg-[#11131A] border border-slate-200 dark:border-slate-800 shadow-2xs">
               <div className="flex items-center gap-0.5" aria-hidden="true">
                 {[0, 1, 2, 3, 4].map((idx) => (
                   <span
@@ -1788,15 +1788,15 @@ export default function Home() {
                   </span>
                 ))}
               </div>
-              <span className="text-[11px] font-black uppercase tracking-wider text-slate-800">
+              <span className="text-[11px] font-black uppercase tracking-wider text-slate-800 dark:text-slate-100">
                 Community Feedback
               </span>
             </div>
 
-            <h2 className="text-2xl sm:text-3xl font-black text-[#0A0B0F] tracking-tight">
+            <h2 className="text-2xl sm:text-3xl font-black text-[#0A0B0F] dark:text-slate-50 tracking-tight">
               Share your experience on Trustpilot
             </h2>
-            <p className="text-sm text-slate-600 font-medium leading-relaxed">
+            <p className="text-sm text-slate-600 dark:text-slate-300 font-medium leading-relaxed">
               Deployed a class project, hackathon demo, or side hustle on CodeHost? Take 1 minute to share an honest review on Trustpilot and help fellow developers discover zero-DevOps hosting.
             </p>
           </div>
@@ -1815,7 +1815,7 @@ export default function Home() {
               href="https://www.trustpilot.com/review/code-host.online"
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full sm:w-auto px-5 py-3.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 text-xs font-bold uppercase tracking-wider transition-colors inline-flex items-center justify-center"
+              className="w-full sm:w-auto px-5 py-3.5 rounded-xl bg-white dark:bg-[#11131A] hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 text-xs font-bold uppercase tracking-wider transition-colors inline-flex items-center justify-center"
             >
               Read Reviews
             </a>
@@ -1825,16 +1825,16 @@ export default function Home() {
 
       {/* Clean Architectural CTA Section */}
       <section className="py-10 sm:py-14 px-4 sm:px-6 max-w-7xl mx-auto">
-        <div className="gsap-launch-card bg-white rounded-3xl border border-slate-200/90 p-8 sm:p-12 lg:p-14 shadow-xs">
+        <div className="gsap-launch-card bg-white dark:bg-[#11131A] rounded-3xl border border-slate-200/90 dark:border-slate-800 p-8 sm:p-12 lg:p-14 shadow-xs">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
             <div className="lg:col-span-7 space-y-5 text-center lg:text-left">
-              <span className="inline-flex items-center px-3 py-1 rounded-full bg-blue-50 border border-blue-200/80 text-[11px] font-mono font-bold uppercase tracking-widest text-[#0052FF]">
+              <span className="inline-flex items-center px-3 py-1 rounded-full bg-blue-50 dark:bg-blue-950/50 border border-blue-200/80 dark:border-blue-800/70 text-[11px] font-mono font-bold uppercase tracking-widest text-[#0052FF] dark:text-blue-400">
                 Launch Today
               </span>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-[#0A0B0F] leading-tight">
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-[#0A0B0F] dark:text-slate-50 leading-tight">
                 Ready to deploy your next project in 30 seconds?
               </h2>
-              <p className="text-slate-500 font-medium text-sm sm:text-base max-w-xl mx-auto lg:mx-0 leading-relaxed">
+              <p className="text-slate-500 dark:text-slate-400 font-medium text-sm sm:text-base max-w-xl mx-auto lg:mx-0 leading-relaxed">
                 Join students and developers shipping faster on CodeHost. Start free at ₹0 (7-day renewable cycle) with automatic HTTPS and zero credit card required.
               </p>
               <div className="pt-2 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5">
@@ -1861,24 +1861,24 @@ export default function Home() {
                     </>
                   ) : (
                     <>
-                      <Copy size={14} className="text-[#0052FF]" />
+                      <Copy size={14} className="text-[#0052FF] dark:text-blue-400" />
                       <span>Copy AI Prompt</span>
                     </>
                   )}
                 </button>
                 <Link
                   href="/docs"
-                  className="w-full sm:w-auto px-6 py-3.5 bg-white hover:bg-slate-50 border border-slate-200 text-slate-600 hover:text-slate-900 text-xs font-bold uppercase tracking-wider rounded-xl transition-colors flex items-center justify-center"
+                  className="w-full sm:w-auto px-6 py-3.5 bg-white dark:bg-[#11131A] hover:bg-slate-50 dark:hover:bg-slate-800/70 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white text-xs font-bold uppercase tracking-wider rounded-xl transition-colors flex items-center justify-center"
                 >
                   Read Docs
                 </Link>
               </div>
               {copiedPromptSource === 'cta' && (
-                <p className="text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl px-3.5 py-2 inline-block">
+                <p className="text-xs font-semibold text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800/70 rounded-xl px-3.5 py-2 inline-block">
                   Copied! Paste it into Cursor, Claude Code, Antigravity, or ChatGPT to connect CodeHost MCP.
                 </p>
               )}
-              <div className="pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-x-4 gap-y-2 text-[11px] font-mono text-slate-500">
+              <div className="pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-x-4 gap-y-2 text-[11px] font-mono text-slate-500 dark:text-slate-400">
                 <span>Free tier (7-day renewable)</span>
                 <span aria-hidden="true">·</span>
                 <span>Auto HTTPS</span>

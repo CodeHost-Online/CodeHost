@@ -25,14 +25,14 @@ export default function HomeMcpPromptCard() {
   return (
     <div
       id="mcp"
-      className="lg:col-span-7 bg-white rounded-3xl border border-slate-200/90 p-6 sm:p-8 flex flex-col justify-between shadow-xs hover:border-blue-200 transition-colors scroll-mt-24"
+      className="lg:col-span-7 bg-white dark:bg-[#11131A] rounded-3xl border border-slate-200/90 dark:border-slate-800 p-6 sm:p-8 flex flex-col justify-between shadow-xs hover:border-blue-200 transition-colors scroll-mt-24"
     >
       <div>
         <div className="flex items-center justify-between gap-2">
-          <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-blue-600">
+          <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">
             04 &middot; Deploy with AI (MCP)
           </span>
-          <span className="px-2.5 py-0.5 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-[10px] font-black uppercase tracking-wider">
+          <span className="px-2.5 py-0.5 rounded-full bg-blue-50 dark:bg-blue-950/50 border border-blue-200 dark:border-blue-800/70 text-blue-700 dark:text-blue-400 text-[10px] font-black uppercase tracking-wider">
             Global Setup
           </span>
         </div>
@@ -40,7 +40,7 @@ export default function HomeMcpPromptCard() {
         <h3 className="text-xl sm:text-2xl font-black text-black tracking-tight mt-2">
           Connect once globally. Deploy from any chat.
         </h3>
-        <p className="text-sm text-slate-500 font-medium mt-2 leading-relaxed max-w-xl">
+        <p className="text-sm text-slate-500 dark:text-slate-400 font-medium mt-2 leading-relaxed max-w-xl">
           Copy one universal prompt and paste it into Antigravity, Cursor, Claude Code, or any AI agent. It connects CodeHost globally and deploys your apps for you.
         </p>
       </div>
@@ -105,7 +105,7 @@ export default function HomeMcpPromptCard() {
 
           <Link
             href="/docs#mcp-server"
-            className="h-11 inline-flex items-center justify-center gap-1.5 px-4 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 text-xs font-bold text-slate-700 transition-colors shrink-0"
+            className="h-11 inline-flex items-center justify-center gap-1.5 px-4 rounded-xl bg-slate-50 dark:bg-slate-900/60 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 text-xs font-bold text-slate-700 dark:text-slate-200 transition-colors shrink-0"
           >
             <span>MCP Docs</span>
             <ArrowRight size={13} />
@@ -113,9 +113,9 @@ export default function HomeMcpPromptCard() {
         </div>
 
         {copiedState === 'template' && (
-          <p className="text-[11px] text-slate-500">
+          <p className="text-[11px] text-slate-500 dark:text-slate-400">
             Prompt copied!{' '}
-            <Link href="/login?redirect=%2Fdashboard%2Fprofile" className="text-[#0052FF] font-semibold hover:underline">
+            <Link href="/login?redirect=%2Fdashboard%2Fprofile" className="text-[#0052FF] dark:text-blue-400 font-semibold hover:underline">
               Sign in to auto-embed your 90-day MCP token
             </Link>
             .

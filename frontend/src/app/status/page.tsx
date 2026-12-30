@@ -440,13 +440,13 @@ export default function StatusPage() {
       : 1;
 
   return (
-    <div className="min-h-screen bg-[#FAFAFA] font-sans text-[#0A0B0F] selection:bg-blue-100 selection:text-blue-900 overflow-x-hidden">
+    <div className="min-h-screen bg-[#FAFAFA] dark:bg-[#0A0B0F] font-sans text-[#0A0B0F] dark:text-slate-50 selection:bg-blue-100 selection:text-blue-900 overflow-x-hidden">
       <main className="pt-28 sm:pt-32 pb-20 px-4 sm:px-6 max-w-5xl mx-auto">
         {/* ─── Top Breadcrumb & Refresh Controls ─── */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-xs font-semibold text-slate-500 hover:text-slate-900 transition-colors w-fit"
+            className="inline-flex items-center gap-2 text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors w-fit"
           >
             <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round">
               <path d="M19 12H5M12 19l-7-7 7-7" />
@@ -455,7 +455,7 @@ export default function StatusPage() {
           </Link>
 
           <div className="flex flex-wrap items-center gap-2.5">
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-slate-200/90 text-[12px] font-medium text-slate-600 shadow-2xs">
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white dark:bg-[#11131A] border border-slate-200/90 dark:border-slate-800 text-[12px] font-medium text-slate-600 dark:text-slate-300 shadow-2xs">
               <span className="relative flex h-2 w-2">
                 {allOperational && (
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
@@ -472,14 +472,14 @@ export default function StatusPage() {
               </span>
               <span className="tabular-nums">Updated {lastUpdated}</span>
               <span className="text-slate-300">·</span>
-              <span className="text-slate-500 tabular-nums">{countdown}s</span>
+              <span className="text-slate-500 dark:text-slate-400 tabular-nums">{countdown}s</span>
             </div>
 
             <button
               type="button"
               onClick={() => void probeHealth()}
               disabled={isRefreshing}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white border border-slate-200 hover:border-slate-300 hover:bg-slate-50 text-[12px] font-semibold text-slate-800 transition-all shadow-2xs disabled:opacity-60 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white dark:bg-[#11131A] border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800/70 text-[12px] font-semibold text-slate-800 dark:text-slate-100 transition-all shadow-2xs disabled:opacity-60 cursor-pointer"
             >
               <svg
                 className={`w-3.5 h-3.5 text-slate-600 ${isRefreshing ? 'animate-spin' : ''}`}
@@ -499,10 +499,10 @@ export default function StatusPage() {
         </div>
 
         {/* ─── Architectural Hero Status Card + Attached Telemetry Strip ─── */}
-        <section className="bg-white rounded-2xl border border-slate-200/90 shadow-2xs overflow-hidden mb-10">
+        <section className="bg-white dark:bg-[#11131A] rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-2xs overflow-hidden mb-10">
           <div className="p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div className="space-y-2.5 max-w-2xl">
-              <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-slate-50 border border-slate-200/80 text-[11px] font-semibold tracking-wide uppercase text-slate-600">
+              <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 text-[11px] font-semibold tracking-wide uppercase text-slate-600 dark:text-slate-300">
                 <span
                   className={`w-2 h-2 rounded-full ${
                     checkingCount === services.length
@@ -519,7 +519,7 @@ export default function StatusPage() {
                     : `${degradedCount} Service${degradedCount > 1 ? 's' : ''} Degraded`}
               </div>
 
-              <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0A0B0F]">
+              <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0A0B0F] dark:text-slate-50">
                 {checkingCount === services.length
                   ? 'Checking Cluster Health...'
                   : allOperational
@@ -527,16 +527,16 @@ export default function StatusPage() {
                     : 'Partial Service Degradation'}
               </h1>
 
-              <p className="text-[14px] leading-relaxed text-slate-600">
+              <p className="text-[14px] leading-relaxed text-slate-600 dark:text-slate-300">
                 Real-time edge health, control plane API latency, database responsiveness, and container runner telemetry across CodeHost infrastructure.
               </p>
             </div>
 
-            <div className="md:text-right shrink-0 pt-2 md:pt-0 border-t md:border-t-0 border-slate-100">
+            <div className="md:text-right shrink-0 pt-2 md:pt-0 border-t md:border-t-0 border-slate-100 dark:border-slate-800/80">
               <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1">
                 90-Day Platform Uptime
               </div>
-              <div className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0A0B0F] tabular-nums">
+              <div className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0A0B0F] dark:text-slate-50 tabular-nums">
                 99.98%
               </div>
               <div className="text-[12px] font-medium text-emerald-600 mt-0.5">
@@ -545,25 +545,25 @@ export default function StatusPage() {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 lg:grid-cols-4 border-t border-slate-100 divide-y lg:divide-y-0 lg:divide-x divide-slate-100 bg-slate-50/40">
+          <div className="grid grid-cols-2 lg:grid-cols-4 border-t border-slate-100 dark:border-slate-800/80 divide-y lg:divide-y-0 lg:divide-x divide-slate-100 dark:divide-slate-800 bg-slate-50/40">
             <div className="px-6 py-4">
               <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
                 Web & CDN Edge
               </div>
               <div className="mt-1 flex items-baseline gap-2">
-                <span className="text-xl font-bold text-[#0A0B0F] tabular-nums whitespace-nowrap">
+                <span className="text-xl font-bold text-[#0A0B0F] dark:text-slate-50 tabular-nums whitespace-nowrap">
                   {webLatency !== null ? `${webLatency} ms` : '—'}
                 </span>
                 <span className="text-[11px] font-medium text-emerald-600">Anycast PoP</span>
               </div>
             </div>
 
-            <div className="px-6 py-4 border-l border-slate-100 lg:border-l-0">
+            <div className="px-6 py-4 border-l border-slate-100 dark:border-slate-800/80 lg:border-l-0">
               <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
                 API Gateway RTT
               </div>
               <div className="mt-1 flex items-baseline gap-2">
-                <span className="text-xl font-bold text-[#0A0B0F] tabular-nums whitespace-nowrap">
+                <span className="text-xl font-bold text-[#0A0B0F] dark:text-slate-50 tabular-nums whitespace-nowrap">
                   {apiHealth.latency !== null ? `${apiHealth.latency} ms` : '—'}
                 </span>
                 <span
@@ -581,20 +581,20 @@ export default function StatusPage() {
                 Active Workloads
               </div>
               <div className="mt-1 flex items-baseline gap-2">
-                <span className="text-xl font-bold text-[#0A0B0F] tabular-nums whitespace-nowrap">
+                <span className="text-xl font-bold text-[#0A0B0F] dark:text-slate-50 tabular-nums whitespace-nowrap">
                   {serverCount !== null ? `${serverCount}+` : '—'}
                 </span>
-                <span className="text-[11px] font-medium text-slate-500">Live Containers</span>
+                <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400">Live Containers</span>
               </div>
             </div>
 
-            <div className="px-6 py-4 border-l border-slate-100 lg:border-l-0">
+            <div className="px-6 py-4 border-l border-slate-100 dark:border-slate-800/80 lg:border-l-0">
               <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
                 Unplanned Outages
               </div>
               <div className="mt-1 flex items-baseline gap-2">
                 <span className="text-xl font-bold text-emerald-600 tabular-nums">0</span>
-                <span className="text-[11px] font-medium text-slate-500">Past 90 Days</span>
+                <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400">Past 90 Days</span>
               </div>
             </div>
           </div>
@@ -604,15 +604,15 @@ export default function StatusPage() {
         <section className="mb-10">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-4">
             <div>
-              <h2 className="text-lg font-bold tracking-tight text-[#0A0B0F]">
+              <h2 className="text-lg font-bold tracking-tight text-[#0A0B0F] dark:text-slate-50">
                 Core Cloud Infrastructure
               </h2>
-              <p className="text-[13px] text-slate-500 mt-0.5">
+              <p className="text-[13px] text-slate-500 dark:text-slate-400 mt-0.5">
                 Live operational telemetry and 90-day daily uptime strips by platform subsystem.
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3 text-[12px] text-slate-500">
+            <div className="flex flex-wrap items-center gap-3 text-[12px] text-slate-500 dark:text-slate-400">
               <span className="inline-flex items-center gap-1.5">
                 <span className="w-2 h-2 rounded-xs bg-emerald-500" />
                 Operational
@@ -621,7 +621,7 @@ export default function StatusPage() {
                 <span className="w-2 h-2 rounded-xs bg-amber-400" />
                 Maintenance
               </span>
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white border border-slate-200 font-semibold text-slate-700 shadow-2xs tabular-nums">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white dark:bg-[#11131A] border border-slate-200 dark:border-slate-800 font-semibold text-slate-700 dark:text-slate-200 shadow-2xs tabular-nums">
                 <span
                   className={`w-1.5 h-1.5 rounded-full ${
                     checkingCount === services.length
@@ -638,7 +638,7 @@ export default function StatusPage() {
             </div>
           </div>
 
-          <div className="bg-white rounded-2xl border border-slate-200/90 shadow-2xs divide-y divide-slate-100">
+          <div className="bg-white dark:bg-[#11131A] rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-2xs divide-y divide-slate-100 dark:divide-slate-800">
             {services.map((svc) => (
               <div key={svc.id} className="p-5 sm:px-6 sm:py-5 transition-colors hover:bg-slate-50/40">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3.5">
@@ -649,21 +649,21 @@ export default function StatusPage() {
                       <ServiceIcon id={svc.id} />
                     </div>
                     <div className="min-w-0">
-                      <h3 className="text-[14px] font-bold text-[#0A0B0F] truncate">
+                      <h3 className="text-[14px] font-bold text-[#0A0B0F] dark:text-slate-50 truncate">
                         {svc.name}
                       </h3>
-                      <p className="text-[12px] text-slate-500 truncate">{svc.subtitle}</p>
+                      <p className="text-[12px] text-slate-500 dark:text-slate-400 truncate">{svc.subtitle}</p>
                     </div>
                   </div>
 
                   <div className="flex flex-wrap items-center gap-2 sm:gap-3 shrink-0 pl-12 sm:pl-0">
                     {svc.latencyMs !== null && (
-                      <span className="font-mono text-[11px] font-medium text-slate-500 bg-slate-100/80 px-2 py-0.5 rounded-md tabular-nums">
+                      <span className="font-mono text-[11px] font-medium text-slate-500 dark:text-slate-400 bg-slate-100/80 dark:bg-slate-800/80 px-2 py-0.5 rounded-md tabular-nums">
                         {svc.latencyMs}ms
                       </span>
                     )}
 
-                    <span className="text-[12px] font-semibold text-slate-700 tabular-nums">
+                    <span className="text-[12px] font-semibold text-slate-700 dark:text-slate-200 tabular-nums">
                       {svc.uptime}
                     </span>
 
@@ -704,7 +704,7 @@ export default function StatusPage() {
                       ? Array.from({ length: 90 }).map((_, idx) => (
                           <div
                             key={idx}
-                            className="rounded-[2px] bg-slate-100"
+                            className="rounded-[2px] bg-slate-100 dark:bg-slate-800/80"
                           />
                         ))
                       : svc.days.map((day, idx) => {
@@ -770,16 +770,16 @@ export default function StatusPage() {
         </section>
 
         {/* ─── Live Connection Diagnostic Benchmark ─── */}
-        <section className="bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-8 shadow-2xs mb-10">
+        <section className="bg-white dark:bg-[#11131A] rounded-2xl border border-slate-200/90 dark:border-slate-800 p-6 sm:p-8 shadow-2xs mb-10">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <div className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-blue-600 mb-1">
+              <div className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-blue-600 dark:text-blue-400 mb-1">
                 Edge Network Diagnostics
               </div>
-              <h2 className="text-lg font-bold tracking-tight text-[#0A0B0F]">
+              <h2 className="text-lg font-bold tracking-tight text-[#0A0B0F] dark:text-slate-50">
                 Live Latency Benchmark
               </h2>
-              <p className="text-[13px] text-slate-500 mt-0.5 max-w-xl">
+              <p className="text-[13px] text-slate-500 dark:text-slate-400 mt-0.5 max-w-xl">
                 Measure real-time round-trip response latency directly from your browser to the CodeHost API gateway.
               </p>
             </div>
@@ -806,9 +806,9 @@ export default function StatusPage() {
           </div>
 
           {benchmarkResult && (
-            <div className="mt-6 pt-6 border-t border-slate-100">
+            <div className="mt-6 pt-6 border-t border-slate-100 dark:border-slate-800/80">
               {benchmarkResult.error ? (
-                <div className="flex items-center gap-2.5 px-4 py-3 rounded-xl bg-amber-50 border border-amber-200 text-[13px] text-amber-800">
+                <div className="flex items-center gap-2.5 px-4 py-3 rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800/70 text-[13px] text-amber-800">
                   <span className="w-2 h-2 rounded-full bg-amber-500 shrink-0" />
                   <span>
                     API gateway health probe could not be reached from your current network at {benchmarkResult.timestamp}.
@@ -821,16 +821,16 @@ export default function StatusPage() {
                       const pct = Math.max(12, Math.min(100, Math.round((ping / maxBenchmarkPing) * 100)));
                       return (
                         <div key={idx} className="flex items-center gap-3 text-[12px]">
-                          <span className="w-16 font-mono text-slate-500 shrink-0">
+                          <span className="w-16 font-mono text-slate-500 dark:text-slate-400 shrink-0">
                             Probe #{idx + 1}
                           </span>
-                          <div className="flex-1 h-2.5 rounded-full bg-slate-100 overflow-hidden">
+                          <div className="flex-1 h-2.5 rounded-full bg-slate-100 dark:bg-slate-800/80 overflow-hidden">
                             <div
                               className="h-full rounded-full bg-[#0052FF] transition-all duration-300"
                               style={{ width: `${pct}%` }}
                             />
                           </div>
-                          <span className="w-16 text-right font-mono font-semibold text-[#0A0B0F] tabular-nums">
+                          <span className="w-16 text-right font-mono font-semibold text-[#0A0B0F] dark:text-slate-50 tabular-nums">
                             {ping} ms
                           </span>
                         </div>
@@ -838,20 +838,20 @@ export default function StatusPage() {
                     })}
                   </div>
 
-                  <div className="lg:col-span-5 grid grid-cols-3 divide-x divide-slate-200 rounded-xl border border-slate-200 bg-slate-50/70 py-3">
+                  <div className="lg:col-span-5 grid grid-cols-3 divide-x divide-slate-200 dark:divide-slate-800 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 py-3">
                     <div className="px-3 text-center">
                       <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
                         Min
                       </div>
-                      <div className="text-lg font-bold text-[#0A0B0F] tabular-nums mt-0.5">
+                      <div className="text-lg font-bold text-[#0A0B0F] dark:text-slate-50 tabular-nums mt-0.5">
                         {benchmarkResult.min}ms
                       </div>
                     </div>
                     <div className="px-3 text-center">
-                      <div className="text-[11px] font-semibold uppercase tracking-wider text-blue-600">
+                      <div className="text-[11px] font-semibold uppercase tracking-wider text-blue-600 dark:text-blue-400">
                         Average
                       </div>
-                      <div className="text-lg font-bold text-[#0052FF] tabular-nums mt-0.5">
+                      <div className="text-lg font-bold text-[#0052FF] dark:text-blue-400 tabular-nums mt-0.5">
                         {benchmarkResult.avg}ms
                       </div>
                     </div>
@@ -859,7 +859,7 @@ export default function StatusPage() {
                       <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
                         Max
                       </div>
-                      <div className="text-lg font-bold text-[#0A0B0F] tabular-nums mt-0.5">
+                      <div className="text-lg font-bold text-[#0A0B0F] dark:text-slate-50 tabular-nums mt-0.5">
                         {benchmarkResult.max}ms
                       </div>
                     </div>
@@ -873,10 +873,10 @@ export default function StatusPage() {
         {/* ─── Global Edge & Compute Regions ─── */}
         <section className="mb-10">
           <div className="mb-4">
-            <h2 className="text-lg font-bold tracking-tight text-[#0A0B0F]">
+            <h2 className="text-lg font-bold tracking-tight text-[#0A0B0F] dark:text-slate-50">
               Global Edge & Compute Network
             </h2>
-            <p className="text-[13px] text-slate-500 mt-0.5">
+            <p className="text-[13px] text-slate-500 dark:text-slate-400 mt-0.5">
               Distributed Anycast PoPs routing subdomain traffic to the Mumbai compute cluster.
             </p>
           </div>
@@ -885,23 +885,23 @@ export default function StatusPage() {
             {regions.map((region) => (
               <div
                 key={region.code}
-                className="bg-white rounded-xl border border-slate-200/90 p-4 sm:px-5 flex items-center justify-between gap-4 shadow-2xs"
+                className="bg-white dark:bg-[#11131A] rounded-xl border border-slate-200/90 dark:border-slate-800 p-4 sm:px-5 flex items-center justify-between gap-4 shadow-2xs"
               >
                 <div className="flex items-center gap-3.5 min-w-0">
-                  <span className="font-mono text-[11px] font-bold tracking-wider px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 shrink-0">
+                  <span className="font-mono text-[11px] font-bold tracking-wider px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 shrink-0">
                     {region.code}
                   </span>
                   <div className="min-w-0">
-                    <div className="text-[14px] font-bold text-[#0A0B0F] truncate">
+                    <div className="text-[14px] font-bold text-[#0A0B0F] dark:text-slate-50 truncate">
                       {region.name}
                     </div>
-                    <div className="text-[12px] text-slate-500 truncate">{region.role}</div>
+                    <div className="text-[12px] text-slate-500 dark:text-slate-400 truncate">{region.role}</div>
                   </div>
                 </div>
 
                 <div className="flex items-center gap-2.5 shrink-0">
                   {region.rtt !== null && (
-                    <span className="font-mono text-[12px] font-medium text-slate-600 tabular-nums">
+                    <span className="font-mono text-[12px] font-medium text-slate-600 dark:text-slate-300 tabular-nums">
                       {region.rtt} ms
                     </span>
                   )}
@@ -923,36 +923,36 @@ export default function StatusPage() {
         {/* ─── Incident Log & Scheduled Maintenance ─── */}
         <section className="mb-10">
           <div className="mb-4">
-            <h2 className="text-lg font-bold tracking-tight text-[#0A0B0F]">
+            <h2 className="text-lg font-bold tracking-tight text-[#0A0B0F] dark:text-slate-50">
               Incidents & Maintenance Windows
             </h2>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-2xs">
+            <div className="bg-white dark:bg-[#11131A] rounded-2xl border border-slate-200/90 dark:border-slate-800 p-5 sm:p-6 shadow-2xs">
               <div className="flex items-center justify-between gap-2 mb-2">
-                <span className="text-[13px] font-bold text-[#0A0B0F]">
+                <span className="text-[13px] font-bold text-[#0A0B0F] dark:text-slate-50">
                   Past 30-Day Incident Log
                 </span>
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200/70">
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-400 border border-emerald-200/70">
                   0 Unplanned Outages
                 </span>
               </div>
-              <p className="text-[13px] leading-relaxed text-slate-500">
+              <p className="text-[13px] leading-relaxed text-slate-500 dark:text-slate-400">
                 No service-disrupting incidents have been reported across web, API, database, or container hosting nodes in the current 30-day window.
               </p>
             </div>
 
-            <div className="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-2xs">
+            <div className="bg-white dark:bg-[#11131A] rounded-2xl border border-slate-200/90 dark:border-slate-800 p-5 sm:p-6 shadow-2xs">
               <div className="flex items-center justify-between gap-2 mb-2">
-                <span className="text-[13px] font-bold text-[#0A0B0F]">
+                <span className="text-[13px] font-bold text-[#0A0B0F] dark:text-slate-50">
                   Scheduled Rolling Updates
                 </span>
-                <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600">
+                <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300">
                   Zero-Downtime
                 </span>
               </div>
-              <p className="text-[13px] leading-relaxed text-slate-500">
+              <p className="text-[13px] leading-relaxed text-slate-500 dark:text-slate-400">
                 Routine container host security updates and TLS renewals run via rolling container swaps with active proxy draining during off-peak UTC hours.
               </p>
             </div>
@@ -960,7 +960,7 @@ export default function StatusPage() {
         </section>
 
         {/* ─── Compact Community Status Updates Callout ─── */}
-        <section className="bg-white rounded-2xl border border-slate-200/90 p-5 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-2xs">
+        <section className="bg-white dark:bg-[#11131A] rounded-2xl border border-slate-200/90 dark:border-slate-800 p-5 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-2xs">
           <div className="flex items-center gap-3.5">
             <div className="w-10 h-10 rounded-xl bg-indigo-50 text-[#5865F2] flex items-center justify-center shrink-0">
               <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
@@ -968,10 +968,10 @@ export default function StatusPage() {
               </svg>
             </div>
             <div>
-              <h3 className="text-[14px] font-bold text-[#0A0B0F]">
+              <h3 className="text-[14px] font-bold text-[#0A0B0F] dark:text-slate-50">
                 Subscribe to Live Cluster Notices
               </h3>
-              <p className="text-[13px] text-slate-500">
+              <p className="text-[13px] text-slate-500 dark:text-slate-400">
                 Real-time deployment notices and maintenance windows are posted on our Discord.
               </p>
             </div>

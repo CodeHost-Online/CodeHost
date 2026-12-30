@@ -1,9 +1,15 @@
 import type { Metadata } from 'next';
+import { DashboardThemeSync } from '@/components/DashboardThemeSync';
 
 export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
-  return children;
+  return (
+    <>
+      <DashboardThemeSync />
+      {children}
+    </>
+  );
 }

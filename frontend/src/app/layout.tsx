@@ -206,7 +206,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://api.code-host.online" crossOrigin="anonymous" />
         <link rel="dns-prefetch" href="https://api.code-host.online" />

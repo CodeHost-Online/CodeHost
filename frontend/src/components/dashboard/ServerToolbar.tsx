@@ -59,7 +59,7 @@ export default function ServerToolbar({
   return (
     <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
       {/* Status Segmented Track */}
-      <div className="bg-slate-100/90 p-1 rounded-xl border border-slate-200/70 inline-flex flex-wrap items-center gap-0.5 self-start">
+      <div className="bg-slate-100/90 dark:bg-slate-900/90 p-1 rounded-xl border border-slate-200/70 dark:border-slate-800 inline-flex flex-wrap items-center gap-0.5 self-start">
         {filterTabs.map((tab) => {
           const active = statusFilter === tab.id;
           return (
@@ -69,14 +69,14 @@ export default function ServerToolbar({
               onClick={() => onStatusFilterChange(tab.id)}
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer inline-flex items-center space-x-1.5 ${
                 active
-                  ? 'bg-white text-[#0A0B0F] shadow-2xs'
-                  : 'text-slate-500 hover:text-slate-800'
+                  ? 'bg-white dark:bg-slate-800 text-[#0A0B0F] dark:text-white shadow-2xs'
+                  : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
               }`}
             >
               <span>{tab.label}</span>
               <span
                 className={`text-[10px] font-mono tabular-nums px-1.5 py-0.2 rounded ${
-                  active ? 'bg-slate-100 text-slate-700' : 'text-slate-400'
+                  active ? 'bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200' : 'text-slate-400 dark:text-slate-500'
                 }`}
               >
                 {tab.count}
@@ -89,7 +89,7 @@ export default function ServerToolbar({
       {/* Right Controls */}
       <div className="flex flex-wrap items-center gap-2">
         {hasBuildingProject && (
-          <div className="inline-flex items-center space-x-1.5 px-2.5 py-1.5 rounded-lg bg-blue-50/90 border border-blue-200/80 text-[11px] font-semibold text-[#0052FF]">
+          <div className="inline-flex items-center space-x-1.5 px-2.5 py-1.5 rounded-lg bg-blue-50/90 border border-blue-200/80 dark:border-blue-800/70 text-[11px] font-semibold text-[#0052FF] dark:text-blue-400">
             <span className="w-1.5 h-1.5 rounded-full bg-[#0052FF] animate-pulse" />
             <span>Live sync</span>
           </div>
@@ -104,21 +104,21 @@ export default function ServerToolbar({
             value={searchQuery}
             onChange={(e) => onSearchChange(e.target.value)}
             placeholder={searchPlaceholder}
-            className="w-full h-9 pl-8.5 pr-8 bg-white border border-slate-200/90 rounded-lg text-xs font-medium text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#0052FF] focus:ring-2 focus:ring-blue-500/10 transition-all"
+            className="w-full h-9 pl-8.5 pr-8 bg-white dark:bg-[#11131A] border border-slate-200/90 dark:border-slate-800 rounded-lg text-xs font-medium text-slate-900 dark:text-slate-50 placeholder:text-slate-400 focus:outline-none focus:border-[#0052FF] focus:ring-2 focus:ring-blue-500/10 transition-all"
           />
           {searchQuery ? (
             <button
               type="button"
               onClick={() => onSearchChange('')}
               aria-label="Clear search"
-              className="absolute right-2 top-1/2 -translate-y-1/2 p-0.5 rounded text-slate-400 hover:text-slate-700 cursor-pointer"
+              className="absolute right-2 top-1/2 -translate-y-1/2 p-0.5 rounded text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 cursor-pointer"
             >
               <X size={13} />
             </button>
           ) : (
             <kbd
               aria-hidden="true"
-              className="hidden sm:inline-flex items-center justify-center absolute right-2 top-1/2 -translate-y-1/2 h-5 min-w-5 px-1 rounded border border-slate-200 bg-slate-50 text-[10px] font-mono text-slate-400 pointer-events-none"
+              className="hidden sm:inline-flex items-center justify-center absolute right-2 top-1/2 -translate-y-1/2 h-5 min-w-5 px-1 rounded border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60 text-[10px] font-mono text-slate-400 pointer-events-none"
             >
               /
             </kbd>
@@ -130,7 +130,7 @@ export default function ServerToolbar({
           value={sortBy}
           onChange={(e) => onSortChange(e.target.value as SortOption)}
           aria-label="Sort servers"
-          className="h-9 px-3 bg-white border border-slate-200/90 rounded-lg text-xs font-semibold text-slate-700 focus:outline-none focus:border-[#0052FF] cursor-pointer"
+          className="h-9 px-3 bg-white dark:bg-[#11131A] border border-slate-200/90 dark:border-slate-800 rounded-lg text-xs font-semibold text-slate-700 dark:text-slate-200 focus:outline-none focus:border-[#0052FF] cursor-pointer"
         >
           <option value="updated">Recently Updated</option>
           <option value="newest">Newest</option>
@@ -141,7 +141,7 @@ export default function ServerToolbar({
         <div
           role="group"
           aria-label="View mode"
-          className="inline-flex items-center bg-slate-100/90 p-0.5 rounded-lg border border-slate-200/80 h-9"
+          className="inline-flex items-center bg-slate-100/90 dark:bg-slate-900/90 p-0.5 rounded-lg border border-slate-200/80 dark:border-slate-800 h-9"
         >
           <button
             type="button"
@@ -150,8 +150,8 @@ export default function ServerToolbar({
             title="List view"
             className={`h-full px-2 rounded-md inline-flex items-center justify-center transition-colors cursor-pointer ${
               viewMode === 'list'
-                ? 'bg-white text-[#0A0B0F] shadow-2xs'
-                : 'text-slate-400 hover:text-slate-700'
+                ? 'bg-white dark:bg-slate-800 text-[#0A0B0F] dark:text-white shadow-2xs'
+                : 'text-slate-400 hover:text-slate-700 dark:hover:text-slate-200'
             }`}
           >
             <LayoutList size={15} />
@@ -163,8 +163,8 @@ export default function ServerToolbar({
             title="Grid view"
             className={`h-full px-2 rounded-md inline-flex items-center justify-center transition-colors cursor-pointer ${
               viewMode === 'grid'
-                ? 'bg-white text-[#0A0B0F] shadow-2xs'
-                : 'text-slate-400 hover:text-slate-700'
+                ? 'bg-white dark:bg-slate-800 text-[#0A0B0F] dark:text-white shadow-2xs'
+                : 'text-slate-400 hover:text-slate-700 dark:hover:text-slate-200'
             }`}
           >
             <LayoutGrid size={15} />
@@ -178,7 +178,7 @@ export default function ServerToolbar({
           disabled={refreshing}
           title="Refresh servers"
           aria-label="Refresh servers"
-          className="h-9 w-9 inline-flex items-center justify-center rounded-lg bg-white border border-slate-200/90 text-slate-500 hover:text-[#0A0B0F] hover:bg-slate-50 transition-colors cursor-pointer disabled:opacity-50"
+          className="h-9 w-9 inline-flex items-center justify-center rounded-lg bg-white dark:bg-[#11131A] border border-slate-200/90 dark:border-slate-800 text-slate-500 dark:text-slate-400 hover:text-[#0A0B0F] dark:hover:text-white hover:bg-slate-50 dark:hover:bg-slate-800/70 transition-colors cursor-pointer disabled:opacity-50"
         >
           <RefreshCw size={14} className={refreshing ? 'animate-spin text-[#0052FF]' : ''} />
         </button>

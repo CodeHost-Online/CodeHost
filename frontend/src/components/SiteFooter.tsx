@@ -7,13 +7,13 @@ import { LogoWithText } from '@/components/Logo';
 
 export function SiteFooter() {
   return (
-    <footer className="py-20 px-4 sm:px-8 bg-white border-t border-slate-200/80 text-slate-500 font-medium">
+    <footer className="py-20 px-4 sm:px-8 bg-white dark:bg-[#0A0B0F] border-t border-slate-200/80 dark:border-slate-800/80 text-slate-500 dark:text-slate-400 font-medium">
       <div className="max-w-7xl mx-auto">
         {/* 4 Clean Columns matching homepage reference */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 lg:gap-12 pb-16 border-b border-slate-100">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 lg:gap-12 pb-16 border-b border-slate-100 dark:border-slate-800/80">
           {/* Column 1: PRODUCTS & SOLUTIONS */}
           <div className="space-y-4">
-            <h3 className="font-black text-slate-900 text-[11px] uppercase tracking-widest">
+            <h3 className="font-black text-slate-900 dark:text-white text-[11px] uppercase tracking-widest">
               Products &amp; Platform
             </h3>
             <ul className="space-y-2.5 text-xs sm:text-sm">
@@ -55,7 +55,7 @@ export function SiteFooter() {
 
           {/* Column 2: DEVELOPERS & RUNTIMES */}
           <div className="space-y-4">
-            <h3 className="font-black text-slate-900 text-[11px] uppercase tracking-widest">
+            <h3 className="font-black text-slate-900 dark:text-white text-[11px] uppercase tracking-widest">
               Developers &amp; Runtimes
             </h3>
             <ul className="space-y-2.5 text-xs sm:text-sm">
@@ -95,7 +95,7 @@ export function SiteFooter() {
 
           {/* Column 3: POLICIES & LICENSING */}
           <div className="space-y-4">
-            <h3 className="font-black text-slate-900 text-[11px] uppercase tracking-widest">
+            <h3 className="font-black text-slate-900 dark:text-white text-[11px] uppercase tracking-widest">
               Policies &amp; Governance
             </h3>
             <ul className="space-y-2.5 text-xs sm:text-sm">
@@ -135,12 +135,12 @@ export function SiteFooter() {
 
           {/* Column 4: ORDER & CONNECT */}
           <div className="space-y-4">
-            <h3 className="font-black text-slate-900 text-[11px] uppercase tracking-widest">
+            <h3 className="font-black text-slate-900 dark:text-white text-[11px] uppercase tracking-widest">
               Order &amp; Connect
             </h3>
             <ul className="space-y-2.5 text-xs sm:text-sm">
               <li>
-                <Link href="/signup" className="hover:text-blue-600 transition-colors flex items-center space-x-1 text-blue-600 font-bold">
+                <Link href="/signup" className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors flex items-center space-x-1 text-blue-600 dark:text-blue-400 font-bold">
                   <span>Start Hosting Free (₹0)</span>
                   <ArrowUpRight size={13} />
                 </Link>
@@ -152,13 +152,13 @@ export function SiteFooter() {
                 </Link>
               </li>
               <li>
-                <Link href="https://github.com/CodeHost-Online/CodeHost" target="_blank" className="hover:text-slate-900 transition-colors flex items-center space-x-1">
+                <Link href="https://github.com/CodeHost-Online/CodeHost" target="_blank" className="hover:text-slate-900 dark:hover:text-white transition-colors flex items-center space-x-1">
                   <span>GitHub Organization</span>
                   <ArrowUpRight size={13} />
                 </Link>
               </li>
               <li>
-                <Link href="/#contact" className="hover:text-blue-600 transition-colors flex items-center space-x-1 font-semibold text-slate-700">
+                <Link href="/#contact" className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors flex items-center space-x-1 font-semibold text-slate-700 dark:text-slate-300">
                   <span>Contact Support</span>
                   <ArrowUpRight size={13} />
                 </Link>
@@ -168,7 +168,7 @@ export function SiteFooter() {
                   href="https://www.trustpilot.com/evaluate/code-host.online"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-[#00B67A] transition-colors flex items-center space-x-1 font-semibold text-slate-700"
+                  className="hover:text-[#00B67A] transition-colors flex items-center space-x-1 font-semibold text-slate-700 dark:text-slate-300"
                 >
                   <span>Rate us on Trustpilot</span>
                   <ArrowUpRight size={13} />
@@ -191,26 +191,26 @@ export function SiteFooter() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="mt-10 flex flex-col lg:flex-row justify-between items-center gap-4 text-xs text-slate-500">
+        <div className="mt-10 flex flex-col lg:flex-row justify-between items-center gap-4 text-xs text-slate-500 dark:text-slate-400">
           <div className="flex flex-wrap items-center justify-center lg:justify-start gap-x-3.5 gap-y-2">
             <div className="shrink-0">
               <LogoWithText />
             </div>
-            <span className="text-slate-300 hidden md:inline">|</span>
-            <Link href="/#features" className="hover:text-slate-900 transition-colors whitespace-nowrap">Features</Link>
-            <Link href="/#templates" className="hover:text-slate-900 transition-colors whitespace-nowrap">Templates</Link>
-            <Link href="/#stacks" className="hover:text-slate-900 transition-colors whitespace-nowrap">Compatibility</Link>
-            <Link href="/#pricing" className="hover:text-slate-900 transition-colors whitespace-nowrap">Pricing</Link>
-            <Link href="/docs" className="hover:text-slate-900 transition-colors whitespace-nowrap">Docs</Link>
+            <span className="text-slate-300 dark:text-slate-700 hidden md:inline">|</span>
+            <Link href="/#features" className="hover:text-slate-900 dark:hover:text-white transition-colors whitespace-nowrap">Features</Link>
+            <Link href="/#templates" className="hover:text-slate-900 dark:hover:text-white transition-colors whitespace-nowrap">Templates</Link>
+            <Link href="/#stacks" className="hover:text-slate-900 dark:hover:text-white transition-colors whitespace-nowrap">Compatibility</Link>
+            <Link href="/#pricing" className="hover:text-slate-900 dark:hover:text-white transition-colors whitespace-nowrap">Pricing</Link>
+            <Link href="/docs" className="hover:text-slate-900 dark:hover:text-white transition-colors whitespace-nowrap">Docs</Link>
             <Link href="https://discord.gg/gsh2qpEXT4" target="_blank" className="hover:text-[#5865F2] transition-colors whitespace-nowrap">Discord</Link>
-            <Link href="/terms" className="hover:text-slate-900 transition-colors whitespace-nowrap">Terms</Link>
-            <Link href="/privacy" className="hover:text-slate-900 transition-colors whitespace-nowrap">Privacy</Link>
+            <Link href="/terms" className="hover:text-slate-900 dark:hover:text-white transition-colors whitespace-nowrap">Terms</Link>
+            <Link href="/privacy" className="hover:text-slate-900 dark:hover:text-white transition-colors whitespace-nowrap">Privacy</Link>
           </div>
 
           <div className="flex flex-wrap items-center justify-center lg:justify-end gap-x-2.5 gap-y-1 text-center lg:text-right shrink-0">
             <span>&copy; {new Date().getFullYear()} CodeHost by Arsh Pathan.</span>
-            <span className="text-slate-300" aria-hidden="true">&middot;</span>
-            <span className="text-slate-500">Powered by <strong className="text-slate-700 font-semibold">CSky Developments</strong></span>
+            <span className="text-slate-300 dark:text-slate-700" aria-hidden="true">&middot;</span>
+            <span className="text-slate-500 dark:text-slate-400">Powered by <strong className="text-slate-700 dark:text-slate-200 font-semibold">CSky Developments</strong></span>
           </div>
         </div>
       </div>

@@ -202,13 +202,13 @@ export default function PacketCatchGame({ mode = '404' }: PacketCatchGameProps) 
   };
 
   return (
-    <div className="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
+    <div className="bg-white dark:bg-[#11131A] rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm space-y-3">
       <div className="flex items-center justify-between text-xs">
         <div className="flex items-center space-x-2">
-          <span className="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 font-mono font-bold">
+          <span className="px-2 py-0.5 rounded-md bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800/70 font-mono font-bold">
             Score: {score}
           </span>
-          <span className="px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 font-mono font-semibold">
+          <span className="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 font-mono font-semibold">
             Best: {highScore}
           </span>
         </div>
@@ -224,7 +224,7 @@ export default function PacketCatchGame({ mode = '404' }: PacketCatchGameProps) 
         </div>
       </div>
 
-      <div className="relative rounded-xl overflow-hidden border border-slate-200 bg-slate-50">
+      <div className="relative rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60">
         <canvas
           ref={canvasRef}
           width={420}
@@ -236,11 +236,11 @@ export default function PacketCatchGame({ mode = '404' }: PacketCatchGameProps) 
           className="w-full h-auto block touch-none cursor-ew-resize"
         />
         {gameOver && (
-          <div className="absolute inset-0 bg-white/90 backdrop-blur-xs flex flex-col items-center justify-center p-4 text-center space-y-2.5">
+          <div className="absolute inset-0 bg-white/90 dark:bg-[#11131A]/90 backdrop-blur-xs flex flex-col items-center justify-center p-4 text-center space-y-2.5">
             <p className="text-xs font-mono font-bold uppercase tracking-wider text-rose-600">
               Connection Dropped
             </p>
-            <p className="text-lg font-black text-[#0A0B0F]">Final Score: {score}</p>
+            <p className="text-lg font-black text-[#0A0B0F] dark:text-slate-50">Final Score: {score}</p>
             <button
               type="button"
               onClick={resetGame}
@@ -253,8 +253,8 @@ export default function PacketCatchGame({ mode = '404' }: PacketCatchGameProps) 
         )}
       </div>
 
-      <p className="text-[11px] text-slate-500 flex items-center justify-between">
-        <span>Catch green <strong className="text-emerald-700 font-mono">200</strong> packets, dodge <strong className="text-rose-600 font-mono">{mode}</strong> bugs</span>
+      <p className="text-[11px] text-slate-500 dark:text-slate-400 flex items-center justify-between">
+        <span>Catch green <strong className="text-emerald-700 dark:text-emerald-400 font-mono">200</strong> packets, dodge <strong className="text-rose-600 font-mono">{mode}</strong> bugs</span>
         <span className="inline-flex items-center space-x-1 text-slate-400">
           <Play size={10} />
           <span>Mouse / Arrows</span>

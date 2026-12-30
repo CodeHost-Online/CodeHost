@@ -79,12 +79,12 @@ export default function McpSetupCard({
       className={
         compact
           ? 'space-y-3'
-          : 'bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-5'
+          : 'bg-white dark:bg-[#11131A] rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm space-y-5'
       }
     >
       <div className="flex items-start space-x-3">
         {!compact && (
-          <div className="w-10 h-10 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
+          <div className="w-10 h-10 rounded-2xl bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
             <Sparkles size={20} />
           </div>
         )}
@@ -93,17 +93,17 @@ export default function McpSetupCard({
             <h3
               className={
                 compact
-                  ? 'text-xs font-black uppercase tracking-widest text-slate-900'
-                  : 'text-sm font-black uppercase tracking-widest text-slate-900'
+                  ? 'text-xs font-black uppercase tracking-widest text-slate-900 dark:text-slate-50'
+                  : 'text-sm font-black uppercase tracking-widest text-slate-900 dark:text-slate-50'
               }
             >
               Deploy with AI
             </h3>
-            <span className="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-blue-50 text-blue-600 border border-blue-100">
+            <span className="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 border border-blue-100 dark:border-blue-900/60">
               Global Prompt
             </span>
           </div>
-          <p className="text-xs text-slate-500 mt-1 leading-relaxed">
+          <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
             {projectId && projectName
               ? 'Copy one generalized prompt into any AI coding agent to connect globally and deploy this workspace.'
               : 'Copy one generalized prompt into Antigravity, Cursor, Claude Code, or any AI agent to connect globally.'}
@@ -112,7 +112,7 @@ export default function McpSetupCard({
       </div>
 
       {error && (
-        <div className="p-3 rounded-xl bg-red-50 border border-red-200 text-xs font-bold text-red-600">
+        <div className="p-3 rounded-xl bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-800/70 text-xs font-bold text-red-600 dark:text-red-400">
           {error}
         </div>
       )}
@@ -147,14 +147,14 @@ export default function McpSetupCard({
       </button>
 
       {/* Compact 3-step micro-guide */}
-      <div className="grid grid-cols-3 gap-1 bg-slate-50 border border-slate-200/80 rounded-xl p-2 text-[10px] sm:text-[11px] font-semibold text-slate-600 text-center">
+      <div className="grid grid-cols-3 gap-1 bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 rounded-xl p-2 text-[10px] sm:text-[11px] font-semibold text-slate-600 dark:text-slate-300 text-center">
         <span className="leading-tight">1. Copy</span>
-        <span className="leading-tight border-x border-slate-200/80 px-1">2. Paste in AI</span>
+        <span className="leading-tight border-x border-slate-200/80 dark:border-slate-800 px-1">2. Paste in AI</span>
         <span className="leading-tight">3. Enter</span>
       </div>
 
       {mcpToken && (
-        <p className="text-[11px] text-slate-500 flex items-center space-x-1.5">
+        <p className="text-[11px] text-slate-500 dark:text-slate-400 flex items-center space-x-1.5">
           <ShieldAlert size={13} className="shrink-0 text-amber-600" />
           <span>Includes your private 90-day setup token — paste only in your AI agent and never commit to Git.</span>
         </p>
@@ -167,7 +167,7 @@ export default function McpSetupCard({
             type="button"
             onClick={() => void handleTogglePreview()}
             disabled={generating}
-            className="inline-flex items-center space-x-1.5 text-xs font-bold text-slate-500 hover:text-slate-800 cursor-pointer disabled:opacity-50"
+            className="inline-flex items-center space-x-1.5 text-xs font-bold text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 cursor-pointer disabled:opacity-50"
           >
             {showPreview ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
             <span>{showPreview ? 'Hide prompt' : 'Preview prompt'}</span>
@@ -178,7 +178,7 @@ export default function McpSetupCard({
               type="button"
               onClick={() => void handleCopyPrompt(true)}
               disabled={generating}
-              className="inline-flex items-center space-x-1 text-xs font-bold text-slate-500 hover:text-blue-600 cursor-pointer disabled:opacity-50"
+              className="inline-flex items-center space-x-1 text-xs font-bold text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 cursor-pointer disabled:opacity-50"
             >
               <RefreshCw size={12} className={generating ? 'animate-spin' : ''} />
               <span>Refresh token</span>
@@ -192,8 +192,8 @@ export default function McpSetupCard({
               {previewText}
             </pre>
           ) : (
-            <div className="mt-2 p-4 rounded-2xl bg-slate-50 border border-slate-200 text-xs font-medium text-slate-600 flex items-center space-x-2">
-              <Loader2 size={14} className="animate-spin text-[#0052FF]" />
+            <div className="mt-2 p-4 rounded-2xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-xs font-medium text-slate-600 dark:text-slate-300 flex items-center space-x-2">
+              <Loader2 size={14} className="animate-spin text-[#0052FF] dark:text-blue-400" />
               <span>Preparing your personal 90-day MCP token...</span>
             </div>
           )

@@ -90,7 +90,7 @@ export function MobileFloatingIsland({ isLoggedIn = false }: MobileFloatingIslan
       style={{ paddingBottom: 'max(0.5rem, env(safe-area-inset-bottom, 0px))' }}
     >
       {/* Modern White-Theme Floating Dock Island */}
-      <div className="pointer-events-auto bg-white/95 backdrop-blur-xl border border-slate-200 shadow-[0_8px_32px_rgba(15,23,42,0.12)] rounded-full px-2 py-1.5 flex items-center space-x-1 max-w-[96vw]">
+      <div className="pointer-events-auto bg-white/95 dark:bg-[#11131A]/95 backdrop-blur-xl border border-slate-200 dark:border-slate-800 shadow-[0_8px_32px_rgba(15,23,42,0.12)] rounded-full px-2 py-1.5 flex items-center space-x-1 max-w-[96vw]">
         
         {/* Home Tab (Active circular indicator pill) */}
         <button
@@ -151,7 +151,7 @@ export function MobileFloatingIsland({ isLoggedIn = false }: MobileFloatingIslan
         {/* Docs Link */}
         <Link
           href="/docs"
-          className="w-9 h-9 rounded-full flex items-center justify-center text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition-all cursor-pointer"
+          className="w-9 h-9 rounded-full flex items-center justify-center text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-all cursor-pointer"
           aria-label="Documentation"
           title="Docs"
         >
@@ -159,7 +159,7 @@ export function MobileFloatingIsland({ isLoggedIn = false }: MobileFloatingIslan
         </Link>
 
         {/* Subtle Vertical Divider */}
-        <div className="h-5 w-px bg-slate-200 mx-0.5" />
+        <div className="h-5 w-px bg-slate-200 dark:bg-slate-800 mx-0.5" />
 
         {/* Action Button: Dashboard or Deploy */}
         <Link

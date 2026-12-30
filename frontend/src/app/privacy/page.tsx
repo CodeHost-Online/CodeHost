@@ -12,21 +12,21 @@ export const metadata = {
 
 export default function PrivacyPage() {
   return (
-    <div className="min-h-screen bg-white font-sans text-slate-900 selection:bg-blue-100 selection:text-blue-900">
+    <div className="min-h-screen bg-white dark:bg-[#11131A] font-sans text-slate-900 dark:text-slate-50 selection:bg-blue-100 selection:text-blue-900">
       {/* Content */}
       <main className="pt-40 pb-24 px-6 max-w-3xl mx-auto">
-        <Link href="/" className="inline-flex items-center space-x-2 text-sm font-medium text-slate-400 hover:text-slate-900 transition-colors mb-12">
+        <Link href="/" className="inline-flex items-center space-x-2 text-sm font-medium text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors mb-12">
           <ArrowLeft size={14} />
           <span>Back to Home</span>
         </Link>
 
-        <h1 className="text-4xl md:text-5xl font-black tracking-tight text-[#0A0B0F] mb-4">Privacy Policy</h1>
+        <h1 className="text-4xl md:text-5xl font-black tracking-tight text-[#0A0B0F] dark:text-slate-50 mb-4">Privacy Policy</h1>
         <p className="text-sm font-bold text-slate-400 uppercase tracking-widest mb-16">Last updated: March 19, 2026</p>
 
-        <div className="space-y-12 text-slate-600 leading-relaxed">
+        <div className="space-y-12 text-slate-600 dark:text-slate-300 leading-relaxed">
           {/* 1 */}
           <section>
-            <h2 className="text-xl font-black text-[#0A0B0F] mb-4">1. What Data We Collect</h2>
+            <h2 className="text-xl font-black text-[#0A0B0F] dark:text-slate-50 mb-4">1. What Data We Collect</h2>
             <p className="mb-4">When you use CodeHost, we may collect the following information:</p>
             <ul className="list-disc pl-6 space-y-2">
               <li><strong>Account information:</strong> Name, email address, username, and password hash when you sign up. If you sign in via Google or GitHub, we receive your name, email address, and OAuth provider user ID from the respective service.</li>
@@ -40,7 +40,7 @@ export default function PrivacyPage() {
 
           {/* 2 */}
           <section>
-            <h2 className="text-xl font-black text-[#0A0B0F] mb-4">2. How We Use Your Data</h2>
+            <h2 className="text-xl font-black text-[#0A0B0F] dark:text-slate-50 mb-4">2. How We Use Your Data</h2>
             <p className="mb-4">We use the data we collect to:</p>
             <ul className="list-disc pl-6 space-y-2">
               <li>Authenticate your identity and manage your account, including via third-party OAuth providers (Google, GitHub).</li>
@@ -55,7 +55,7 @@ export default function PrivacyPage() {
 
           {/* 3 */}
           <section>
-            <h2 className="text-xl font-black text-[#0A0B0F] mb-4">3. Cookies & Tracking</h2>
+            <h2 className="text-xl font-black text-[#0A0B0F] dark:text-slate-50 mb-4">3. Cookies & Tracking</h2>
             <p>
               CodeHost uses JWT (JSON Web Tokens) stored in your browser&apos;s local storage for authentication. We do not use third-party tracking cookies or advertising networks. We may use minimal, privacy-respecting analytics to understand how users interact with the platform. No data is sold to third parties.
             </p>
@@ -63,7 +63,7 @@ export default function PrivacyPage() {
 
           {/* 4 */}
           <section>
-            <h2 className="text-xl font-black text-[#0A0B0F] mb-4">4. Data Security</h2>
+            <h2 className="text-xl font-black text-[#0A0B0F] dark:text-slate-50 mb-4">4. Data Security</h2>
             <p className="mb-4">We take reasonable measures to protect your data, including:</p>
             <ul className="list-disc pl-6 space-y-2">
               <li>Passwords are hashed using industry-standard algorithms before storage.</li>
@@ -78,7 +78,7 @@ export default function PrivacyPage() {
 
           {/* 5 */}
           <section>
-            <h2 className="text-xl font-black text-[#0A0B0F] mb-4">5. Third-Party Services</h2>
+            <h2 className="text-xl font-black text-[#0A0B0F] dark:text-slate-50 mb-4">5. Third-Party Services</h2>
             <p className="mb-4">CodeHost relies on the following third-party infrastructure and services:</p>
             <ul className="list-disc pl-6 space-y-2">
               <li><strong>Docker:</strong> Used for building and running project containers in isolated environments.</li>
@@ -97,7 +97,7 @@ export default function PrivacyPage() {
 
           {/* 6 */}
           <section>
-            <h2 className="text-xl font-black text-[#0A0B0F] mb-4">6. Your Rights</h2>
+            <h2 className="text-xl font-black text-[#0A0B0F] dark:text-slate-50 mb-4">6. Your Rights</h2>
             <p className="mb-4">You have the right to:</p>
             <ul className="list-disc pl-6 space-y-2">
               <li><strong>Access:</strong> Request a copy of the personal data we hold about you.</li>
@@ -107,24 +107,24 @@ export default function PrivacyPage() {
             </ul>
             <p className="mt-4">
               To exercise any of these rights, contact us at{' '}
-              <a href="mailto:contact@code-host.online" className="text-[#0052FF] font-semibold hover:underline">contact@code-host.online</a>.
+              <a href="mailto:contact@code-host.online" className="text-[#0052FF] dark:text-blue-400 font-semibold hover:underline">contact@code-host.online</a>.
             </p>
           </section>
 
           {/* 7 */}
           <section>
-            <h2 className="text-xl font-black text-[#0A0B0F] mb-4">7. Updates to This Policy</h2>
+            <h2 className="text-xl font-black text-[#0A0B0F] dark:text-slate-50 mb-4">7. Updates to This Policy</h2>
             <p>
               We may update this Privacy Policy from time to time to reflect changes in our practices or applicable laws. When we do, we will revise the &ldquo;Last updated&rdquo; date at the top of this page. We encourage you to review this page periodically. Continued use of CodeHost after changes are posted constitutes your acceptance of the revised policy.
             </p>
           </section>
 
           {/* Contact */}
-          <section className="pt-8 border-t border-slate-100">
-            <h2 className="text-xl font-black text-[#0A0B0F] mb-4">Contact</h2>
+          <section className="pt-8 border-t border-slate-100 dark:border-slate-800/80">
+            <h2 className="text-xl font-black text-[#0A0B0F] dark:text-slate-50 mb-4">Contact</h2>
             <p>
               If you have questions or concerns about this Privacy Policy, reach out to us at{' '}
-              <a href="mailto:contact@code-host.online" className="text-[#0052FF] font-semibold hover:underline">contact@code-host.online</a>.
+              <a href="mailto:contact@code-host.online" className="text-[#0052FF] dark:text-blue-400 font-semibold hover:underline">contact@code-host.online</a>.
             </p>
           </section>
         </div>

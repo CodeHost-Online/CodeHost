@@ -48,15 +48,15 @@ function VerifyEmailContent() {
   }, [token]);
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-slate-50 px-4 pt-20">
-      <div className="w-full max-w-md bg-white p-8 rounded-xl shadow-sm border border-slate-100 text-center space-y-6">
+    <div className="flex min-h-screen items-center justify-center bg-slate-50 dark:bg-slate-900/60 px-4 pt-20">
+      <div className="w-full max-w-md bg-white dark:bg-[#11131A] p-8 rounded-xl shadow-sm border border-slate-100 dark:border-slate-800/80 text-center space-y-6">
         {status === "loading" && (
           <>
-            <Loader2 className="h-12 w-12 animate-spin text-blue-600 mx-auto" />
-            <h2 className="text-xl font-semibold text-slate-900">
+            <Loader2 className="h-12 w-12 animate-spin text-blue-600 dark:text-blue-400 mx-auto" />
+            <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
               Verifying your email...
             </h2>
-            <p className="text-sm text-slate-500">
+            <p className="text-sm text-slate-500 dark:text-slate-400">
               Please wait while we confirm your email address.
             </p>
           </>
@@ -65,10 +65,10 @@ function VerifyEmailContent() {
         {status === "success" && (
           <>
             <CheckCircle2 className="h-12 w-12 text-emerald-500 mx-auto" />
-            <h2 className="text-xl font-semibold text-slate-900">
+            <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
               Email verified!
             </h2>
-            <p className="text-sm text-slate-500">
+            <p className="text-sm text-slate-500 dark:text-slate-400">
               Your email has been verified. You can now access all CodeHost
               features.
             </p>
@@ -84,10 +84,10 @@ function VerifyEmailContent() {
         {status === "error" && (
           <>
             <XCircle className="h-12 w-12 text-red-500 mx-auto" />
-            <h2 className="text-xl font-semibold text-slate-900">
+            <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
               Verification failed
             </h2>
-            <p className="text-sm text-slate-500">{errorMessage}</p>
+            <p className="text-sm text-slate-500 dark:text-slate-400">{errorMessage}</p>
             <div className="flex flex-col gap-3">
               <Link
                 href="/login"
@@ -111,8 +111,8 @@ export default function VerifyEmailPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen flex items-center justify-center bg-slate-50">
-          <Loader2 className="h-10 w-10 animate-spin text-blue-600" />
+        <div className="min-h-screen flex items-center justify-center bg-slate-50 dark:bg-slate-900/60">
+          <Loader2 className="h-10 w-10 animate-spin text-blue-600 dark:text-blue-400" />
         </div>
       }
     >

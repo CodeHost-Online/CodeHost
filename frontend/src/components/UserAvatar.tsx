@@ -138,7 +138,7 @@ export default function UserAvatar({
           {isGoogle ? (
             <GoogleIcon className="w-full h-full" />
           ) : (
-            <Github className="w-full h-full text-slate-900" />
+            <Github className="w-full h-full text-slate-900 dark:text-slate-50" />
           )}
         </div>
       )}

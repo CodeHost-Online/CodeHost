@@ -97,34 +97,34 @@ export default function ContactSection() {
   };
 
   return (
-    <section id="contact" className="py-12 sm:py-16 px-4 sm:px-6 max-w-7xl mx-auto border-t border-slate-100 scroll-mt-24">
+    <section id="contact" className="py-12 sm:py-16 px-4 sm:px-6 max-w-7xl mx-auto border-t border-slate-100 dark:border-slate-800/80 scroll-mt-24">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
         {/* Left: Direct Channels */}
         <div className="lg:col-span-5 space-y-6">
           <div>
-            <span className="inline-block px-3.5 py-1 rounded-full bg-blue-50 border border-blue-100 text-[#0052FF] text-[11px] font-black uppercase tracking-widest">
+            <span className="inline-block px-3.5 py-1 rounded-full bg-blue-50 dark:bg-blue-950/50 border border-blue-100 dark:border-blue-900/60 text-[#0052FF] dark:text-blue-400 text-[11px] font-black uppercase tracking-widest">
               Contact Us
             </span>
-            <h2 className="text-3xl sm:text-4xl font-black text-[#0A0B0F] tracking-tight mt-4">
+            <h2 className="text-3xl sm:text-4xl font-black text-[#0A0B0F] dark:text-slate-50 tracking-tight mt-4">
               Questions? Talk directly with our team.
             </h2>
-            <p className="text-sm sm:text-base text-slate-500 font-medium mt-3 leading-relaxed">
+            <p className="text-sm sm:text-base text-slate-500 dark:text-slate-400 font-medium mt-3 leading-relaxed">
               Need help shipping a hackathon app, connecting an AI agent via MCP, or choosing a plan? Send a message or jump straight into Discord.
             </p>
           </div>
 
           <div className="space-y-3">
             {/* Email Channel */}
-            <div className="p-4 sm:p-5 rounded-2xl bg-[#F8F9FB] border border-slate-200/80 flex items-center justify-between gap-3">
+            <div className="p-4 sm:p-5 rounded-2xl bg-[#F8F9FB] dark:bg-[#0A0B0F] border border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-3">
               <div className="flex items-center gap-3.5 min-w-0">
-                <div className="w-10 h-10 rounded-xl bg-[#EEF4FF] text-[#0052FF] border border-[#DCE8FF] flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-[#EEF4FF] text-[#0052FF] dark:text-blue-400 border border-[#DCE8FF] flex items-center justify-center shrink-0">
                   <Mail size={18} />
                 </div>
                 <div className="min-w-0">
-                  <p className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Direct Support Email</p>
+                  <p className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Direct Support Email</p>
                   <a
                     href="mailto:contact@code-host.online"
-                    className="text-xs sm:text-sm font-bold text-slate-900 hover:text-[#0052FF] transition-colors break-all sm:break-normal block"
+                    className="text-xs sm:text-sm font-bold text-slate-900 dark:text-slate-50 hover:text-[#0052FF] transition-colors break-all sm:break-normal block"
                   >
                     contact@code-host.online
                   </a>
@@ -134,7 +134,7 @@ export default function ContactSection() {
                 type="button"
                 onClick={() => void handleCopyEmail()}
                 aria-live="polite"
-                className="px-3 py-1.5 rounded-lg bg-white border border-slate-200 hover:border-slate-300 text-xs font-bold text-slate-700 inline-flex items-center gap-1.5 shrink-0 cursor-pointer transition-colors"
+                className="px-3 py-1.5 rounded-lg bg-white dark:bg-[#11131A] border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 text-xs font-bold text-slate-700 dark:text-slate-200 inline-flex items-center gap-1.5 shrink-0 cursor-pointer transition-colors"
               >
                 {copiedEmail ? <Check size={13} className="text-emerald-600" /> : <Copy size={13} />}
                 <span>{copiedEmail ? 'Copied!' : 'Copy'}</span>
@@ -163,14 +163,14 @@ export default function ContactSection() {
         </div>
 
         {/* Right: Contact Form */}
-        <div className="lg:col-span-7 bg-white rounded-3xl border border-slate-200/90 p-6 sm:p-8 shadow-xs">
+        <div className="lg:col-span-7 bg-white dark:bg-[#11131A] rounded-3xl border border-slate-200/90 dark:border-slate-800 p-6 sm:p-8 shadow-xs">
           {sentMessage ? (
             <div className="py-10 text-center space-y-4">
-              <div className="w-12 h-12 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-600 flex items-center justify-center mx-auto">
+              <div className="w-12 h-12 rounded-2xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800/70 text-emerald-600 flex items-center justify-center mx-auto">
                 <CheckCircle2 size={24} />
               </div>
-              <h3 className="text-xl font-black text-slate-900">Message Received</h3>
-              <p className="text-sm text-slate-500 max-w-md mx-auto">{sentMessage}</p>
+              <h3 className="text-xl font-black text-slate-900 dark:text-slate-50">Message Received</h3>
+              <p className="text-sm text-slate-500 dark:text-slate-400 max-w-md mx-auto">{sentMessage}</p>
               <button
                 type="button"
                 onClick={() => setSentMessage(null)}
@@ -195,7 +195,7 @@ export default function ContactSection() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label htmlFor="contact-name" className="block text-xs font-bold text-slate-700 mb-1.5">
+                  <label htmlFor="contact-name" className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1.5">
                     Your Name
                   </label>
                   <input
@@ -207,11 +207,11 @@ export default function ContactSection() {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="Alex Rivera"
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-sm text-slate-900 dark:text-slate-50 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
                   />
                 </div>
                 <div>
-                  <label htmlFor="contact-email" className="block text-xs font-bold text-slate-700 mb-1.5">
+                  <label htmlFor="contact-email" className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1.5">
                     Email Address
                   </label>
                   <input
@@ -222,14 +222,14 @@ export default function ContactSection() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="alex@university.edu"
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-sm text-slate-900 dark:text-slate-50 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
                   />
                 </div>
               </div>
 
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-                  <label htmlFor="contact-subject" className="block text-xs font-bold text-slate-700">
+                  <label htmlFor="contact-subject" className="block text-xs font-bold text-slate-700 dark:text-slate-200">
                     Subject
                   </label>
                   <div className="flex flex-wrap gap-1.5">
@@ -257,12 +257,12 @@ export default function ContactSection() {
                   maxLength={120}
                   value={subject}
                   onChange={(e) => setSubject(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-sm text-slate-900 dark:text-slate-50 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
                 />
               </div>
 
               <div>
-                <label htmlFor="contact-message" className="block text-xs font-bold text-slate-700 mb-1.5">
+                <label htmlFor="contact-message" className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1.5">
                   Message
                 </label>
                 <textarea
@@ -274,12 +274,12 @@ export default function ContactSection() {
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder="Tell us what you're building or how we can help..."
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 resize-y"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-sm text-slate-900 dark:text-slate-50 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 resize-y"
                 />
               </div>
 
               {error && (
-                <div className="p-3 rounded-xl bg-red-50 border border-red-200 text-xs font-semibold text-red-700 flex items-center gap-2">
+                <div className="p-3 rounded-xl bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-800/70 text-xs font-semibold text-red-700 dark:text-red-400 flex items-center gap-2">
                   <AlertCircle size={15} className="shrink-0" />
                   <span>{error}</span>
                 </div>

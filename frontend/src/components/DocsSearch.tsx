@@ -60,28 +60,28 @@ export default function DocsSearch() {
           onChange={(e) => updateUrlQuery(e.target.value)}
           placeholder="Search docs (MCP, Python, Billing)..."
           aria-label="Search documentation"
-          className="w-full pl-10 pr-9 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-500 focus:bg-white transition-all"
+          className="w-full pl-10 pr-9 py-2.5 bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 rounded-xl text-sm font-medium text-slate-900 dark:text-slate-50 placeholder-slate-400 focus:outline-none focus:border-blue-500 focus:bg-white transition-all"
         />
         {query && (
           <button
             type="button"
             onClick={() => updateUrlQuery('')}
             aria-label="Clear search"
-            className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-700 cursor-pointer"
+            className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 cursor-pointer"
           >
             <X size={14} />
           </button>
         )}
       </div>
       {matchCount === 0 && (
-        <div className="mt-4 max-w-md rounded-2xl border border-slate-200 bg-slate-50 px-5 py-4 text-sm text-slate-600 flex items-center justify-between gap-3">
+        <div className="mt-4 max-w-md rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60 px-5 py-4 text-sm text-slate-600 dark:text-slate-300 flex items-center justify-between gap-3">
           <span>
-            No documentation sections match <strong className="text-slate-900">&ldquo;{query.trim()}&rdquo;</strong>.
+            No documentation sections match <strong className="text-slate-900 dark:text-slate-50">&ldquo;{query.trim()}&rdquo;</strong>.
           </span>
           <button
             type="button"
             onClick={() => updateUrlQuery('')}
-            className="shrink-0 px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-bold text-[#0052FF] hover:bg-blue-50 cursor-pointer"
+            className="shrink-0 px-3 py-1.5 rounded-lg bg-white dark:bg-[#11131A] border border-slate-200 dark:border-slate-800 text-xs font-bold text-[#0052FF] dark:text-blue-400 hover:bg-blue-50 cursor-pointer"
           >
             Clear
           </button>

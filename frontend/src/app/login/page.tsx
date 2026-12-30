@@ -130,17 +130,17 @@ function LoginForm() {
   const signupHref = signupQuery.toString() ? `/signup?${signupQuery.toString()}` : '/signup';
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#FAFAFA] px-4 pt-24 pb-12 sm:px-6 lg:px-8 overflow-x-hidden">
-      <div className="w-full max-w-4xl bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden grid grid-cols-1 lg:grid-cols-12">
-        <div className="hidden lg:flex lg:col-span-5 bg-slate-50/80 border-r border-slate-200/80 p-8 flex-col justify-between">
+    <div className="flex min-h-screen items-center justify-center bg-[#FAFAFA] dark:bg-[#0A0B0F] px-4 pt-24 pb-12 sm:px-6 lg:px-8 overflow-x-hidden">
+      <div className="w-full max-w-4xl bg-white dark:bg-[#11131A] rounded-3xl shadow-sm border border-slate-200 dark:border-slate-800 overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+        <div className="hidden lg:flex lg:col-span-5 bg-slate-50/80 dark:bg-slate-900/60 border-r border-slate-200/80 dark:border-slate-800 p-8 flex-col justify-between">
           <div>
-            <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-white border border-slate-200 text-[10px] font-mono font-bold uppercase tracking-wider text-[#0052FF]">
+            <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-white dark:bg-[#11131A] border border-slate-200 dark:border-slate-800 text-[10px] font-mono font-bold uppercase tracking-wider text-[#0052FF] dark:text-blue-400">
               CodeHost Cloud
             </span>
-            <h3 className="text-xl font-black text-[#0A0B0F] tracking-tight mt-4">
+            <h3 className="text-xl font-black text-[#0A0B0F] dark:text-slate-50 tracking-tight mt-4">
               Ship code without server setup.
             </h3>
-            <p className="text-xs text-slate-500 mt-2 leading-relaxed">
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-2 leading-relaxed">
               Push GitHub repos, upload ZIPs, or deploy directly using Claude, Cursor, and Antigravity MCP.
             </p>
           </div>
@@ -155,7 +155,7 @@ function LoginForm() {
             />
           </div>
 
-          <ul className="space-y-2 text-xs font-medium text-slate-600">
+          <ul className="space-y-2 text-xs font-medium text-slate-600 dark:text-slate-300">
             <li className="flex items-center space-x-2">
               <CheckCircle2 size={14} className="text-emerald-600 shrink-0" />
               <span>Automatic Let&apos;s Encrypt HTTPS</span>
@@ -173,7 +173,7 @@ function LoginForm() {
 
         <div className="lg:col-span-7 p-6 sm:p-8 space-y-5">
         <div>
-          <h2 className="text-center text-2xl sm:text-3xl font-black tracking-tight text-slate-900">
+          <h2 className="text-center text-2xl sm:text-3xl font-black tracking-tight text-slate-900 dark:text-slate-50">
             {mode === 'forgot'
               ? 'Reset your password'
               : mode === 'reset'
@@ -181,11 +181,11 @@ function LoginForm() {
                 : 'Sign in to your account'}
           </h2>
           {mode === 'login' && (
-            <p className="mt-2 text-center text-sm text-slate-500 font-medium">
+            <p className="mt-2 text-center text-sm text-slate-500 dark:text-slate-400 font-medium">
               Or{' '}
               <Link
                 href={signupHref}
-                className="font-bold text-[#0052FF] hover:text-blue-500"
+                className="font-bold text-[#0052FF] dark:text-blue-400 hover:text-blue-500"
               >
                 create a new account
               </Link>
@@ -194,28 +194,28 @@ function LoginForm() {
         </div>
 
         {safeRedirectParam?.includes('mcpPrompt=1') && (
-          <div className="p-3.5 bg-blue-50 text-blue-800 rounded-xl text-xs text-center border border-blue-200 font-semibold">
+          <div className="p-3.5 bg-blue-50 dark:bg-blue-950/50 text-blue-800 rounded-xl text-xs text-center border border-blue-200 dark:border-blue-800/70 font-semibold">
             Sign in or create a free account &mdash; your configured AI prompt and 90-day MCP token will open right away on the dashboard.
           </div>
         )}
 
         {verified && (
-          <div className="p-3 bg-emerald-50 text-emerald-700 rounded-xl text-sm text-center border border-emerald-200 font-medium">
+          <div className="p-3 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-400 rounded-xl text-sm text-center border border-emerald-200 dark:border-emerald-800/70 font-medium">
             Email verified! You can now access all features.
           </div>
         )}
 
         {notice && (
-          <div className="p-3 bg-emerald-50 text-emerald-700 rounded-xl text-sm text-center border border-emerald-200 font-medium">
+          <div className="p-3 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-400 rounded-xl text-sm text-center border border-emerald-200 dark:border-emerald-800/70 font-medium">
             {notice}
           </div>
         )}
 
         {error && (
-          <div className="p-3.5 bg-red-50 text-red-600 rounded-xl text-sm text-center border border-red-200 font-medium">
+          <div className="p-3.5 bg-red-50 dark:bg-red-950/50 text-red-600 rounded-xl text-sm text-center border border-red-200 dark:border-red-800/70 font-medium">
             {error}
             {retryCountdown > 0 && (
-              <span className="block mt-1 font-mono text-xs text-red-700">
+              <span className="block mt-1 font-mono text-xs text-red-700 dark:text-red-400">
                 Try again in {Math.floor(retryCountdown / 60)}m {String(retryCountdown % 60).padStart(2, '0')}s
               </span>
             )}
@@ -224,15 +224,32 @@ function LoginForm() {
 
         {mode === 'login' && (
           <>
+            {process.env.NODE_ENV === 'development' && (
+              <div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    localStorage.setItem('token', 'dev-bypass-token');
+                    localStorage.setItem('codehost_dev_bypass', '1');
+                    notifyAuthStateChanged();
+                    router.replace(nextDestination);
+                  }}
+                  className="w-full rounded-xl border border-amber-300 dark:border-amber-700/80 bg-amber-50 dark:bg-amber-950/40 hover:bg-amber-100 dark:hover:bg-amber-900/50 px-4 py-2.5 text-xs font-bold text-amber-800 dark:text-amber-300 transition cursor-pointer"
+                >
+                  Dev Bypass: Open Dashboard (Mock Mode)
+                </button>
+              </div>
+            )}
+
             <OAuthButtons referralCode={refParam || undefined} />
 
             <form className="space-y-5" onSubmit={handleSubmit}>
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Email or Username</label>
+                <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">Email or Username</label>
                 <input
                   type="text"
                   required
-                  className="block w-full rounded-xl border border-slate-200 py-2.5 px-3.5 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 sm:text-sm"
+                  className="block w-full rounded-xl border border-slate-200 dark:border-slate-800 py-2.5 px-3.5 text-slate-900 dark:text-slate-50 placeholder:text-slate-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 sm:text-sm"
                   placeholder="you@example.com or username"
                   value={identifier}
                   onChange={(e) => setIdentifier(e.target.value)}
@@ -240,7 +257,7 @@ function LoginForm() {
               </div>
               <div>
                 <div className="flex items-center justify-between mb-1.5">
-                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-600">Password</label>
+                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">Password</label>
                   <button
                     type="button"
                     onClick={() => {
@@ -248,7 +265,7 @@ function LoginForm() {
                       setError('');
                       setNotice('');
                     }}
-                    className="text-xs font-semibold text-[#0052FF] hover:text-blue-500 cursor-pointer"
+                    className="text-xs font-semibold text-[#0052FF] dark:text-blue-400 hover:text-blue-500 cursor-pointer"
                   >
                     Forgot password?
                   </button>
@@ -257,7 +274,7 @@ function LoginForm() {
                   <input
                     type={showPassword ? 'text' : 'password'}
                     required
-                    className="block w-full rounded-xl border border-slate-200 py-2.5 pl-3.5 pr-10 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 sm:text-sm"
+                    className="block w-full rounded-xl border border-slate-200 dark:border-slate-800 py-2.5 pl-3.5 pr-10 text-slate-900 dark:text-slate-50 placeholder:text-slate-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 sm:text-sm"
                     placeholder="••••••••"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
@@ -265,7 +282,7 @@ function LoginForm() {
                   <button
                     type="button"
                     onClick={() => setShowPassword((v) => !v)}
-                    className="absolute right-1.5 top-1/2 -translate-y-1/2 p-2 text-slate-400 hover:text-slate-700 cursor-pointer"
+                    className="absolute right-1.5 top-1/2 -translate-y-1/2 p-2 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 cursor-pointer"
                     aria-label={showPassword ? 'Hide password' : 'Show password'}
                   >
                     {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
@@ -289,15 +306,15 @@ function LoginForm() {
 
         {mode === 'forgot' && (
           <form className="space-y-5" onSubmit={handleForgotSubmit}>
-            <p className="text-sm text-slate-600">
+            <p className="text-sm text-slate-600 dark:text-slate-300">
               Enter your registered email address and we will send you a 1-hour password reset link.
             </p>
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Email address</label>
+              <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">Email address</label>
               <input
                 type="email"
                 required
-                className="block w-full rounded-xl border border-slate-200 py-2.5 px-3.5 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 sm:text-sm"
+                className="block w-full rounded-xl border border-slate-200 dark:border-slate-800 py-2.5 px-3.5 text-slate-900 dark:text-slate-50 placeholder:text-slate-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 sm:text-sm"
                 placeholder="you@example.com"
                 value={forgotEmail}
                 onChange={(e) => setForgotEmail(e.target.value)}
@@ -318,7 +335,7 @@ function LoginForm() {
                 setError('');
                 setNotice('');
               }}
-              className="flex items-center justify-center gap-1.5 w-full text-sm font-medium text-slate-600 hover:text-slate-900 cursor-pointer"
+              className="flex items-center justify-center gap-1.5 w-full text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white cursor-pointer"
             >
               <ArrowLeft size={14} />
               <span>Back to sign in</span>
@@ -329,14 +346,14 @@ function LoginForm() {
         {mode === 'reset' && (
           <form className="space-y-5" onSubmit={handleResetSubmit}>
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">New Password</label>
+              <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">New Password</label>
               <div className="relative">
                 <input
                   type={showNewPw ? 'text' : 'password'}
                   required
                   minLength={6}
                   maxLength={128}
-                  className="block w-full rounded-xl border border-slate-200 py-2.5 pl-3.5 pr-10 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 sm:text-sm"
+                  className="block w-full rounded-xl border border-slate-200 dark:border-slate-800 py-2.5 pl-3.5 pr-10 text-slate-900 dark:text-slate-50 placeholder:text-slate-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 sm:text-sm"
                   placeholder="Min. 6 characters"
                   value={newPassword}
                   onChange={(e) => setNewPassword(e.target.value)}
@@ -344,7 +361,7 @@ function LoginForm() {
                 <button
                   type="button"
                   onClick={() => setShowNewPw((v) => !v)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 cursor-pointer"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 cursor-pointer"
                   aria-label={showNewPw ? 'Hide new password' : 'Show new password'}
                 >
                   {showNewPw ? <EyeOff size={16} /> : <Eye size={16} />}
@@ -352,14 +369,14 @@ function LoginForm() {
               </div>
             </div>
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Confirm New Password</label>
+              <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">Confirm New Password</label>
               <div className="relative">
                 <input
                   type={showConfirmPw ? 'text' : 'password'}
                   required
                   minLength={6}
                   maxLength={128}
-                  className="block w-full rounded-xl border border-slate-200 py-2.5 pl-3.5 pr-10 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 sm:text-sm"
+                  className="block w-full rounded-xl border border-slate-200 dark:border-slate-800 py-2.5 pl-3.5 pr-10 text-slate-900 dark:text-slate-50 placeholder:text-slate-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 sm:text-sm"
                   placeholder="Repeat new password"
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
@@ -367,7 +384,7 @@ function LoginForm() {
                 <button
                   type="button"
                   onClick={() => setShowConfirmPw((v) => !v)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 cursor-pointer"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 cursor-pointer"
                   aria-label={showConfirmPw ? 'Hide confirm password' : 'Show confirm password'}
                 >
                   {showConfirmPw ? <EyeOff size={16} /> : <Eye size={16} />}
@@ -393,8 +410,8 @@ function LoginForm() {
 export default function Login() {
   return (
     <Suspense fallback={
-      <div className="min-h-screen flex items-center justify-center bg-slate-50">
-        <Loader2 className="h-10 w-10 animate-spin text-blue-600" />
+      <div className="min-h-screen flex items-center justify-center bg-slate-50 dark:bg-slate-900/60">
+        <Loader2 className="h-10 w-10 animate-spin text-blue-600 dark:text-blue-400" />
       </div>
     }>
       <LoginForm />

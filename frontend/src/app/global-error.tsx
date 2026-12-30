@@ -15,27 +15,27 @@ export default function GlobalError({
 }) {
   return (
     <html lang="en">
-      <body className="min-h-screen bg-white text-[#0A0B0F] font-sans antialiased flex flex-col justify-between">
+      <body className="min-h-screen bg-white dark:bg-[#11131A] text-[#0A0B0F] dark:text-slate-50 font-sans antialiased flex flex-col justify-between">
         {/* Matching Homepage Header */}
-        <header className="fixed top-0 w-full z-50 bg-white/85 backdrop-blur-2xl px-4 sm:px-8 py-3.5 flex items-center justify-between border-b border-slate-100/80">
+        <header className="fixed top-0 w-full z-50 bg-white/85 dark:bg-[#11131A]/85 backdrop-blur-2xl px-4 sm:px-8 py-3.5 flex items-center justify-between border-b border-slate-100/80 dark:border-slate-800/80">
           <Link href="/" className="flex items-center gap-2.5 text-inherit no-underline">
             <LogoSvg className="w-9 h-9 shrink-0" />
-            <span className="text-2xl font-black tracking-tight text-[#0A0B0F]">
-              Code<span className="text-[#0052FF]">Host</span>
+            <span className="text-2xl font-black tracking-tight text-[#0A0B0F] dark:text-slate-50">
+              Code<span className="text-[#0052FF] dark:text-blue-400">Host</span>
             </span>
           </Link>
 
           <div className="hidden lg:flex items-center space-x-7 xl:space-x-9">
-            <Link href="/#features" className="text-xs xl:text-sm font-semibold text-slate-600 hover:text-slate-900 transition-colors">
+            <Link href="/#features" className="text-xs xl:text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors">
               Features
             </Link>
-            <Link href="/#pricing" className="text-xs xl:text-sm font-semibold text-slate-600 hover:text-slate-900 transition-colors">
+            <Link href="/#pricing" className="text-xs xl:text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors">
               Pricing
             </Link>
-            <Link href="/docs" className="text-xs xl:text-sm font-semibold text-slate-600 hover:text-slate-900 transition-colors">
+            <Link href="/docs" className="text-xs xl:text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors">
               Docs
             </Link>
-            <Link href="/terms" className="text-xs xl:text-sm font-semibold text-slate-600 hover:text-slate-900 transition-colors">
+            <Link href="/terms" className="text-xs xl:text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors">
               Terms
             </Link>
           </div>
@@ -63,14 +63,14 @@ export default function GlobalError({
           <div className="w-full max-w-5xl grid grid-cols-1 md:grid-cols-12 gap-10 items-center">
             <div className="md:col-span-6 space-y-5 text-center md:text-left">
               <div>
-                <h1 className="text-7xl font-black tracking-tighter leading-none text-[#0A0B0F]">
-                  5<span className="text-[#0052FF]">0</span>
+                <h1 className="text-7xl font-black tracking-tighter leading-none text-[#0A0B0F] dark:text-slate-50">
+                  5<span className="text-[#0052FF] dark:text-blue-400">0</span>
                   <span className="text-amber-500">0</span>
                 </h1>
-                <h2 className="text-3xl font-black tracking-tight text-[#0A0B0F] mt-3">
-                  Oops! Something went <span className="text-[#0052FF]">wrong.</span>
+                <h2 className="text-3xl font-black tracking-tight text-[#0A0B0F] dark:text-slate-50 mt-3">
+                  Oops! Something went <span className="text-[#0052FF] dark:text-blue-400">wrong.</span>
                 </h2>
-                <p className="text-sm sm:text-base text-slate-500 mt-3 leading-relaxed">
+                <p className="text-sm sm:text-base text-slate-500 dark:text-slate-400 mt-3 leading-relaxed">
                   Don&apos;t worry — our cluster hit an unexpected glitch. Click below to retry cleanly.
                 </p>
                 {error?.digest && (
@@ -88,7 +88,7 @@ export default function GlobalError({
                 </button>
                 <Link
                   href="/"
-                  className="px-5 py-3 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-800 text-xs sm:text-sm font-bold inline-flex items-center space-x-2"
+                  className="px-5 py-3 rounded-xl bg-white dark:bg-[#11131A] hover:bg-slate-50 dark:hover:bg-slate-800/70 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-100 text-xs sm:text-sm font-bold inline-flex items-center space-x-2"
                 >
                   <Home size={15} />
                   <span>Back to Homepage</span>

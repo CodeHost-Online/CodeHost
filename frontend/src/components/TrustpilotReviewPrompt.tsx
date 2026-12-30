@@ -94,7 +94,7 @@ export default function TrustpilotReviewPrompt({ userKey }: TrustpilotReviewProm
   return (
     <aside
       aria-label="Trustpilot feedback prompt"
-      className="fixed bottom-20 md:bottom-5 right-4 sm:right-5 z-40 w-[calc(100vw-2rem)] max-w-xs sm:max-w-sm bg-white rounded-2xl border border-slate-200/90 shadow-xl shadow-slate-900/10 p-4 animate-in fade-in slide-in-from-bottom-3 duration-200"
+      className="fixed bottom-20 md:bottom-5 right-4 sm:right-5 z-40 w-[calc(100vw-2rem)] max-w-xs sm:max-w-sm bg-white dark:bg-[#11131A] rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xl shadow-slate-900/10 p-4 animate-in fade-in slide-in-from-bottom-3 duration-200"
     >
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-center gap-2">
@@ -108,7 +108,7 @@ export default function TrustpilotReviewPrompt({ userKey }: TrustpilotReviewProm
               </span>
             ))}
           </div>
-          <span className="text-[11px] font-black tracking-tight text-[#0A0B0F]">
+          <span className="text-[11px] font-black tracking-tight text-[#0A0B0F] dark:text-slate-50">
             Trustpilot
           </span>
         </div>
@@ -117,16 +117,16 @@ export default function TrustpilotReviewPrompt({ userKey }: TrustpilotReviewProm
           type="button"
           onClick={dismissPrompt}
           aria-label="Dismiss Trustpilot prompt"
-          className="p-1 -m-1 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer"
+          className="p-1 -m-1 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
         >
           <X size={14} />
         </button>
       </div>
 
-      <h3 className="text-sm font-extrabold text-[#0A0B0F] mt-2.5">
+      <h3 className="text-sm font-extrabold text-[#0A0B0F] dark:text-slate-50 mt-2.5">
         Enjoying CodeHost?
       </h3>
-      <p className="text-xs text-slate-600 leading-relaxed mt-1">
+      <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mt-1">
         We&apos;re on Trustpilot now. Got 1 minute to share an honest rating and help other developers find us?
       </p>
 
@@ -144,7 +144,7 @@ export default function TrustpilotReviewPrompt({ userKey }: TrustpilotReviewProm
         <button
           type="button"
           onClick={dismissPrompt}
-          className="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-semibold transition-colors cursor-pointer"
+          className="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800/80 hover:bg-slate-200 text-slate-600 dark:text-slate-300 text-xs font-semibold transition-colors cursor-pointer"
         >
           Not now
         </button>

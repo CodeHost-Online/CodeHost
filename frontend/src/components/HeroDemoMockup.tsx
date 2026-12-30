@@ -80,18 +80,18 @@ export function HeroDemoMockup() {
       <div className="hidden sm:block absolute -inset-3 rounded-[2rem] bg-[#EEF4FF] border border-[#DCE8FF] pointer-events-none" />
 
       {/* Main browser-style frame */}
-      <div className="relative rounded-2xl sm:rounded-3xl border border-slate-200/90 bg-white shadow-2xl shadow-slate-900/10 overflow-hidden text-left">
+      <div className="relative rounded-2xl sm:rounded-3xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-[#11131A] shadow-2xl shadow-slate-900/10 overflow-hidden text-left">
         {/* Browser chrome bar */}
-        <div className="flex items-center justify-between px-4 sm:px-5 py-3 bg-slate-50 border-b border-slate-200">
+        <div className="flex items-center justify-between px-4 sm:px-5 py-3 bg-slate-50 dark:bg-slate-900/60 border-b border-slate-200 dark:border-slate-800">
           <div className="flex items-center space-x-2">
             <div className="w-3 h-3 rounded-full bg-red-400" />
             <div className="w-3 h-3 rounded-full bg-amber-400" />
             <div className="w-3 h-3 rounded-full bg-emerald-400" />
           </div>
           <div className="flex-1 max-w-md mx-4">
-            <div className="bg-white border border-slate-200 rounded-lg px-3 py-1.5 flex items-center space-x-2">
+            <div className="bg-white dark:bg-[#11131A] border border-slate-200 dark:border-slate-800 rounded-lg px-3 py-1.5 flex items-center space-x-2">
               <Globe className="w-3 h-3 text-emerald-500 shrink-0" />
-              <span className="text-[11px] font-medium text-slate-500 select-none truncate">
+              <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400 select-none truncate">
                 https://code-host.online/dashboard/examprep
               </span>
             </div>
@@ -124,14 +124,14 @@ export function HeroDemoMockup() {
         </div>
 
         {/* Real CodeHost-style Project Header Bar */}
-        <div className="px-4 sm:px-6 py-3.5 bg-white border-b border-slate-200/80 flex flex-wrap items-center justify-between gap-3">
+        <div className="px-4 sm:px-6 py-3.5 bg-white dark:bg-[#11131A] border-b border-slate-200/80 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center space-x-3">
             <div className="w-9 h-9 rounded-xl bg-blue-600 flex items-center justify-center text-white font-black text-sm shadow-sm shadow-blue-600/20">
               E
             </div>
             <div>
               <div className="flex items-center space-x-2">
-                <span className="text-sm font-black text-slate-900">examprep</span>
+                <span className="text-sm font-black text-slate-900 dark:text-slate-50">examprep</span>
                 <span className={`px-2 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider border ${
                   deployStage === "building"
                     ? "bg-amber-50 text-amber-700 border-amber-200"
@@ -139,7 +139,7 @@ export function HeroDemoMockup() {
                 }`}>
                   {deployStage === "building" ? "● Building" : "● Online"}
                 </span>
-                <span className="hidden sm:inline-block px-2 py-0.5 rounded-full bg-slate-100 text-slate-500 text-[9px] font-bold uppercase tracking-wider">
+                <span className="hidden sm:inline-block px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800/80 text-slate-500 dark:text-slate-400 text-[9px] font-bold uppercase tracking-wider">
                   Pro
                 </span>
               </div>
@@ -151,12 +151,12 @@ export function HeroDemoMockup() {
             <button
               type="button"
               onClick={handlePlayIntro}
-              className="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-semibold inline-flex items-center space-x-1.5 cursor-pointer"
+              className="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#11131A] hover:bg-slate-50 dark:hover:bg-slate-800/70 text-slate-700 dark:text-slate-200 font-semibold inline-flex items-center space-x-1.5 cursor-pointer"
             >
               <RefreshCw className={`w-3 h-3 text-slate-500 ${isPlaying ? "animate-spin" : ""}`} />
               <span>Redeploy</span>
             </button>
-            <span className="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-600 font-semibold inline-flex items-center space-x-1.5">
+            <span className="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#11131A] text-slate-600 dark:text-slate-300 font-semibold inline-flex items-center space-x-1.5">
               <Square className="w-3 h-3 text-rose-500" />
               <span>Stop</span>
             </span>
@@ -214,9 +214,9 @@ export function HeroDemoMockup() {
 
               {activeTab === "console" && (
                 <div className="space-y-1.5 relative">
-                  <div className="flex items-center space-x-2 text-slate-500 mb-3">
+                  <div className="flex items-center space-x-2 text-slate-500 dark:text-slate-400 mb-3">
                     <span className="text-[10px] font-bold uppercase tracking-wider">Live Terminal</span>
-                    <span className="text-slate-700">&bull;</span>
+                    <span className="text-slate-700 dark:text-slate-200">&bull;</span>
                     <span className="text-[10px]">stdout stream</span>
                     <span className="ml-auto px-2 py-0.5 rounded bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 text-[9px] font-bold">
                       {deployStage === "building" ? "● Building" : "● Connected"}
@@ -248,7 +248,7 @@ export function HeroDemoMockup() {
                   ].map((f) => (
                     <div key={f.name} className="flex items-center justify-between px-3 py-2 rounded-lg bg-neutral-950 border border-neutral-800">
                       <span className="text-slate-200">{f.name}</span>
-                      <span className="text-slate-500 text-[10px]">{f.size}</span>
+                      <span className="text-slate-500 dark:text-slate-400 text-[10px]">{f.size}</span>
                     </div>
                   ))}
                 </div>
@@ -260,14 +260,14 @@ export function HeroDemoMockup() {
                   <div className="p-3 rounded-xl bg-neutral-950 border border-neutral-800 flex items-center justify-between">
                     <div>
                       <span className="text-emerald-400 font-bold block">examprep.code-host.online</span>
-                      <span className="text-slate-500 text-[10px]">Let&apos;s Encrypt TLS 1.3 &middot; Auto-renew</span>
+                      <span className="text-slate-500 dark:text-slate-400 text-[10px]">Let&apos;s Encrypt TLS 1.3 &middot; Auto-renew</span>
                     </div>
                     <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 text-[10px] font-bold">200 OK</span>
                   </div>
                   <div className="p-3 rounded-xl bg-neutral-950 border border-neutral-800 flex items-center justify-between">
                     <div>
                       <span className="text-slate-200 font-bold block">Internal Container Port</span>
-                      <span className="text-slate-500 text-[10px]">Isolated Bridge Network</span>
+                      <span className="text-slate-500 dark:text-slate-400 text-[10px]">Isolated Bridge Network</span>
                     </div>
                     <span className="text-blue-400 font-bold">:3000 &rarr; :443</span>
                   </div>
@@ -277,12 +277,12 @@ export function HeroDemoMockup() {
           </div>
 
           {/* Right: Deploy & Stats Panel */}
-          <div className="lg:col-span-5 bg-slate-50/80 border-t lg:border-t-0 lg:border-l border-slate-200 p-4 sm:p-6 space-y-4">
+          <div className="lg:col-span-5 bg-slate-50/80 dark:bg-slate-900/60 border-t lg:border-t-0 lg:border-l border-slate-200 dark:border-slate-800 p-4 sm:p-6 space-y-4">
             {/* Deploy Card */}
-            <div className="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs space-y-3">
+            <div className="bg-white dark:bg-[#11131A] rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-xs space-y-3">
               <div className="flex items-center justify-between">
-                <h4 className="text-xs font-black text-slate-900 uppercase tracking-wider">Deploy</h4>
-                <span className="text-[10px] font-mono font-bold text-blue-600 flex items-center space-x-1">
+                <h4 className="text-xs font-black text-slate-900 dark:text-slate-50 uppercase tracking-wider">Deploy</h4>
+                <span className="text-[10px] font-mono font-bold text-blue-600 dark:text-blue-400 flex items-center space-x-1">
                   <GitBranch className="w-3 h-3" />
                   <span>main</span>
                 </span>
@@ -290,15 +290,15 @@ export function HeroDemoMockup() {
 
               {/* Deploy method tabs */}
               <div className="flex items-center space-x-1">
-                <span className="px-2.5 py-1 rounded-lg bg-slate-100 text-[10px] font-bold text-slate-500">ZIP Upload</span>
+                <span className="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800/80 text-[10px] font-bold text-slate-500 dark:text-slate-400">ZIP Upload</span>
                 <span className="px-2.5 py-1 rounded-lg bg-slate-900 text-white text-[10px] font-bold">GitHub</span>
-                <span className="px-2.5 py-1 rounded-lg bg-slate-100 text-[10px] font-bold text-slate-500">AI / MCP</span>
+                <span className="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800/80 text-[10px] font-bold text-slate-500 dark:text-slate-400">AI / MCP</span>
               </div>
 
               {/* Repo URL */}
               <div className="space-y-1">
                 <label className="text-[9px] font-bold text-slate-400 uppercase tracking-wider">Repository URL</label>
-                <div className="bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-[11px] font-mono text-slate-700 truncate">
+                <div className="bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 rounded-lg px-3 py-2 text-[11px] font-mono text-slate-700 dark:text-slate-200 truncate">
                   https://github.com/Arsh-Pathan/ExamPrep.git
                 </div>
               </div>
@@ -314,10 +314,10 @@ export function HeroDemoMockup() {
             </div>
 
             {/* Live Resources */}
-            <div className="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs space-y-3">
+            <div className="bg-white dark:bg-[#11131A] rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-xs space-y-3">
               <div className="flex items-center justify-between">
-                <h4 className="text-xs font-black text-slate-900 uppercase tracking-wider">Live Resources</h4>
-                <span className="px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-[9px] font-bold text-emerald-700 uppercase flex items-center space-x-1">
+                <h4 className="text-xs font-black text-slate-900 dark:text-slate-50 uppercase tracking-wider">Live Resources</h4>
+                <span className="px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800/70 text-[9px] font-bold text-emerald-700 dark:text-emerald-400 uppercase flex items-center space-x-1">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                   <span>{deployStage === "building" ? "Building" : "Live"}</span>
                 </span>
@@ -326,10 +326,10 @@ export function HeroDemoMockup() {
               {/* CPU bar */}
               <div className="space-y-1">
                 <div className="flex items-center justify-between text-[10px]">
-                  <span className="font-bold text-slate-500">CPU Usage</span>
-                  <span className="font-mono font-bold text-slate-900">{deployStage === "building" ? "42%" : "4%"}</span>
+                  <span className="font-bold text-slate-500 dark:text-slate-400">CPU Usage</span>
+                  <span className="font-mono font-bold text-slate-900 dark:text-slate-50">{deployStage === "building" ? "42%" : "4%"}</span>
                 </div>
-                <div className="h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                <div className="h-1.5 bg-slate-100 dark:bg-slate-800/80 rounded-full overflow-hidden">
                   <div className={`h-full bg-blue-500 rounded-full transition-all duration-500 ${deployStage === "building" ? "w-[42%]" : "w-[4%]"}`} />
                 </div>
               </div>
@@ -337,25 +337,25 @@ export function HeroDemoMockup() {
               {/* Memory bar */}
               <div className="space-y-1">
                 <div className="flex items-center justify-between text-[10px]">
-                  <span className="font-bold text-slate-500">Memory</span>
-                  <span className="font-mono font-bold text-slate-900">64MB / 512MB</span>
+                  <span className="font-bold text-slate-500 dark:text-slate-400">Memory</span>
+                  <span className="font-mono font-bold text-slate-900 dark:text-slate-50">64MB / 512MB</span>
                 </div>
-                <div className="h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                <div className="h-1.5 bg-slate-100 dark:bg-slate-800/80 rounded-full overflow-hidden">
                   <div className="h-full w-[12%] bg-emerald-500 rounded-full" />
                 </div>
               </div>
 
               {/* Status + Port */}
               <div className="grid grid-cols-2 gap-2 pt-1">
-                <div className="bg-slate-50 rounded-xl px-3 py-2 text-center border border-slate-100">
+                <div className="bg-slate-50 dark:bg-slate-900/60 rounded-xl px-3 py-2 text-center border border-slate-100 dark:border-slate-800/80">
                   <span className="text-[9px] font-bold text-slate-400 uppercase block">Status</span>
                   <span className={`text-xs font-black ${deployStage === "building" ? "text-amber-600" : "text-emerald-600"}`}>
                     {deployStage === "building" ? "Deploying" : "Running"}
                   </span>
                 </div>
-                <div className="bg-slate-50 rounded-xl px-3 py-2 text-center border border-slate-100">
+                <div className="bg-slate-50 dark:bg-slate-900/60 rounded-xl px-3 py-2 text-center border border-slate-100 dark:border-slate-800/80">
                   <span className="text-[9px] font-bold text-slate-400 uppercase block">Port</span>
-                  <span className="text-xs font-black text-slate-900 font-mono">3000</span>
+                  <span className="text-xs font-black text-slate-900 dark:text-slate-50 font-mono">3000</span>
                 </div>
               </div>
             </div>
@@ -372,26 +372,26 @@ export function HeroDemoMockup() {
  */
 export function CodeEditorMockup() {
   return (
-    <div className="relative rounded-3xl bg-slate-50 p-5 sm:p-8 border border-slate-200/80 overflow-hidden">
+    <div className="relative rounded-3xl bg-slate-50 dark:bg-slate-900/60 p-5 sm:p-8 border border-slate-200/80 dark:border-slate-800 overflow-hidden">
 
-      <div className="relative rounded-2xl border border-slate-200/90 bg-white shadow-xl shadow-slate-900/8 overflow-hidden">
+      <div className="relative rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-[#11131A] shadow-xl shadow-slate-900/8 overflow-hidden">
         {/* Editor top bar */}
-        <div className="flex items-center justify-between px-3.5 py-2.5 bg-slate-50 border-b border-slate-200">
+        <div className="flex items-center justify-between px-3.5 py-2.5 bg-slate-50 dark:bg-slate-900/60 border-b border-slate-200 dark:border-slate-800">
           <div className="flex items-center space-x-2">
             <div className="flex items-center space-x-1.5 mr-2">
               <div className="w-2.5 h-2.5 rounded-full bg-red-400" />
               <div className="w-2.5 h-2.5 rounded-full bg-amber-400" />
               <div className="w-2.5 h-2.5 rounded-full bg-emerald-400" />
             </div>
-            <span className="px-2.5 py-1 rounded-md bg-white border border-slate-200 text-[11px] font-bold text-slate-800 shadow-2xs inline-flex items-center space-x-1.5">
-              <FileCode2 className="w-3 h-3 text-blue-600" />
+            <span className="px-2.5 py-1 rounded-md bg-white dark:bg-[#11131A] border border-slate-200 dark:border-slate-800 text-[11px] font-bold text-slate-800 dark:text-slate-100 shadow-2xs inline-flex items-center space-x-1.5">
+              <FileCode2 className="w-3 h-3 text-blue-600 dark:text-blue-400" />
               <span>app/page.tsx</span>
             </span>
             <span className="hidden sm:inline-block px-2.5 py-1 rounded-md text-[11px] font-semibold text-slate-400">
               package.json
             </span>
           </div>
-          <span className="text-[10px] font-mono font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200 inline-flex items-center space-x-1">
+          <span className="text-[10px] font-mono font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/50 px-2.5 py-0.5 rounded-full border border-emerald-200 dark:border-emerald-800/70 inline-flex items-center space-x-1">
             <Sparkles className="w-3 h-3" />
             <span>Auto-Detected</span>
           </span>
@@ -400,29 +400,29 @@ export function CodeEditorMockup() {
         {/* Editor body: Sidebar + Code */}
         <div className="grid grid-cols-12">
           {/* Mini File Explorer */}
-          <div className="hidden sm:block sm:col-span-4 bg-slate-50/70 border-r border-slate-200/80 p-3.5 space-y-1.5 text-[11px] font-mono">
+          <div className="hidden sm:block sm:col-span-4 bg-slate-50/70 border-r border-slate-200/80 dark:border-slate-800 p-3.5 space-y-1.5 text-[11px] font-mono">
             <div className="text-[9px] font-sans font-black uppercase tracking-wider text-slate-400 mb-2">Explorer</div>
-            <div className="flex items-center space-x-1.5 text-slate-600 font-semibold">
+            <div className="flex items-center space-x-1.5 text-slate-600 dark:text-slate-300 font-semibold">
               <Folder className="w-3.5 h-3.5 text-blue-500" />
               <span>src/app</span>
             </div>
             <div className="pl-4 space-y-1">
-              <div className="px-2 py-1 rounded bg-blue-50 text-blue-700 font-bold">page.tsx</div>
-              <div className="px-2 py-1 text-slate-500">layout.tsx</div>
-              <div className="px-2 py-1 text-slate-500">globals.css</div>
+              <div className="px-2 py-1 rounded bg-blue-50 dark:bg-blue-950/50 text-blue-700 dark:text-blue-400 font-bold">page.tsx</div>
+              <div className="px-2 py-1 text-slate-500 dark:text-slate-400">layout.tsx</div>
+              <div className="px-2 py-1 text-slate-500 dark:text-slate-400">globals.css</div>
             </div>
-            <div className="flex items-center space-x-1.5 text-slate-500 pt-1">
+            <div className="flex items-center space-x-1.5 text-slate-500 dark:text-slate-400 pt-1">
               <FileCode2 className="w-3.5 h-3.5 text-slate-400" />
               <span>package.json</span>
             </div>
-            <div className="flex items-center space-x-1.5 text-slate-500">
+            <div className="flex items-center space-x-1.5 text-slate-500 dark:text-slate-400">
               <FileCode2 className="w-3.5 h-3.5 text-slate-400" />
               <span>next.config.ts</span>
             </div>
           </div>
 
           {/* Code content */}
-          <div className="col-span-12 sm:col-span-8 p-4 sm:p-5 font-mono text-[11px] sm:text-xs leading-relaxed bg-white">
+          <div className="col-span-12 sm:col-span-8 p-4 sm:p-5 font-mono text-[11px] sm:text-xs leading-relaxed bg-white dark:bg-[#11131A]">
             <div className="flex">
               <div className="pr-4 text-right text-slate-300 select-none">
                 {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => (
@@ -430,13 +430,13 @@ export function CodeEditorMockup() {
                 ))}
               </div>
               <div className="flex-1 overflow-x-auto whitespace-nowrap">
-                <div><span className="text-purple-600">import</span> Link <span className="text-purple-600">from</span> <span className="text-amber-700">&apos;next/link&apos;</span>;</div>
+                <div><span className="text-purple-600">import</span> Link <span className="text-purple-600">from</span> <span className="text-amber-700 dark:text-amber-400">&apos;next/link&apos;</span>;</div>
                 <div>&nbsp;</div>
-                <div><span className="text-purple-600">export default</span> <span className="text-blue-600">function</span> <span className="text-amber-600">Home</span>() {"{"}</div>
+                <div><span className="text-purple-600">export default</span> <span className="text-blue-600 dark:text-blue-400">function</span> <span className="text-amber-600">Home</span>() {"{"}</div>
                 <div className="pl-[2ch]"><span className="text-purple-600">return</span> (</div>
-                <div className="pl-[4ch]"><span className="text-slate-400">&lt;</span><span className="text-emerald-600">main</span> <span className="text-blue-600">className</span>=<span className="text-amber-700">&quot;min-h-screen p-8&quot;</span><span className="text-slate-400">&gt;</span></div>
-                <div className="pl-[6ch]"><span className="text-slate-400">&lt;</span><span className="text-emerald-600">h1</span><span className="text-slate-400">&gt;</span><span className="text-slate-800">Shipped with CodeHost</span><span className="text-slate-400">&lt;/</span><span className="text-emerald-600">h1</span><span className="text-slate-400">&gt;</span></div>
-                <div className="pl-[6ch]"><span className="text-slate-400">&lt;</span><span className="text-emerald-600">Link</span> <span className="text-blue-600">href</span>=<span className="text-amber-700">&quot;/docs&quot;</span><span className="text-slate-400">&gt;</span><span className="text-slate-800">Zero DevOps.</span><span className="text-slate-400">&lt;/</span><span className="text-emerald-600">Link</span><span className="text-slate-400">&gt;</span></div>
+                <div className="pl-[4ch]"><span className="text-slate-400">&lt;</span><span className="text-emerald-600">main</span> <span className="text-blue-600 dark:text-blue-400">className</span>=<span className="text-amber-700 dark:text-amber-400">&quot;min-h-screen p-8&quot;</span><span className="text-slate-400">&gt;</span></div>
+                <div className="pl-[6ch]"><span className="text-slate-400">&lt;</span><span className="text-emerald-600">h1</span><span className="text-slate-400">&gt;</span><span className="text-slate-800 dark:text-slate-100">Shipped with CodeHost</span><span className="text-slate-400">&lt;/</span><span className="text-emerald-600">h1</span><span className="text-slate-400">&gt;</span></div>
+                <div className="pl-[6ch]"><span className="text-slate-400">&lt;</span><span className="text-emerald-600">Link</span> <span className="text-blue-600 dark:text-blue-400">href</span>=<span className="text-amber-700 dark:text-amber-400">&quot;/docs&quot;</span><span className="text-slate-400">&gt;</span><span className="text-slate-800 dark:text-slate-100">Zero DevOps.</span><span className="text-slate-400">&lt;/</span><span className="text-emerald-600">Link</span><span className="text-slate-400">&gt;</span></div>
                 <div className="pl-[4ch]"><span className="text-slate-400">&lt;/</span><span className="text-emerald-600">main</span><span className="text-slate-400">&gt;</span></div>
                 <div className="pl-[2ch]">);</div>
                 <div>{"}"}</div>
@@ -446,9 +446,9 @@ export function CodeEditorMockup() {
         </div>
 
         {/* Bottom status bar */}
-        <div className="px-4 py-2 bg-slate-50 border-t border-slate-200 flex items-center justify-between text-[10px] font-mono text-slate-500">
+        <div className="px-4 py-2 bg-slate-50 dark:bg-slate-900/60 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-[10px] font-mono text-slate-500 dark:text-slate-400">
           <span>Runtime: Next.js 16 &middot; Node 20</span>
-          <span className="text-blue-600 font-bold">No Dockerfile required ✓</span>
+          <span className="text-blue-600 dark:text-blue-400 font-bold">No Dockerfile required ✓</span>
         </div>
       </div>
     </div>
@@ -461,7 +461,7 @@ export function CodeEditorMockup() {
  */
 export function DeployFlowMockup() {
   return (
-    <div className="relative rounded-3xl bg-slate-50 p-5 sm:p-8 border border-slate-200/80 overflow-hidden">
+    <div className="relative rounded-3xl bg-slate-50 dark:bg-slate-900/60 p-5 sm:p-8 border border-slate-200/80 dark:border-slate-800 overflow-hidden">
 
       <div className="relative space-y-3">
         {/* Terminal build card */}
@@ -484,40 +484,40 @@ export function DeployFlowMockup() {
               <span className="w-4 h-4 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-[10px]">✓</span>
               <span>Cloned repository</span>
             </span>
-            <span className="text-slate-500 text-[10px]">0.4s</span>
+            <span className="text-slate-500 dark:text-slate-400 text-[10px]">0.4s</span>
           </div>
           <div className="flex items-center justify-between">
             <span className="flex items-center space-x-2">
               <span className="w-4 h-4 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-[10px]">✓</span>
               <span>Detected <span className="text-amber-300">Next.js 16</span> + Tailwind CSS</span>
             </span>
-            <span className="text-slate-500 text-[10px]">0.3s</span>
+            <span className="text-slate-500 dark:text-slate-400 text-[10px]">0.3s</span>
           </div>
           <div className="flex items-center justify-between">
             <span className="flex items-center space-x-2">
               <span className="w-4 h-4 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-[10px]">✓</span>
               <span>Built isolated OCI container</span>
             </span>
-            <span className="text-slate-500 text-[10px]">8.1s</span>
+            <span className="text-slate-500 dark:text-slate-400 text-[10px]">8.1s</span>
           </div>
           <div className="flex items-center justify-between">
             <span className="flex items-center space-x-2">
               <span className="w-4 h-4 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-[10px]">✓</span>
               <span>Zero-downtime TLS edge swap</span>
             </span>
-            <span className="text-slate-500 text-[10px]">0.4s</span>
+            <span className="text-slate-500 dark:text-slate-400 text-[10px]">0.4s</span>
           </div>
         </div>
 
         {/* Docked white live URL confirmation strip */}
-        <div className="bg-white rounded-2xl border border-slate-200 px-4 py-3 shadow-md flex items-center justify-between gap-3">
+        <div className="bg-white dark:bg-[#11131A] rounded-2xl border border-slate-200 dark:border-slate-800 px-4 py-3 shadow-md flex items-center justify-between gap-3">
           <div className="flex items-center space-x-2.5 min-w-0">
             <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
-            <span className="font-mono text-xs font-bold text-slate-800 truncate">
+            <span className="font-mono text-xs font-bold text-slate-800 dark:text-slate-100 truncate">
               https://webapp.code-host.online
             </span>
           </div>
-          <span className="px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 font-mono text-[10px] font-bold shrink-0">
+          <span className="px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800/70 text-emerald-700 dark:text-emerald-400 font-mono text-[10px] font-bold shrink-0">
             HTTP 200 OK
           </span>
         </div>

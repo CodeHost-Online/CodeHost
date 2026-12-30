@@ -6,6 +6,7 @@ import { fetchApi, getErrorMessage, getErrorStatus } from '@/lib/api';
 import { useIsMounted } from '@/lib/client-hooks';
 import UserAvatar from '@/components/UserAvatar';
 import { Logo } from '@/components/Logo';
+import { ThemeToggle } from '@/components/ThemeToggle';
 import {
   Users,
   Activity,
@@ -789,8 +790,8 @@ export default function AdminPage() {
   // 1. Initial Authentication Check Gate
   if (isCheckingAuth) {
     return (
-      <div className="min-h-screen bg-[#F8F9FB] flex flex-col items-center justify-center text-slate-800">
-        <Loader2 className="w-10 h-10 text-blue-600 animate-spin mb-4" />
+      <div className="min-h-screen bg-[#F8F9FB] dark:bg-[#0A0B0F] flex flex-col items-center justify-center text-slate-800 dark:text-slate-100">
+        <Loader2 className="w-10 h-10 text-blue-600 dark:text-blue-400 animate-spin mb-4" />
         <p className="text-xs font-bold tracking-wider uppercase text-slate-400">Verifying administrative access...</p>
       </div>
     );
@@ -799,12 +800,12 @@ export default function AdminPage() {
   // 2. Unauthorized Barrier (Block Normal Users)
   if (!isAuthorized) {
     return (
-      <div className="min-h-screen bg-[#F8F9FB] flex flex-col items-center justify-center text-slate-800 p-4">
-        <div className="w-16 h-16 rounded-2xl bg-rose-50 border border-rose-200 flex items-center justify-center text-rose-600 mb-4 shadow-sm">
+      <div className="min-h-screen bg-[#F8F9FB] dark:bg-[#0A0B0F] flex flex-col items-center justify-center text-slate-800 dark:text-slate-100 p-4">
+        <div className="w-16 h-16 rounded-2xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800/70 flex items-center justify-center text-rose-600 mb-4 shadow-sm">
           <ShieldAlert size={32} />
         </div>
-        <h1 className="text-xl font-extrabold text-[#0A0B0F] mb-2">Access Denied</h1>
-        <p className="text-sm text-slate-500 max-w-sm text-center mb-6">
+        <h1 className="text-xl font-extrabold text-[#0A0B0F] dark:text-slate-50 mb-2">Access Denied</h1>
+        <p className="text-sm text-slate-500 dark:text-slate-400 max-w-sm text-center mb-6">
           This control center is strictly restricted to platform administrators. Redirecting to user console...
         </p>
         <Link
@@ -820,15 +821,15 @@ export default function AdminPage() {
   // 3. Admin Data Loading State
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#F8F9FB] flex flex-col items-center justify-center text-slate-800">
-        <Loader2 className="w-10 h-10 text-blue-600 animate-spin mb-4" />
+      <div className="min-h-screen bg-[#F8F9FB] dark:bg-[#0A0B0F] flex flex-col items-center justify-center text-slate-800 dark:text-slate-100">
+        <Loader2 className="w-10 h-10 text-blue-600 dark:text-blue-400 animate-spin mb-4" />
         <p className="text-xs font-bold tracking-wider uppercase text-slate-400">Loading CodeHost Control Center...</p>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-[#F8F9FB] text-[#0A0B0F] selection:bg-blue-100 selection:text-blue-900 pb-20 font-sans">
+    <div className="min-h-screen bg-[#F8F9FB] dark:bg-[#0A0B0F] text-[#0A0B0F] dark:text-slate-50 selection:bg-blue-100 selection:text-blue-900 pb-20 font-sans">
       
       {/* Toast Notification */}
       {notification && (
@@ -848,7 +849,7 @@ export default function AdminPage() {
       )}
 
       {/* Top Navigation Bar (Moved Tabs to the Right Side) */}
-      <header className="sticky top-0 z-40 bg-white/90 backdrop-blur-xl border-b border-slate-200/80 shadow-xs">
+      <header className="sticky top-0 z-40 bg-white/90 dark:bg-[#11131A]/90 backdrop-blur-xl border-b border-slate-200/80 dark:border-slate-800 shadow-xs">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16">
             
@@ -856,25 +857,25 @@ export default function AdminPage() {
             <div className="flex items-center space-x-4 shrink-0">
               <Link
                 href="/dashboard"
-                className="flex items-center space-x-2 text-xs font-bold text-slate-600 hover:text-slate-900 bg-slate-100 hover:bg-slate-200/70 px-3 py-1.5 rounded-xl border border-slate-200 transition-all"
+                className="flex items-center space-x-2 text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white bg-slate-100 dark:bg-slate-800/80 hover:bg-slate-200/70 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-800 transition-all"
               >
                 <ArrowLeft size={14} />
                 <span>Exit Console</span>
               </Link>
-              <div className="h-5 w-px bg-slate-200" />
+              <div className="h-5 w-px bg-slate-200 dark:bg-slate-800" />
               
               <Link href="/dashboard" className="flex items-center space-x-3 cursor-pointer hover:opacity-90 transition-opacity">
                 <Logo className="w-8 h-8 shrink-0" />
                 <div>
                   <div className="flex items-center space-x-2">
-                    <span className="text-base font-black tracking-tight text-[#0A0B0F]">
+                    <span className="text-base font-black tracking-tight text-[#0A0B0F] dark:text-slate-50">
                       Code<span className="text-brand-gradient">Host</span>
                     </span>
-                    <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded-md bg-blue-50 text-blue-700 border border-blue-200">
+                    <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded-md bg-blue-50 dark:bg-blue-950/50 text-blue-700 dark:text-blue-400 border border-blue-200 dark:border-blue-800/70">
                       Fleet Admin
                     </span>
                   </div>
-                  <div className="flex items-center space-x-1.5 text-[10px] text-slate-500 font-medium">
+                  <div className="flex items-center space-x-1.5 text-[10px] text-slate-500 dark:text-slate-400 font-medium">
                     <span className="relative flex h-2 w-2">
                       <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                       <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
@@ -887,9 +888,10 @@ export default function AdminPage() {
 
             {/* Right Side: Navigation Bar Grouped on the Right + Controls */}
             <div className="flex items-center space-x-3 ml-auto">
+              <ThemeToggle />
               
               {/* Main Navigation Bar */}
-              <nav className="hidden md:flex items-center space-x-1 bg-slate-100/80 p-1 rounded-2xl border border-slate-200/80">
+              <nav className="hidden md:flex items-center space-x-1 bg-slate-100/80 dark:bg-slate-800/80 p-1 rounded-2xl border border-slate-200/80 dark:border-slate-800">
                 <button
                   onClick={() => setActiveTab('overview')}
                   className={`flex items-center space-x-2 px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${
@@ -911,7 +913,7 @@ export default function AdminPage() {
                 >
                   <Box size={14} />
                   <span>Fleet</span>
-                  <span className="ml-1 text-[10px] px-1.5 py-0.2 bg-slate-200 rounded-md text-slate-700 font-semibold">
+                  <span className="ml-1 text-[10px] px-1.5 py-0.2 bg-slate-200 dark:bg-slate-800 rounded-md text-slate-700 dark:text-slate-200 font-semibold">
                     {projects.length}
                   </span>
                 </button>
@@ -936,7 +938,7 @@ export default function AdminPage() {
                 >
                   <Users size={14} />
                   <span>Users</span>
-                  <span className="ml-1 text-[10px] px-1.5 py-0.2 bg-slate-200 rounded-md text-slate-700 font-semibold">
+                  <span className="ml-1 text-[10px] px-1.5 py-0.2 bg-slate-200 dark:bg-slate-800 rounded-md text-slate-700 dark:text-slate-200 font-semibold">
                     {users.length}
                   </span>
                 </button>
@@ -953,7 +955,7 @@ export default function AdminPage() {
                 </button>
               </nav>
 
-              <div className="h-5 w-px bg-slate-200 hidden md:block" />
+              <div className="h-5 w-px bg-slate-200 dark:bg-slate-800 hidden md:block" />
 
               {/* Action Buttons */}
               <button
@@ -972,7 +974,7 @@ export default function AdminPage() {
               <button
                 onClick={() => fetchAllData()}
                 disabled={refreshing}
-                className="flex items-center space-x-1.5 text-xs font-bold bg-white hover:bg-slate-50 text-slate-700 px-3 py-1.5 rounded-xl border border-slate-200 shadow-xs transition-all disabled:opacity-50"
+                className="flex items-center space-x-1.5 text-xs font-bold bg-white dark:bg-[#11131A] hover:bg-slate-50 dark:hover:bg-slate-800/70 text-slate-700 dark:text-slate-200 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-800 shadow-xs transition-all disabled:opacity-50"
               >
                 <RefreshCw size={12} className={refreshing ? 'animate-spin text-blue-600' : ''} />
                 <span className="hidden sm:inline">Refresh</span>
@@ -982,7 +984,7 @@ export default function AdminPage() {
         </div>
 
         {/* Mobile Tab Bar */}
-        <div className="flex md:hidden overflow-x-auto px-4 py-2 border-t border-slate-200 bg-white space-x-2">
+        <div className="flex md:hidden overflow-x-auto px-4 py-2 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-[#11131A] space-x-2">
           {(['overview', 'fleet', 'revenue', 'users', 'host'] as const).map((tab) => (
             <button
               key={tab}
@@ -1009,14 +1011,14 @@ export default function AdminPage() {
             {/* KPI Ribbons */}
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
               
-              <div className="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-xs hover:shadow-md transition-shadow">
+              <div className="bg-white dark:bg-[#11131A] border border-slate-200/80 dark:border-slate-800 rounded-2xl p-5 shadow-xs hover:shadow-md transition-shadow">
                 <div className="flex items-center justify-between text-slate-400 text-xs font-bold uppercase tracking-wider mb-2">
                   <span>Gross Revenue</span>
-                  <div className="p-1.5 rounded-lg bg-emerald-50 text-emerald-600 border border-emerald-100">
+                  <div className="p-1.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 border border-emerald-100">
                     <DollarSign size={16} />
                   </div>
                 </div>
-                <div className="text-2xl sm:text-3xl font-extrabold text-[#0A0B0F] tracking-tight">
+                <div className="text-2xl sm:text-3xl font-extrabold text-[#0A0B0F] dark:text-slate-50 tracking-tight">
                   ₹{(revenueData?.summary?.totalRevenueInr || 0).toLocaleString()}
                 </div>
                 <div className="flex items-center space-x-1 text-[11px] text-emerald-600 font-semibold mt-2">
@@ -1025,48 +1027,48 @@ export default function AdminPage() {
                 </div>
               </div>
 
-              <div className="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-xs hover:shadow-md transition-shadow">
+              <div className="bg-white dark:bg-[#11131A] border border-slate-200/80 dark:border-slate-800 rounded-2xl p-5 shadow-xs hover:shadow-md transition-shadow">
                 <div className="flex items-center justify-between text-slate-400 text-xs font-bold uppercase tracking-wider mb-2">
                   <span>Containers Running</span>
-                  <div className="p-1.5 rounded-lg bg-blue-50 text-blue-600 border border-blue-100">
+                  <div className="p-1.5 rounded-lg bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 border border-blue-100 dark:border-blue-900/60">
                     <Box size={16} />
                   </div>
                 </div>
-                <div className="text-2xl sm:text-3xl font-extrabold text-[#0A0B0F] tracking-tight">
+                <div className="text-2xl sm:text-3xl font-extrabold text-[#0A0B0F] dark:text-slate-50 tracking-tight">
                   {stats?.activeContainers || 0}
                   <span className="text-sm font-normal text-slate-400 ml-1.5">/ {stats?.projects || 0} total</span>
                 </div>
-                <div className="flex items-center space-x-1 text-[11px] text-blue-600 font-semibold mt-2">
+                <div className="flex items-center space-x-1 text-[11px] text-blue-600 dark:text-blue-400 font-semibold mt-2">
                   <Zap size={12} />
                   <span>{systemMetrics?.docker?.imagesTotal || 0} Docker images</span>
                 </div>
               </div>
 
-              <div className="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-xs hover:shadow-md transition-shadow">
+              <div className="bg-white dark:bg-[#11131A] border border-slate-200/80 dark:border-slate-800 rounded-2xl p-5 shadow-xs hover:shadow-md transition-shadow">
                 <div className="flex items-center justify-between text-slate-400 text-xs font-bold uppercase tracking-wider mb-2">
                   <span>Host CPU Usage</span>
                   <div className="p-1.5 rounded-lg bg-indigo-50 text-indigo-600 border border-indigo-100">
                     <Cpu size={16} />
                   </div>
                 </div>
-                <div className="text-2xl sm:text-3xl font-extrabold text-[#0A0B0F] tracking-tight">
+                <div className="text-2xl sm:text-3xl font-extrabold text-[#0A0B0F] dark:text-slate-50 tracking-tight">
                   {systemMetrics?.cpu?.percent ?? 0}%
                 </div>
-                <div className="flex items-center space-x-1 text-[11px] text-slate-500 font-semibold mt-2">
+                <div className="flex items-center space-x-1 text-[11px] text-slate-500 dark:text-slate-400 font-semibold mt-2">
                   <span>{systemMetrics?.cpu?.cores || 1} Cores</span>
                   <span>•</span>
                   <span>Load: {(systemMetrics?.cpu?.loadAvg?.[0] ?? 0).toFixed(2)}</span>
                 </div>
               </div>
 
-              <div className="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-xs hover:shadow-md transition-shadow">
+              <div className="bg-white dark:bg-[#11131A] border border-slate-200/80 dark:border-slate-800 rounded-2xl p-5 shadow-xs hover:shadow-md transition-shadow">
                 <div className="flex items-center justify-between text-slate-400 text-xs font-bold uppercase tracking-wider mb-2">
                   <span>Host Memory (RAM)</span>
                   <div className="p-1.5 rounded-lg bg-purple-50 text-purple-600 border border-purple-100">
                     <HardDrive size={16} />
                   </div>
                 </div>
-                <div className="text-2xl sm:text-3xl font-extrabold text-[#0A0B0F] tracking-tight">
+                <div className="text-2xl sm:text-3xl font-extrabold text-[#0A0B0F] dark:text-slate-50 tracking-tight">
                   {systemMetrics?.memory?.percent ?? 0}%
                 </div>
                 <div className="flex items-center space-x-1 text-[11px] text-purple-600 font-semibold mt-2">
@@ -1080,19 +1082,19 @@ export default function AdminPage() {
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
               
               {/* Live CPU Utilization Area Chart */}
-              <div className="bg-white border border-slate-200/80 rounded-2xl p-6 shadow-xs">
+              <div className="bg-white dark:bg-[#11131A] border border-slate-200/80 dark:border-slate-800 rounded-2xl p-6 shadow-xs">
                 <div className="flex items-center justify-between mb-4">
                   <div>
-                    <h3 className="text-sm font-extrabold text-[#0A0B0F] tracking-tight flex items-center space-x-2">
-                      <Cpu size={16} className="text-blue-600" />
+                    <h3 className="text-sm font-extrabold text-[#0A0B0F] dark:text-slate-50 tracking-tight flex items-center space-x-2">
+                      <Cpu size={16} className="text-blue-600 dark:text-blue-400" />
                       <span>CPU Utilization Real-Time Trend</span>
                     </h3>
-                    <p className="text-[11px] text-slate-500 mt-0.5">
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
                       {systemMetrics?.cpu?.model || 'Host Processor'} • {systemMetrics?.cpu?.cores || 1} Virtual Cores
                     </p>
                   </div>
                   <div className="text-right">
-                    <span className="text-2xl font-black text-blue-600">
+                    <span className="text-2xl font-black text-blue-600 dark:text-blue-400">
                       {systemMetrics?.cpu?.percent ?? 0}%
                     </span>
                   </div>
@@ -1125,14 +1127,14 @@ export default function AdminPage() {
               </div>
 
               {/* Live RAM Utilization Area Chart */}
-              <div className="bg-white border border-slate-200/80 rounded-2xl p-6 shadow-xs">
+              <div className="bg-white dark:bg-[#11131A] border border-slate-200/80 dark:border-slate-800 rounded-2xl p-6 shadow-xs">
                 <div className="flex items-center justify-between mb-4">
                   <div>
-                    <h3 className="text-sm font-extrabold text-[#0A0B0F] tracking-tight flex items-center space-x-2">
+                    <h3 className="text-sm font-extrabold text-[#0A0B0F] dark:text-slate-50 tracking-tight flex items-center space-x-2">
                       <HardDrive size={16} className="text-purple-600" />
                       <span>Host Memory (RAM) History</span>
                     </h3>
-                    <p className="text-[11px] text-slate-500 mt-0.5">
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
                       {systemMetrics?.memory?.usedGb || '0'} GB Used of {systemMetrics?.memory?.totalGb || '0'} GB Total
                     </p>
                   </div>
@@ -1175,19 +1177,19 @@ export default function AdminPage() {
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
               
               {/* Storage Breakdown Card */}
-              <div className="bg-white border border-slate-200/80 rounded-2xl p-6 shadow-xs">
+              <div className="bg-white dark:bg-[#11131A] border border-slate-200/80 dark:border-slate-800 rounded-2xl p-6 shadow-xs">
                 <div className="flex items-center justify-between mb-4">
-                  <h3 className="text-sm font-extrabold text-[#0A0B0F] flex items-center space-x-2">
-                    <Database size={16} className="text-blue-600" />
+                  <h3 className="text-sm font-extrabold text-[#0A0B0F] dark:text-slate-50 flex items-center space-x-2">
+                    <Database size={16} className="text-blue-600 dark:text-blue-400" />
                     <span>Disk & Storage Footprint</span>
                   </h3>
-                  <span className="text-xs font-bold text-blue-700 bg-blue-50 px-2.5 py-0.5 rounded-md border border-blue-200">
+                  <span className="text-xs font-bold text-blue-700 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/50 px-2.5 py-0.5 rounded-md border border-blue-200 dark:border-blue-800/70">
                     {systemMetrics?.disk?.percent ?? 0}% Used
                   </span>
                 </div>
 
                 {/* Clean Solid Progress Bar */}
-                <div className="w-full bg-slate-100 rounded-full h-3 mb-4 overflow-hidden">
+                <div className="w-full bg-slate-100 dark:bg-slate-800/80 rounded-full h-3 mb-4 overflow-hidden">
                   <div
                     className="bg-blue-600 h-3 rounded-full transition-all duration-500"
                     style={{ width: `${Math.min(100, systemMetrics?.disk?.percent ?? 0)}%` }}
@@ -1195,67 +1197,67 @@ export default function AdminPage() {
                 </div>
 
                 <div className="space-y-2 text-xs">
-                  <div className="flex justify-between text-slate-500">
+                  <div className="flex justify-between text-slate-500 dark:text-slate-400">
                     <span>Used Storage:</span>
-                    <span className="font-bold text-slate-900">{systemMetrics?.disk?.usedGb || '0'} GB</span>
+                    <span className="font-bold text-slate-900 dark:text-slate-50">{systemMetrics?.disk?.usedGb || '0'} GB</span>
                   </div>
-                  <div className="flex justify-between text-slate-500">
+                  <div className="flex justify-between text-slate-500 dark:text-slate-400">
                     <span>Free Space Available:</span>
                     <span className="font-bold text-emerald-600">{systemMetrics?.disk?.freeGb || '0'} GB</span>
                   </div>
-                  <div className="flex justify-between text-slate-500">
+                  <div className="flex justify-between text-slate-500 dark:text-slate-400">
                     <span>Total Volume Capacity:</span>
-                    <span className="font-bold text-slate-900">{systemMetrics?.disk?.totalGb || '0'} GB</span>
+                    <span className="font-bold text-slate-900 dark:text-slate-50">{systemMetrics?.disk?.totalGb || '0'} GB</span>
                   </div>
-                  <div className="flex justify-between text-slate-500 pt-2 border-t border-slate-100">
+                  <div className="flex justify-between text-slate-500 dark:text-slate-400 pt-2 border-t border-slate-100 dark:border-slate-800/80">
                     <span>Docker Daemon Footprint:</span>
-                    <span className="font-bold text-blue-600">{systemMetrics?.docker?.imagesTotal || 0} Images</span>
+                    <span className="font-bold text-blue-600 dark:text-blue-400">{systemMetrics?.docker?.imagesTotal || 0} Images</span>
                   </div>
                 </div>
               </div>
 
               {/* Fleet Capacity Status */}
-              <div className="bg-white border border-slate-200/80 rounded-2xl p-6 shadow-xs">
-                <h3 className="text-sm font-extrabold text-[#0A0B0F] flex items-center space-x-2 mb-4">
+              <div className="bg-white dark:bg-[#11131A] border border-slate-200/80 dark:border-slate-800 rounded-2xl p-6 shadow-xs">
+                <h3 className="text-sm font-extrabold text-[#0A0B0F] dark:text-slate-50 flex items-center space-x-2 mb-4">
                   <Sliders size={16} className="text-emerald-600" />
                   <span>Platform Health Checks</span>
                 </h3>
                 
                 <div className="space-y-3">
-                  <div className="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-200/70">
+                  <div className="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/70">
                     <div className="flex items-center space-x-2.5">
                       <div className={`w-2.5 h-2.5 rounded-full ${health?.database?.status === 'healthy' ? 'bg-emerald-500' : 'bg-rose-500'}`} />
-                      <span className="text-xs font-bold text-slate-700">PostgreSQL DB</span>
+                      <span className="text-xs font-bold text-slate-700 dark:text-slate-200">PostgreSQL DB</span>
                     </div>
-                    <span className="text-[11px] font-mono font-semibold text-slate-500">{health?.database?.message || 'Nominal'}</span>
+                    <span className="text-[11px] font-mono font-semibold text-slate-500 dark:text-slate-400">{health?.database?.message || 'Nominal'}</span>
                   </div>
 
-                  <div className="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-200/70">
+                  <div className="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/70">
                     <div className="flex items-center space-x-2.5">
                       <div className={`w-2.5 h-2.5 rounded-full ${health?.redis?.status === 'healthy' ? 'bg-emerald-500' : 'bg-rose-500'}`} />
-                      <span className="text-xs font-bold text-slate-700">Redis In-Memory Cache</span>
+                      <span className="text-xs font-bold text-slate-700 dark:text-slate-200">Redis In-Memory Cache</span>
                     </div>
-                    <span className="text-[11px] font-mono font-semibold text-slate-500">{health?.redis?.message || 'Nominal'}</span>
+                    <span className="text-[11px] font-mono font-semibold text-slate-500 dark:text-slate-400">{health?.redis?.message || 'Nominal'}</span>
                   </div>
 
-                  <div className="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-200/70">
+                  <div className="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/70">
                     <div className="flex items-center space-x-2.5">
                       <div className={`w-2.5 h-2.5 rounded-full ${health?.docker?.status === 'healthy' ? 'bg-emerald-500' : 'bg-rose-500'}`} />
-                      <span className="text-xs font-bold text-slate-700">Docker Daemon</span>
+                      <span className="text-xs font-bold text-slate-700 dark:text-slate-200">Docker Daemon</span>
                     </div>
-                    <span className="text-[11px] font-mono font-semibold text-slate-500">v{systemMetrics?.docker?.serverVersion || '27.0'}</span>
+                    <span className="text-[11px] font-mono font-semibold text-slate-500 dark:text-slate-400">v{systemMetrics?.docker?.serverVersion || '27.0'}</span>
                   </div>
                 </div>
               </div>
 
               {/* Fast Operations Bar */}
-              <div className="bg-white border border-slate-200/80 rounded-2xl p-6 shadow-xs flex flex-col justify-between">
+              <div className="bg-white dark:bg-[#11131A] border border-slate-200/80 dark:border-slate-800 rounded-2xl p-6 shadow-xs flex flex-col justify-between">
                 <div>
-                  <h3 className="text-sm font-extrabold text-[#0A0B0F] flex items-center space-x-2 mb-1.5">
+                  <h3 className="text-sm font-extrabold text-[#0A0B0F] dark:text-slate-50 flex items-center space-x-2 mb-1.5">
                     <Zap size={16} className="text-amber-500" />
                     <span>Quick Fleet Operations</span>
                   </h3>
-                  <p className="text-[11px] text-slate-500 mb-4">
+                  <p className="text-[11px] text-slate-500 dark:text-slate-400 mb-4">
                     Instantly trigger cluster sanitation and cache purges without SSH.
                   </p>
                 </div>
@@ -1264,7 +1266,7 @@ export default function AdminPage() {
                   <button
                     onClick={handleStartAllServers}
                     disabled={actionLoading === 'start-all'}
-                    className="flex items-center justify-center space-x-2 py-2.5 px-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-bold border border-emerald-200 transition-all disabled:opacity-50 cursor-pointer"
+                    className="flex items-center justify-center space-x-2 py-2.5 px-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 hover:bg-emerald-100 text-emerald-800 text-xs font-bold border border-emerald-200 dark:border-emerald-800/70 transition-all disabled:opacity-50 cursor-pointer"
                   >
                     {actionLoading === 'start-all' ? <Loader2 size={14} className="animate-spin text-emerald-600" /> : <Play size={14} className="text-emerald-600" />}
                     <span>Start All Eligible Servers</span>
@@ -1272,16 +1274,16 @@ export default function AdminPage() {
 
                   <button
                     onClick={() => setIsEmailModalOpen(true)}
-                    className="flex items-center justify-center space-x-2 py-2.5 px-3 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-bold border border-blue-200 transition-all cursor-pointer"
+                    className="flex items-center justify-center space-x-2 py-2.5 px-3 rounded-xl bg-blue-50 dark:bg-blue-950/50 hover:bg-blue-100 text-blue-700 dark:text-blue-400 text-xs font-bold border border-blue-200 dark:border-blue-800/70 transition-all cursor-pointer"
                   >
-                    <Mail size={14} className="text-blue-600" />
+                    <Mail size={14} className="text-blue-600 dark:text-blue-400" />
                     <span>Send User / Fleet Email</span>
                   </button>
 
                   <button
                     onClick={handleSendTrustpilotCampaign}
                     disabled={actionLoading === 'trustpilot-campaign'}
-                    className="flex items-center justify-center space-x-2 py-2.5 px-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-bold border border-emerald-200 transition-all disabled:opacity-50 cursor-pointer"
+                    className="flex items-center justify-center space-x-2 py-2.5 px-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 hover:bg-emerald-100 text-emerald-800 text-xs font-bold border border-emerald-200 dark:border-emerald-800/70 transition-all disabled:opacity-50 cursor-pointer"
                   >
                     {actionLoading === 'trustpilot-campaign' ? (
                       <Loader2 size={14} className="animate-spin text-emerald-600" />
@@ -1294,7 +1296,7 @@ export default function AdminPage() {
                   <button
                     onClick={handlePruneSystem}
                     disabled={actionLoading === 'prune'}
-                    className="flex items-center justify-center space-x-2 py-2.5 px-3 rounded-xl bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-bold border border-slate-200 transition-all disabled:opacity-50"
+                    className="flex items-center justify-center space-x-2 py-2.5 px-3 rounded-xl bg-slate-50 dark:bg-slate-900/60 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-bold border border-slate-200 dark:border-slate-800 transition-all disabled:opacity-50"
                   >
                     {actionLoading === 'prune' ? <Loader2 size={14} className="animate-spin text-rose-500" /> : <Trash2 size={14} className="text-rose-500" />}
                     <span>Run Docker System Prune</span>
@@ -1303,7 +1305,7 @@ export default function AdminPage() {
                   <button
                     onClick={handleFlushRedis}
                     disabled={actionLoading === 'flush-redis'}
-                    className="flex items-center justify-center space-x-2 py-2.5 px-3 rounded-xl bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-bold border border-slate-200 transition-all disabled:opacity-50"
+                    className="flex items-center justify-center space-x-2 py-2.5 px-3 rounded-xl bg-slate-50 dark:bg-slate-900/60 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-bold border border-slate-200 dark:border-slate-800 transition-all disabled:opacity-50"
                   >
                     {actionLoading === 'flush-redis' ? <Loader2 size={14} className="animate-spin text-amber-500" /> : <RotateCw size={14} className="text-amber-500" />}
                     <span>Flush Redis Cache</span>
@@ -1312,7 +1314,7 @@ export default function AdminPage() {
                   <button
                     onClick={handleClearSessions}
                     disabled={actionLoading === 'clear-sessions'}
-                    className="flex items-center justify-center space-x-2 py-2.5 px-3 rounded-xl bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-bold border border-slate-200 transition-all disabled:opacity-50"
+                    className="flex items-center justify-center space-x-2 py-2.5 px-3 rounded-xl bg-slate-50 dark:bg-slate-900/60 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-bold border border-slate-200 dark:border-slate-800 transition-all disabled:opacity-50"
                   >
                     {actionLoading === 'clear-sessions' ? <Loader2 size={14} className="animate-spin text-blue-500" /> : <ShieldAlert size={14} className="text-blue-500" />}
                     <span>Purge Expired Sessions</span>
@@ -1345,7 +1347,7 @@ export default function AdminPage() {
           <div className="space-y-6">
             
             {/* Filter Bar */}
-            <div className="flex flex-col sm:flex-row items-center justify-between gap-4 bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs">
+            <div className="flex flex-col sm:flex-row items-center justify-between gap-4 bg-white dark:bg-[#11131A] p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs">
               
               {/* Search */}
               <div className="relative w-full sm:w-80">
@@ -1355,7 +1357,7 @@ export default function AdminPage() {
                   placeholder="Filter by project or owner email..."
                   value={projectSearch}
                   onChange={(e) => setProjectSearch(e.target.value)}
-                  className="w-full pl-10 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-500 focus:bg-white transition-all"
+                  className="w-full pl-10 pr-4 py-2 bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 rounded-xl text-xs font-medium text-slate-900 dark:text-slate-50 placeholder-slate-400 focus:outline-none focus:border-blue-500 focus:bg-white transition-all"
                 />
               </div>
 
@@ -1364,7 +1366,7 @@ export default function AdminPage() {
                 <select
                   value={projectStatusFilter}
                   onChange={(e) => setProjectStatusFilter(e.target.value)}
-                  className="px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-700 focus:outline-none focus:border-blue-500"
+                  className="px-3 py-2 bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 rounded-xl text-xs font-bold text-slate-700 dark:text-slate-200 focus:outline-none focus:border-blue-500"
                 >
                   <option value="all">All Statuses</option>
                   <option value="running">Running</option>
@@ -1375,7 +1377,7 @@ export default function AdminPage() {
                 <select
                   value={projectTierFilter}
                   onChange={(e) => setProjectTierFilter(e.target.value)}
-                  className="px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-700 focus:outline-none focus:border-blue-500"
+                  className="px-3 py-2 bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 rounded-xl text-xs font-bold text-slate-700 dark:text-slate-200 focus:outline-none focus:border-blue-500"
                 >
                   <option value="all">All Tiers</option>
                   <option value="free">Free Tier</option>
@@ -1398,10 +1400,10 @@ export default function AdminPage() {
             </div>
 
             {/* Fleet Projects Table */}
-            <div className="bg-white border border-slate-200/80 rounded-2xl shadow-xs overflow-hidden">
+            <div className="bg-white dark:bg-[#11131A] border border-slate-200/80 dark:border-slate-800 rounded-2xl shadow-xs overflow-hidden">
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
-                  <thead className="bg-slate-50/80 text-slate-500 font-bold uppercase tracking-wider border-b border-slate-200">
+                  <thead className="bg-slate-50/80 dark:bg-slate-900/60 text-slate-500 dark:text-slate-400 font-bold uppercase tracking-wider border-b border-slate-200 dark:border-slate-800">
                     <tr>
                       <th className="px-5 py-3.5">Container / App</th>
                       <th className="px-5 py-3.5">Owner</th>
@@ -1411,7 +1413,7 @@ export default function AdminPage() {
                       <th className="px-5 py-3.5 text-right">Actions</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100">
+                  <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                     {filteredProjects.length === 0 ? (
                       <tr>
                         <td colSpan={6} className="px-5 py-12 text-center text-slate-400 font-semibold">
@@ -1428,11 +1430,11 @@ export default function AdminPage() {
                           <tr key={p.id} className="hover:bg-slate-50/70 transition-colors">
                             <td className="px-5 py-4">
                               <div className="flex items-center space-x-3">
-                                <div className="w-8 h-8 rounded-lg bg-blue-50 border border-blue-100 flex items-center justify-center font-mono font-bold text-blue-600 text-xs">
+                                <div className="w-8 h-8 rounded-lg bg-blue-50 dark:bg-blue-950/50 border border-blue-100 dark:border-blue-900/60 flex items-center justify-center font-mono font-bold text-blue-600 dark:text-blue-400 text-xs">
                                   {p.framework?.slice(0, 2).toUpperCase() || 'CH'}
                                 </div>
                                 <div>
-                                  <div className="font-bold text-[#0A0B0F] flex items-center space-x-1.5">
+                                  <div className="font-bold text-[#0A0B0F] dark:text-slate-50 flex items-center space-x-1.5">
                                     <Link href={`/dashboard/project/${p.id}`} className="hover:text-blue-600 transition-colors">
                                       {p.name}
                                     </Link>
@@ -1441,7 +1443,7 @@ export default function AdminPage() {
                                       target="_blank"
                                       rel="noopener noreferrer"
                                       title={`Open https://${liveDomain}`}
-                                      className="text-blue-600 hover:text-blue-500"
+                                      className="text-blue-600 dark:text-blue-400 hover:text-blue-500"
                                     >
                                       <ExternalLink size={12} />
                                     </a>
@@ -1457,7 +1459,7 @@ export default function AdminPage() {
                               <div className="flex items-center space-x-2">
                                 <UserAvatar user={p.user} size="xs" />
                                 <div>
-                                  <div className="font-semibold text-slate-800">{p.user?.username || 'Unknown'}</div>
+                                  <div className="font-semibold text-slate-800 dark:text-slate-100">{p.user?.username || 'Unknown'}</div>
                                   <div className="text-[10px] text-slate-400">{p.user?.email}</div>
                                 </div>
                               </div>
@@ -1486,7 +1488,7 @@ export default function AdminPage() {
                                 value={currentTier}
                                 onChange={(e) => handleUpdateProjectTier(p.id, e.target.value)}
                                 disabled={actionLoading === `tier-${p.id}`}
-                                className="px-2.5 py-1 bg-slate-50 border border-slate-200 rounded-lg font-bold text-[10px] uppercase text-blue-600 focus:outline-none focus:border-blue-500 disabled:opacity-50"
+                                className="px-2.5 py-1 bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 rounded-lg font-bold text-[10px] uppercase text-blue-600 dark:text-blue-400 focus:outline-none focus:border-blue-500 disabled:opacity-50"
                               >
                                 <option value="free">Free (0.5 CPU / 128MB)</option>
                                 <option value="basic">Starter (1 CPU / 256MB)</option>
@@ -1495,7 +1497,7 @@ export default function AdminPage() {
                               </select>
                             </td>
 
-                            <td className="px-5 py-4 font-mono text-[11px] text-slate-600">
+                            <td className="px-5 py-4 font-mono text-[11px] text-slate-600 dark:text-slate-300">
                               Port {p.port || 'Auto'}
                             </td>
 
@@ -1517,7 +1519,7 @@ export default function AdminPage() {
                                 <Link
                                   href={`/dashboard/project/${p.id}`}
                                   title="Manage in Dashboard Console"
-                                  className="p-1.5 rounded-lg bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-600 border border-slate-200 transition-all"
+                                  className="p-1.5 rounded-lg bg-slate-50 dark:bg-slate-900/60 hover:bg-blue-50 text-slate-700 dark:text-slate-200 hover:text-blue-600 border border-slate-200 dark:border-slate-800 transition-all"
                                 >
                                   <Sliders size={14} />
                                 </Link>
@@ -1528,7 +1530,7 @@ export default function AdminPage() {
                                     onClick={() => handleStartProject(p.id, p.name)}
                                     disabled={actionLoading === `start-${p.id}`}
                                     title="Start Container"
-                                    className="p-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-600 border border-emerald-200 transition-all disabled:opacity-50"
+                                    className="p-1.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/50 hover:bg-emerald-100 text-emerald-600 border border-emerald-200 dark:border-emerald-800/70 transition-all disabled:opacity-50"
                                   >
                                     {actionLoading === `start-${p.id}` ? (
                                       <Loader2 size={14} className="animate-spin" />
@@ -1544,7 +1546,7 @@ export default function AdminPage() {
                                     onClick={() => handleRestartProject(p.id, p.name)}
                                     disabled={actionLoading === `restart-${p.id}`}
                                     title="Restart Container"
-                                    className="p-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-600 border border-blue-200 transition-all disabled:opacity-50"
+                                    className="p-1.5 rounded-lg bg-blue-50 dark:bg-blue-950/50 hover:bg-blue-100 text-blue-600 dark:text-blue-400 border border-blue-200 dark:border-blue-800/70 transition-all disabled:opacity-50"
                                   >
                                     {actionLoading === `restart-${p.id}` ? (
                                       <Loader2 size={14} className="animate-spin" />
@@ -1558,7 +1560,7 @@ export default function AdminPage() {
                                 <button
                                   onClick={() => handleOpenLogs(p)}
                                   title="View Container Logs"
-                                  className="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition-all"
+                                  className="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/80 hover:bg-slate-200 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-800 transition-all"
                                 >
                                   <Terminal size={14} />
                                 </button>
@@ -1569,7 +1571,7 @@ export default function AdminPage() {
                                     onClick={() => handleKillProject(p.id, p.name)}
                                     disabled={actionLoading === `kill-${p.id}`}
                                     title="Stop / Kill Container"
-                                    className="p-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-600 border border-amber-200 transition-all disabled:opacity-50"
+                                    className="p-1.5 rounded-lg bg-amber-50 dark:bg-amber-950/50 hover:bg-amber-100 text-amber-600 border border-amber-200 dark:border-amber-800/70 transition-all disabled:opacity-50"
                                   >
                                     {actionLoading === `kill-${p.id}` ? (
                                       <Loader2 size={14} className="animate-spin" />
@@ -1584,7 +1586,7 @@ export default function AdminPage() {
                                   onClick={() => handleDeleteProject(p.id, p.name)}
                                   disabled={actionLoading === `delete-proj-${p.id}`}
                                   title="Permanently Delete Project"
-                                  className="p-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 transition-all disabled:opacity-50"
+                                  className="p-1.5 rounded-lg bg-rose-50 dark:bg-rose-950/50 hover:bg-rose-100 text-rose-600 border border-rose-200 dark:border-rose-800/70 transition-all disabled:opacity-50"
                                 >
                                   {actionLoading === `delete-proj-${p.id}` ? (
                                     <Loader2 size={14} className="animate-spin" />
@@ -1616,48 +1618,48 @@ export default function AdminPage() {
             {/* Revenue Analytics Cards */}
             <div className="grid grid-cols-2 lg:grid-cols-5 gap-4">
               
-              <div className="bg-white border border-slate-200/80 rounded-2xl p-4 shadow-xs">
+              <div className="bg-white dark:bg-[#11131A] border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 shadow-xs">
                 <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">Gross Collections</div>
                 <div className="text-2xl font-black text-emerald-600">
                   ₹{(revenueData?.summary?.totalRevenueInr || 0).toLocaleString()}
                 </div>
-                <div className="text-[10px] text-slate-500 mt-1">
+                <div className="text-[10px] text-slate-500 dark:text-slate-400 mt-1">
                   {(revenueData?.summary?.totalRevenueCredits || 0).toLocaleString()} platform credits
                 </div>
               </div>
 
-              <div className="bg-white border border-slate-200/80 rounded-2xl p-4 shadow-xs">
+              <div className="bg-white dark:bg-[#11131A] border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 shadow-xs">
                 <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">Estimated MRR</div>
-                <div className="text-2xl font-black text-blue-600">
+                <div className="text-2xl font-black text-blue-600 dark:text-blue-400">
                   ₹{(revenueData?.summary?.estimatedMrr || 0).toLocaleString()}
                 </div>
-                <div className="text-[10px] text-slate-500 mt-1">Monthly run-rate</div>
+                <div className="text-[10px] text-slate-500 dark:text-slate-400 mt-1">Monthly run-rate</div>
               </div>
 
-              <div className="bg-white border border-slate-200/80 rounded-2xl p-4 shadow-xs">
+              <div className="bg-white dark:bg-[#11131A] border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 shadow-xs">
                 <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">ARPU (Per User)</div>
                 <div className="text-2xl font-black text-purple-600">
                   ₹{(revenueData?.summary?.arpu || 0).toLocaleString()}
                 </div>
-                <div className="text-[10px] text-slate-500 mt-1">Average revenue / user</div>
+                <div className="text-[10px] text-slate-500 dark:text-slate-400 mt-1">Average revenue / user</div>
               </div>
 
-              <div className="bg-white border border-slate-200/80 rounded-2xl p-4 shadow-xs">
+              <div className="bg-white dark:bg-[#11131A] border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 shadow-xs">
                 <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">Paid Conversion</div>
                 <div className="text-2xl font-black text-indigo-600">
                   {revenueData?.summary?.conversionRate ?? 0}%
                 </div>
-                <div className="text-[10px] text-slate-500 mt-1">
+                <div className="text-[10px] text-slate-500 dark:text-slate-400 mt-1">
                   {revenueData?.summary?.paidUsers || 0} of {revenueData?.summary?.totalUsers || 1} users
                 </div>
               </div>
 
-              <div className="bg-white border border-slate-200/80 rounded-2xl p-4 shadow-xs">
+              <div className="bg-white dark:bg-[#11131A] border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 shadow-xs">
                 <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">Total Wallet Float</div>
                 <div className="text-2xl font-black text-amber-600">
                   ₹{(revenueData?.summary?.totalWalletFloatInr || 0).toLocaleString()}
                 </div>
-                <div className="text-[10px] text-slate-500 mt-1">
+                <div className="text-[10px] text-slate-500 dark:text-slate-400 mt-1">
                   {(revenueData?.summary?.totalWalletFloatCredits || 0).toLocaleString()} credits held
                 </div>
               </div>
@@ -1667,14 +1669,14 @@ export default function AdminPage() {
             {/* 30-Day Revenue Trend Chart (Flat Clean Fill - No Gradient) */}
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
               
-              <div className="lg:col-span-2 bg-white border border-slate-200/80 rounded-2xl p-6 shadow-xs">
+              <div className="lg:col-span-2 bg-white dark:bg-[#11131A] border border-slate-200/80 dark:border-slate-800 rounded-2xl p-6 shadow-xs">
                 <div className="flex items-center justify-between mb-4">
                   <div>
-                    <h3 className="text-sm font-extrabold text-[#0A0B0F] flex items-center space-x-2">
+                    <h3 className="text-sm font-extrabold text-[#0A0B0F] dark:text-slate-50 flex items-center space-x-2">
                       <TrendingUp size={16} className="text-emerald-600" />
                       <span>30-Day Revenue Trajectory (₹ INR)</span>
                     </h3>
-                    <p className="text-[11px] text-slate-500 mt-0.5">Aggregated daily purchase and subscription volume</p>
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Aggregated daily purchase and subscription volume</p>
                   </div>
                 </div>
 
@@ -1704,8 +1706,8 @@ export default function AdminPage() {
               </div>
 
               {/* Tier Distribution Breakdown */}
-              <div className="bg-white border border-slate-200/80 rounded-2xl p-6 shadow-xs">
-                <h3 className="text-sm font-extrabold text-[#0A0B0F] flex items-center space-x-2 mb-4">
+              <div className="bg-white dark:bg-[#11131A] border border-slate-200/80 dark:border-slate-800 rounded-2xl p-6 shadow-xs">
+                <h3 className="text-sm font-extrabold text-[#0A0B0F] dark:text-slate-50 flex items-center space-x-2 mb-4">
                   <Layers size={16} className="text-purple-600" />
                   <span>Tier Distribution</span>
                 </h3>
@@ -1719,14 +1721,14 @@ export default function AdminPage() {
                   ].map((t) => {
                     const data = revenueData?.tierBreakdown?.[t.key] || { users: 0, projects: 0, revenueInr: 0 };
                     return (
-                      <div key={t.key} className="p-3 bg-slate-50 border border-slate-200/70 rounded-xl">
+                      <div key={t.key} className="p-3 bg-slate-50 dark:bg-slate-900/60 border border-slate-200/70 rounded-xl">
                         <div className="flex items-center justify-between text-xs font-bold mb-1">
-                          <span className="font-extrabold text-[#0A0B0F]">{t.label}</span>
-                          <span className="text-slate-500 font-semibold">{t.price}</span>
+                          <span className="font-extrabold text-[#0A0B0F] dark:text-slate-50">{t.label}</span>
+                          <span className="text-slate-500 dark:text-slate-400 font-semibold">{t.price}</span>
                         </div>
-                        <div className="flex items-center justify-between text-[11px] text-slate-500">
+                        <div className="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
                           <span>{data.users} users • {data.projects} projects</span>
-                          <span className="font-bold text-slate-800">₹{data.revenueInr.toLocaleString()}</span>
+                          <span className="font-bold text-slate-800 dark:text-slate-100">₹{data.revenueInr.toLocaleString()}</span>
                         </div>
                       </div>
                     );
@@ -1737,16 +1739,16 @@ export default function AdminPage() {
             </div>
 
             {/* Transactions Ledger */}
-            <div className="bg-white border border-slate-200/80 rounded-2xl shadow-xs overflow-hidden">
+            <div className="bg-white dark:bg-[#11131A] border border-slate-200/80 dark:border-slate-800 rounded-2xl shadow-xs overflow-hidden">
               
               {/* Ledger Header & Search */}
-              <div className="p-4 bg-slate-50/80 border-b border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4">
+              <div className="p-4 bg-slate-50/80 dark:bg-slate-900/60 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4">
                 <div>
-                  <h3 className="text-sm font-extrabold text-[#0A0B0F] flex items-center space-x-2">
-                    <CreditCard size={16} className="text-blue-600" />
+                  <h3 className="text-sm font-extrabold text-[#0A0B0F] dark:text-slate-50 flex items-center space-x-2">
+                    <CreditCard size={16} className="text-blue-600 dark:text-blue-400" />
                     <span>Transactions Ledger</span>
                   </h3>
-                  <p className="text-[11px] text-slate-500">Search customer orders, credits, and Razorpay payment records</p>
+                  <p className="text-[11px] text-slate-500 dark:text-slate-400">Search customer orders, credits, and Razorpay payment records</p>
                 </div>
 
                 <div className="flex items-center space-x-3 w-full sm:w-auto">
@@ -1758,14 +1760,14 @@ export default function AdminPage() {
                       value={txSearch}
                       onChange={(e) => setTxSearch(e.target.value)}
                       onKeyDown={(e) => e.key === 'Enter' && fetchTransactions(1)}
-                      className="w-full pl-9 pr-3 py-1.5 bg-white border border-slate-200 rounded-xl text-xs text-slate-900 focus:outline-none focus:border-blue-500"
+                      className="w-full pl-9 pr-3 py-1.5 bg-white dark:bg-[#11131A] border border-slate-200 dark:border-slate-800 rounded-xl text-xs text-slate-900 dark:text-slate-50 focus:outline-none focus:border-blue-500"
                     />
                   </div>
 
                   <select
                     value={txTypeFilter}
                     onChange={(e) => setTxTypeFilter(e.target.value)}
-                    className="px-3 py-1.5 bg-white border border-slate-200 rounded-xl text-xs font-semibold text-slate-700 focus:outline-none focus:border-blue-500"
+                    className="px-3 py-1.5 bg-white dark:bg-[#11131A] border border-slate-200 dark:border-slate-800 rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-200 focus:outline-none focus:border-blue-500"
                   >
                     <option value="">All Types</option>
                     <option value="purchase">Purchase</option>
@@ -1780,7 +1782,7 @@ export default function AdminPage() {
               {/* Table */}
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
-                  <thead className="bg-slate-50 text-slate-500 font-bold uppercase tracking-wider border-b border-slate-200">
+                  <thead className="bg-slate-50 dark:bg-slate-900/60 text-slate-500 dark:text-slate-400 font-bold uppercase tracking-wider border-b border-slate-200 dark:border-slate-800">
                     <tr>
                       <th className="px-5 py-3">Customer</th>
                       <th className="px-5 py-3">Type</th>
@@ -1789,11 +1791,11 @@ export default function AdminPage() {
                       <th className="px-5 py-3">Date</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100">
+                  <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                     {txLoading ? (
                       <tr>
                         <td colSpan={5} className="px-5 py-8 text-center text-slate-400 font-bold">
-                          <Loader2 size={18} className="animate-spin inline mr-2 text-blue-600" />
+                          <Loader2 size={18} className="animate-spin inline mr-2 text-blue-600 dark:text-blue-400" />
                           Loading ledger...
                         </td>
                       </tr>
@@ -1806,7 +1808,7 @@ export default function AdminPage() {
                     ) : (
                       transactions.map((tx) => (
                         <tr key={tx.id} className="hover:bg-slate-50/70 transition-colors">
-                          <td className="px-5 py-3 font-semibold text-slate-800">
+                          <td className="px-5 py-3 font-semibold text-slate-800 dark:text-slate-100">
                             <div>{tx.wallet?.user?.username || 'Unknown'}</div>
                             <div className="text-[10px] text-slate-400">{tx.wallet?.user?.email || 'N/A'}</div>
                           </td>
@@ -1823,13 +1825,13 @@ export default function AdminPage() {
                               {tx.type}
                             </span>
                           </td>
-                          <td className="px-5 py-3 font-mono font-bold text-slate-900">
+                          <td className="px-5 py-3 font-mono font-bold text-slate-900 dark:text-slate-50">
                             {tx.amount > 0 ? `+${tx.amount}` : tx.amount} credits
                           </td>
-                          <td className="px-5 py-3 font-mono text-[10px] text-slate-500">
+                          <td className="px-5 py-3 font-mono text-[10px] text-slate-500 dark:text-slate-400">
                             {tx.razorpayPaymentId || tx.razorpayOrderId || tx.description || 'System auto'}
                           </td>
-                          <td className="px-5 py-3 text-slate-500 text-[11px]">
+                          <td className="px-5 py-3 text-slate-500 dark:text-slate-400 text-[11px]">
                             {new Date(tx.createdAt).toLocaleString()}
                           </td>
                         </tr>
@@ -1840,20 +1842,20 @@ export default function AdminPage() {
               </div>
 
               {/* Pagination */}
-              <div className="p-3 bg-slate-50/80 border-t border-slate-200 flex items-center justify-between text-xs text-slate-500">
+              <div className="p-3 bg-slate-50/80 dark:bg-slate-900/60 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
                 <span>Page {txPage} of {txTotalPages}</span>
                 <div className="flex items-center space-x-2">
                   <button
                     disabled={txPage <= 1 || txLoading}
                     onClick={() => fetchTransactions(txPage - 1)}
-                    className="p-1 rounded-lg bg-white border border-slate-200 hover:bg-slate-50 disabled:opacity-40"
+                    className="p-1 rounded-lg bg-white dark:bg-[#11131A] border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/70 disabled:opacity-40"
                   >
                     <ChevronLeft size={16} />
                   </button>
                   <button
                     disabled={txPage >= txTotalPages || txLoading}
                     onClick={() => fetchTransactions(txPage + 1)}
-                    className="p-1 rounded-lg bg-white border border-slate-200 hover:bg-slate-50 disabled:opacity-40"
+                    className="p-1 rounded-lg bg-white dark:bg-[#11131A] border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/70 disabled:opacity-40"
                   >
                     <ChevronRight size={16} />
                   </button>
@@ -1872,7 +1874,7 @@ export default function AdminPage() {
           <div className="space-y-6">
             
             {/* Filter & Action Bar */}
-            <div className="flex flex-col sm:flex-row items-center justify-between gap-4 bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs">
+            <div className="flex flex-col sm:flex-row items-center justify-between gap-4 bg-white dark:bg-[#11131A] p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs">
               
               <div className="relative w-full sm:w-80">
                 <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
@@ -1881,7 +1883,7 @@ export default function AdminPage() {
                   placeholder="Search by email or username..."
                   value={userSearch}
                   onChange={(e) => setUserSearch(e.target.value)}
-                  className="w-full pl-10 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-500 focus:bg-white transition-all"
+                  className="w-full pl-10 pr-4 py-2 bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 rounded-xl text-xs font-medium text-slate-900 dark:text-slate-50 placeholder-slate-400 focus:outline-none focus:border-blue-500 focus:bg-white transition-all"
                 />
               </div>
 
@@ -1889,7 +1891,7 @@ export default function AdminPage() {
                 <select
                   value={userRoleFilter}
                   onChange={(e) => setUserRoleFilter(e.target.value)}
-                  className="px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-700 focus:outline-none focus:border-blue-500"
+                  className="px-3 py-2 bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 rounded-xl text-xs font-bold text-slate-700 dark:text-slate-200 focus:outline-none focus:border-blue-500"
                 >
                   <option value="all">All Roles</option>
                   <option value="USER">User</option>
@@ -1899,7 +1901,7 @@ export default function AdminPage() {
                 <select
                   value={userTierFilter}
                   onChange={(e) => setUserTierFilter(e.target.value)}
-                  className="px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-700 focus:outline-none focus:border-blue-500"
+                  className="px-3 py-2 bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 rounded-xl text-xs font-bold text-slate-700 dark:text-slate-200 focus:outline-none focus:border-blue-500"
                 >
                   <option value="all">All Tiers</option>
                   <option value="free">Free</option>
@@ -1950,10 +1952,10 @@ export default function AdminPage() {
             </div>
 
             {/* Users Directory Table */}
-            <div className="bg-white border border-slate-200/80 rounded-2xl shadow-xs overflow-hidden">
+            <div className="bg-white dark:bg-[#11131A] border border-slate-200/80 dark:border-slate-800 rounded-2xl shadow-xs overflow-hidden">
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
-                  <thead className="bg-slate-50/80 text-slate-500 font-bold uppercase tracking-wider border-b border-slate-200">
+                  <thead className="bg-slate-50/80 dark:bg-slate-900/60 text-slate-500 dark:text-slate-400 font-bold uppercase tracking-wider border-b border-slate-200 dark:border-slate-800">
                     <tr>
                       <th className="px-5 py-3.5">User Profile</th>
                       <th className="px-5 py-3.5">Role</th>
@@ -1963,7 +1965,7 @@ export default function AdminPage() {
                       <th className="px-5 py-3.5 text-right">Actions</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100">
+                  <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                     {filteredUsers.length === 0 ? (
                       <tr>
                         <td colSpan={6} className="px-5 py-12 text-center text-slate-400 font-semibold">
@@ -1979,29 +1981,29 @@ export default function AdminPage() {
                               <div className="flex items-center space-x-3">
                                 <UserAvatar user={u} size="sm" />
                                 <div>
-                                  <div className="font-bold text-[#0A0B0F] flex flex-wrap items-center gap-1.5">
+                                  <div className="font-bold text-[#0A0B0F] dark:text-slate-50 flex flex-wrap items-center gap-1.5">
                                     <span>{u.username}</span>
                                     {u.emailVerified && (
-                                      <CheckCircle2 size={12} className="text-blue-600" />
+                                      <CheckCircle2 size={12} className="text-blue-600 dark:text-blue-400" />
                                     )}
                                     {u.riskFlags?.includes('disposable-email') && (
-                                      <span className="px-1.5 py-0.5 rounded bg-rose-50 text-rose-700 border border-rose-200 text-[9px] font-extrabold uppercase tracking-wider">
+                                      <span className="px-1.5 py-0.5 rounded bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-400 border border-rose-200 dark:border-rose-800/70 text-[9px] font-extrabold uppercase tracking-wider">
                                         Temp Email
                                       </span>
                                     )}
                                     {u.riskFlags?.includes('bot-username') && (
-                                      <span className="px-1.5 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200 text-[9px] font-extrabold uppercase tracking-wider">
+                                      <span className="px-1.5 py-0.5 rounded bg-amber-50 dark:bg-amber-950/50 text-amber-800 border border-amber-200 dark:border-amber-800/70 text-[9px] font-extrabold uppercase tracking-wider">
                                         Bot Pattern
                                       </span>
                                     )}
                                   </div>
                                   <div className="text-[10px] text-slate-400">{u.email}</div>
                                   {u.referralCode && (
-                                    <div className="text-[10px] font-mono text-slate-500 flex items-center gap-1 mt-0.5">
+                                    <div className="text-[10px] font-mono text-slate-500 dark:text-slate-400 flex items-center gap-1 mt-0.5">
                                       <span className="text-slate-400">Ref:</span>
-                                      <span className="font-bold text-[#0052FF]">{u.referralCode}</span>
+                                      <span className="font-bold text-[#0052FF] dark:text-blue-400">{u.referralCode}</span>
                                       {(u._count?.referralsMade ?? 0) > 0 && (
-                                        <span className="bg-emerald-50 text-emerald-700 px-1 rounded font-sans font-bold text-[9px]">
+                                        <span className="bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-400 px-1 rounded font-sans font-bold text-[9px]">
                                           {u._count?.referralsMade} invited
                                         </span>
                                       )}
@@ -2039,7 +2041,7 @@ export default function AdminPage() {
                                     setTierModalUser(u);
                                     setSelectedUserTier(u.tier || 'free');
                                   }}
-                                  className="text-[10px] text-blue-600 hover:text-blue-500 underline font-semibold"
+                                  className="text-[10px] text-blue-600 dark:text-blue-400 hover:text-blue-500 underline font-semibold"
                                 >
                                   Change
                                 </button>
@@ -2048,12 +2050,12 @@ export default function AdminPage() {
 
                             <td className="px-5 py-4">
                               <div className="flex items-center space-x-2">
-                                <span className="font-semibold text-slate-800">
+                                <span className="font-semibold text-slate-800 dark:text-slate-100">
                                   {u._count?.projects || 0} / {u.serverLimit}
                                 </span>
                                 <button
                                   onClick={() => handleUpdateLimit(u.id, u.serverLimit)}
-                                  className="p-1 rounded hover:bg-slate-100 text-slate-400 hover:text-slate-700"
+                                  className="p-1 rounded hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
                                   title="Edit quota"
                                 >
                                   <Settings size={12} />
@@ -2063,7 +2065,7 @@ export default function AdminPage() {
 
                             <td className="px-5 py-4">
                               <div className="flex items-center space-x-2">
-                                <span className="font-mono font-bold text-slate-900">
+                                <span className="font-mono font-bold text-slate-900 dark:text-slate-50">
                                   {u.wallet?.balance ?? 0} cr
                                 </span>
                                 <button
@@ -2071,7 +2073,7 @@ export default function AdminPage() {
                                     setCreditModalUser(u);
                                     setCreditAmount(100);
                                   }}
-                                  className="px-2 py-0.5 rounded-lg bg-emerald-50 text-emerald-700 hover:bg-emerald-100 text-[10px] font-bold border border-emerald-200"
+                                  className="px-2 py-0.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-400 hover:bg-emerald-100 text-[10px] font-bold border border-emerald-200 dark:border-emerald-800/70"
                                 >
                                   + Credits
                                 </button>
@@ -2086,7 +2088,7 @@ export default function AdminPage() {
                                     setEmailRecipient(u.email);
                                     setIsEmailModalOpen(true);
                                   }}
-                                  className="p-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-600 border border-blue-200 transition-all cursor-pointer"
+                                  className="p-1.5 rounded-lg bg-blue-50 dark:bg-blue-950/50 hover:bg-blue-100 text-blue-600 dark:text-blue-400 border border-blue-200 dark:border-blue-800/70 transition-all cursor-pointer"
                                   title={`Email ${u.email}`}
                                 >
                                   <Mail size={14} />
@@ -2094,7 +2096,7 @@ export default function AdminPage() {
                                 <button
                                   onClick={() => handleDeleteUser(u.id, u.email)}
                                   disabled={actionLoading === `delete-user-${u.id}`}
-                                  className="p-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 transition-all disabled:opacity-50"
+                                  className="p-1.5 rounded-lg bg-rose-50 dark:bg-rose-950/50 hover:bg-rose-100 text-rose-600 border border-rose-200 dark:border-rose-800/70 transition-all disabled:opacity-50"
                                   title="Delete user"
                                 >
                                   {actionLoading === `delete-user-${u.id}` ? (
@@ -2126,38 +2128,38 @@ export default function AdminPage() {
             {/* Host Node Specs */}
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
               
-              <div className="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-xs">
+              <div className="bg-white dark:bg-[#11131A] border border-slate-200/80 dark:border-slate-800 rounded-2xl p-5 shadow-xs">
                 <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Node Architecture</span>
-                <div className="text-lg font-black text-[#0A0B0F] mt-1">
+                <div className="text-lg font-black text-[#0A0B0F] dark:text-slate-50 mt-1">
                   {systemMetrics?.host?.arch?.toUpperCase() || 'X64'}
                 </div>
-                <div className="text-[11px] text-slate-500 mt-0.5">
+                <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
                   {systemMetrics?.host?.platform} • {systemMetrics?.host?.release}
                 </div>
               </div>
 
-              <div className="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-xs">
+              <div className="bg-white dark:bg-[#11131A] border border-slate-200/80 dark:border-slate-800 rounded-2xl p-5 shadow-xs">
                 <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Server Hostname</span>
-                <div className="text-lg font-black text-[#0A0B0F] mt-1 truncate">
+                <div className="text-lg font-black text-[#0A0B0F] dark:text-slate-50 mt-1 truncate">
                   {systemMetrics?.host?.hostname || 'codehost-vps'}
                 </div>
-                <div className="text-[11px] text-slate-500 mt-0.5">Node.js {systemMetrics?.host?.nodeVersion || 'v20'}</div>
+                <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Node.js {systemMetrics?.host?.nodeVersion || 'v20'}</div>
               </div>
 
-              <div className="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-xs">
+              <div className="bg-white dark:bg-[#11131A] border border-slate-200/80 dark:border-slate-800 rounded-2xl p-5 shadow-xs">
                 <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">System Uptime</span>
                 <div className="text-lg font-black text-emerald-600 mt-1">
                   {formatUptime(systemMetrics?.host?.uptimeSeconds || 0)}
                 </div>
-                <div className="text-[11px] text-slate-500 mt-0.5">Continuous host uptime</div>
+                <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Continuous host uptime</div>
               </div>
 
-              <div className="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-xs">
+              <div className="bg-white dark:bg-[#11131A] border border-slate-200/80 dark:border-slate-800 rounded-2xl p-5 shadow-xs">
                 <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Docker Daemon</span>
-                <div className="text-lg font-black text-blue-600 mt-1">
+                <div className="text-lg font-black text-blue-600 dark:text-blue-400 mt-1">
                   {systemMetrics?.docker?.containersRunning || 0} Containers
                 </div>
-                <div className="text-[11px] text-slate-500 mt-0.5">
+                <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
                   v{systemMetrics?.docker?.serverVersion || '27.0'} Active
                 </div>
               </div>
@@ -2167,60 +2169,60 @@ export default function AdminPage() {
             {/* Health & Infrastructure Status */}
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
               
-              <div className="bg-white border border-slate-200/80 rounded-2xl p-6 shadow-xs">
+              <div className="bg-white dark:bg-[#11131A] border border-slate-200/80 dark:border-slate-800 rounded-2xl p-6 shadow-xs">
                 <div className="flex items-center space-x-3 mb-4">
-                  <div className="w-9 h-9 rounded-xl bg-blue-50 border border-blue-100 flex items-center justify-center text-blue-600">
+                  <div className="w-9 h-9 rounded-xl bg-blue-50 dark:bg-blue-950/50 border border-blue-100 dark:border-blue-900/60 flex items-center justify-center text-blue-600 dark:text-blue-400">
                     <Database size={18} />
                   </div>
                   <div>
-                    <h4 className="text-sm font-bold text-[#0A0B0F]">PostgreSQL Storage</h4>
+                    <h4 className="text-sm font-bold text-[#0A0B0F] dark:text-slate-50">PostgreSQL Storage</h4>
                     <span className="text-[10px] text-emerald-600 font-semibold">Healthy & Connected</span>
                   </div>
                 </div>
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-slate-500 dark:text-slate-400">
                   Prisma ORM connected to primary cluster with connection pooling.
                 </p>
               </div>
 
-              <div className="bg-white border border-slate-200/80 rounded-2xl p-6 shadow-xs">
+              <div className="bg-white dark:bg-[#11131A] border border-slate-200/80 dark:border-slate-800 rounded-2xl p-6 shadow-xs">
                 <div className="flex items-center space-x-3 mb-4">
                   <div className="w-9 h-9 rounded-xl bg-purple-50 border border-purple-100 flex items-center justify-center text-purple-600">
                     <Zap size={18} />
                   </div>
                   <div>
-                    <h4 className="text-sm font-bold text-[#0A0B0F]">Redis Cache Store</h4>
+                    <h4 className="text-sm font-bold text-[#0A0B0F] dark:text-slate-50">Redis Cache Store</h4>
                     <span className="text-[10px] text-emerald-600 font-semibold">Ping Latency: ~1ms</span>
                   </div>
                 </div>
-                <p className="text-xs text-slate-500 mb-4">
+                <p className="text-xs text-slate-500 dark:text-slate-400 mb-4">
                   Used for real-time telemetry buffering, rate limiting, and session caching.
                 </p>
                 <button
                   onClick={handleFlushRedis}
                   disabled={actionLoading === 'flush-redis'}
-                  className="w-full py-2 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-bold rounded-xl border border-slate-200 transition-all disabled:opacity-50"
+                  className="w-full py-2 bg-slate-50 dark:bg-slate-900/60 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-bold rounded-xl border border-slate-200 dark:border-slate-800 transition-all disabled:opacity-50"
                 >
                   Flush Redis In-Memory Keys
                 </button>
               </div>
 
-              <div className="bg-white border border-slate-200/80 rounded-2xl p-6 shadow-xs">
+              <div className="bg-white dark:bg-[#11131A] border border-slate-200/80 dark:border-slate-800 rounded-2xl p-6 shadow-xs">
                 <div className="flex items-center space-x-3 mb-4">
-                  <div className="w-9 h-9 rounded-xl bg-amber-50 border border-amber-100 flex items-center justify-center text-amber-600">
+                  <div className="w-9 h-9 rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-amber-100 flex items-center justify-center text-amber-600">
                     <Box size={18} />
                   </div>
                   <div>
-                    <h4 className="text-sm font-bold text-[#0A0B0F]">Docker Fleet Pruning</h4>
+                    <h4 className="text-sm font-bold text-[#0A0B0F] dark:text-slate-50">Docker Fleet Pruning</h4>
                     <span className="text-[10px] text-amber-600 font-semibold">{systemMetrics?.docker?.imagesTotal || 0} images stored</span>
                   </div>
                 </div>
-                <p className="text-xs text-slate-500 mb-4">
+                <p className="text-xs text-slate-500 dark:text-slate-400 mb-4">
                   Purge dangling builder images and stopped dead containers to free disk space.
                 </p>
                 <button
                   onClick={handlePruneSystem}
                   disabled={actionLoading === 'prune'}
-                  className="w-full py-2 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-bold rounded-xl border border-slate-200 transition-all disabled:opacity-50"
+                  className="w-full py-2 bg-slate-50 dark:bg-slate-900/60 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-bold rounded-xl border border-slate-200 dark:border-slate-800 transition-all disabled:opacity-50"
                 >
                   Run Full Docker Prune
                 </button>
@@ -2238,22 +2240,22 @@ export default function AdminPage() {
       {/* ============================================================ */}
       {logModalProject && (
         <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white border border-slate-200 rounded-2xl w-full max-w-4xl max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
+          <div className="bg-white dark:bg-[#11131A] border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-4xl max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
             
             {/* Modal Header */}
-            <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+            <div className="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between bg-slate-50 dark:bg-slate-900/60">
               <div className="flex items-center space-x-3">
                 <div className="p-2 rounded-xl bg-slate-900 text-emerald-400">
                   <Terminal size={16} />
                 </div>
                 <div>
-                  <h3 className="text-sm font-extrabold text-[#0A0B0F] flex items-center space-x-2">
+                  <h3 className="text-sm font-extrabold text-[#0A0B0F] dark:text-slate-50 flex items-center space-x-2">
                     <span>Logs: {logModalProject.name}</span>
-                    <span className="text-[10px] px-2 py-0.5 rounded bg-slate-200 text-slate-700 font-mono">
+                    <span className="text-[10px] px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-mono">
                       ID: {logModalProject.id.slice(0, 8)}
                     </span>
                   </h3>
-                  <p className="text-[11px] text-slate-500">Streaming raw container stdout / stderr output</p>
+                  <p className="text-[11px] text-slate-500 dark:text-slate-400">Streaming raw container stdout / stderr output</p>
                 </div>
               </div>
 
@@ -2261,7 +2263,7 @@ export default function AdminPage() {
                 <select
                   value={logTail}
                   onChange={(e) => setLogTail(parseInt(e.target.value))}
-                  className="px-2.5 py-1 bg-white border border-slate-200 rounded-lg text-xs font-mono text-slate-700 focus:outline-none"
+                  className="px-2.5 py-1 bg-white dark:bg-[#11131A] border border-slate-200 dark:border-slate-800 rounded-lg text-xs font-mono text-slate-700 dark:text-slate-200 focus:outline-none"
                 >
                   <option value={50}>Tail 50</option>
                   <option value={100}>Tail 100</option>
@@ -2272,7 +2274,7 @@ export default function AdminPage() {
                 <button
                   onClick={handleRefreshLogs}
                   disabled={logsLoading}
-                  className="p-1.5 rounded-lg bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 transition-all disabled:opacity-50"
+                  className="p-1.5 rounded-lg bg-white dark:bg-[#11131A] border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/70 text-slate-700 dark:text-slate-200 transition-all disabled:opacity-50"
                   title="Refresh logs"
                 >
                   <RefreshCw size={14} className={logsLoading ? 'animate-spin text-blue-600' : ''} />
@@ -2280,7 +2282,7 @@ export default function AdminPage() {
 
                 <button
                   onClick={() => setLogModalProject(null)}
-                  className="p-1.5 rounded-lg hover:bg-slate-200 text-slate-400 hover:text-slate-700 transition-all"
+                  className="p-1.5 rounded-lg hover:bg-slate-200 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 transition-all"
                 >
                   <X size={16} />
                 </button>
@@ -2290,19 +2292,19 @@ export default function AdminPage() {
             {/* Terminal Body */}
             <div className="p-4 bg-black flex-1 overflow-y-auto font-mono text-xs text-emerald-400 leading-relaxed whitespace-pre-wrap select-all">
               {logsLoading ? (
-                <div className="flex items-center justify-center py-16 text-slate-500 font-sans">
+                <div className="flex items-center justify-center py-16 text-slate-500 dark:text-slate-400 font-sans">
                   <Loader2 size={20} className="animate-spin mr-2 text-blue-400" />
                   Streaming logs from Docker...
                 </div>
               ) : projectLogs ? (
                 projectLogs
               ) : (
-                <span className="text-slate-600">No output lines recorded yet.</span>
+                <span className="text-slate-600 dark:text-slate-300">No output lines recorded yet.</span>
               )}
             </div>
 
             {/* Modal Footer */}
-            <div className="px-6 py-3 border-t border-slate-200 bg-slate-50 flex items-center justify-between text-xs text-slate-500">
+            <div className="px-6 py-3 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
               <span className="font-mono text-[11px]">Container Status: {logModalProject.status}</span>
               <button
                 onClick={() => setLogModalProject(null)}
@@ -2321,10 +2323,10 @@ export default function AdminPage() {
       {/* ============================================================ */}
       {showAddUserModal && (
         <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white border border-slate-200 rounded-2xl w-full max-w-md p-6 shadow-2xl">
+          <div className="bg-white dark:bg-[#11131A] border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-md p-6 shadow-2xl">
             <div className="flex items-center justify-between mb-4">
-              <h3 className="text-base font-extrabold text-[#0A0B0F]">Create New User</h3>
-              <button onClick={() => setShowAddUserModal(false)} className="text-slate-400 hover:text-slate-700">
+              <h3 className="text-base font-extrabold text-[#0A0B0F] dark:text-slate-50">Create New User</h3>
+              <button onClick={() => setShowAddUserModal(false)} className="text-slate-400 hover:text-slate-700 dark:hover:text-slate-200">
                 <X size={18} />
               </button>
             </div>
@@ -2337,7 +2339,7 @@ export default function AdminPage() {
                   required
                   value={newUser.email}
                   onChange={(e) => setNewUser({ ...newUser, email: e.target.value })}
-                  className="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs font-medium text-slate-900 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/10"
+                  className="w-full px-3 py-2 bg-white dark:bg-[#11131A] border border-slate-200 dark:border-slate-800 rounded-xl text-xs font-medium text-slate-900 dark:text-slate-50 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/10"
                 />
               </div>
 
@@ -2348,7 +2350,7 @@ export default function AdminPage() {
                   required
                   value={newUser.username}
                   onChange={(e) => setNewUser({ ...newUser, username: e.target.value })}
-                  className="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs font-medium text-slate-900 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/10"
+                  className="w-full px-3 py-2 bg-white dark:bg-[#11131A] border border-slate-200 dark:border-slate-800 rounded-xl text-xs font-medium text-slate-900 dark:text-slate-50 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/10"
                 />
               </div>
 
@@ -2360,7 +2362,7 @@ export default function AdminPage() {
                   minLength={6}
                   value={newUser.password}
                   onChange={(e) => setNewUser({ ...newUser, password: e.target.value })}
-                  className="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs font-medium text-slate-900 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/10"
+                  className="w-full px-3 py-2 bg-white dark:bg-[#11131A] border border-slate-200 dark:border-slate-800 rounded-xl text-xs font-medium text-slate-900 dark:text-slate-50 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/10"
                 />
               </div>
 
@@ -2370,7 +2372,7 @@ export default function AdminPage() {
                   <select
                     value={newUser.role}
                     onChange={(e) => setNewUser({ ...newUser, role: e.target.value })}
-                    className="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs font-bold text-slate-700 focus:outline-none focus:border-blue-500"
+                    className="w-full px-3 py-2 bg-white dark:bg-[#11131A] border border-slate-200 dark:border-slate-800 rounded-xl text-xs font-bold text-slate-700 dark:text-slate-200 focus:outline-none focus:border-blue-500"
                   >
                     <option value="USER">User</option>
                     <option value="ADMIN">Admin</option>
@@ -2385,16 +2387,16 @@ export default function AdminPage() {
                     required
                     value={newUser.serverLimit}
                     onChange={(e) => setNewUser({ ...newUser, serverLimit: parseInt(e.target.value) || 1 })}
-                    className="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs font-bold text-slate-900 focus:outline-none focus:border-blue-500"
+                    className="w-full px-3 py-2 bg-white dark:bg-[#11131A] border border-slate-200 dark:border-slate-800 rounded-xl text-xs font-bold text-slate-900 dark:text-slate-50 focus:outline-none focus:border-blue-500"
                   />
                 </div>
               </div>
 
-              <div className="flex items-center justify-end space-x-3 pt-4 border-t border-slate-100">
+              <div className="flex items-center justify-end space-x-3 pt-4 border-t border-slate-100 dark:border-slate-800/80">
                 <button
                   type="button"
                   onClick={() => setShowAddUserModal(false)}
-                  className="px-4 py-2 text-xs font-bold text-slate-500 hover:text-slate-800"
+                  className="px-4 py-2 text-xs font-bold text-slate-500 dark:text-slate-400 hover:text-slate-800"
                 >
                   Cancel
                 </button>
@@ -2416,13 +2418,13 @@ export default function AdminPage() {
       {/* ============================================================ */}
       {tierModalUser && (
         <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white border border-slate-200 rounded-2xl w-full max-w-md p-6 shadow-2xl">
+          <div className="bg-white dark:bg-[#11131A] border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-md p-6 shadow-2xl">
             <div className="flex items-center justify-between mb-4">
               <div>
-                <h3 className="text-base font-extrabold text-[#0A0B0F]">Override Subscription Tier</h3>
-                <p className="text-[11px] text-slate-500">{tierModalUser.email}</p>
+                <h3 className="text-base font-extrabold text-[#0A0B0F] dark:text-slate-50">Override Subscription Tier</h3>
+                <p className="text-[11px] text-slate-500 dark:text-slate-400">{tierModalUser.email}</p>
               </div>
-              <button onClick={() => setTierModalUser(null)} className="text-slate-400 hover:text-slate-700">
+              <button onClick={() => setTierModalUser(null)} className="text-slate-400 hover:text-slate-700 dark:hover:text-slate-200">
                 <X size={18} />
               </button>
             </div>
@@ -2433,7 +2435,7 @@ export default function AdminPage() {
                 <select
                   value={selectedUserTier}
                   onChange={(e) => setSelectedUserTier(e.target.value)}
-                  className="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs font-bold text-slate-800 focus:outline-none focus:border-blue-500"
+                  className="w-full px-3 py-2 bg-white dark:bg-[#11131A] border border-slate-200 dark:border-slate-800 rounded-xl text-xs font-bold text-slate-800 dark:text-slate-100 focus:outline-none focus:border-blue-500"
                 >
                   <option value="free">Free Tier</option>
                   <option value="basic">Basic (₹80/mo)</option>
@@ -2449,15 +2451,15 @@ export default function AdminPage() {
                   min={1}
                   value={tierDurationDays}
                   onChange={(e) => setTierDurationDays(parseInt(e.target.value) || 30)}
-                  className="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs font-bold text-slate-800 focus:outline-none focus:border-blue-500"
+                  className="w-full px-3 py-2 bg-white dark:bg-[#11131A] border border-slate-200 dark:border-slate-800 rounded-xl text-xs font-bold text-slate-800 dark:text-slate-100 focus:outline-none focus:border-blue-500"
                 />
               </div>
 
-              <div className="flex items-center justify-end space-x-3 pt-4 border-t border-slate-100">
+              <div className="flex items-center justify-end space-x-3 pt-4 border-t border-slate-100 dark:border-slate-800/80">
                 <button
                   type="button"
                   onClick={() => setTierModalUser(null)}
-                  className="px-4 py-2 text-xs font-bold text-slate-500 hover:text-slate-800"
+                  className="px-4 py-2 text-xs font-bold text-slate-500 dark:text-slate-400 hover:text-slate-800"
                 >
                   Cancel
                 </button>
@@ -2479,15 +2481,15 @@ export default function AdminPage() {
       {/* ============================================================ */}
       {isEmailModalOpen && (
         <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white border border-slate-200 rounded-2xl w-full max-w-lg p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
+          <div className="bg-white dark:bg-[#11131A] border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-lg p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center space-x-2.5">
-                <div className="w-9 h-9 rounded-xl bg-blue-50 border border-blue-200 text-blue-600 flex items-center justify-center">
+                <div className="w-9 h-9 rounded-xl bg-blue-50 dark:bg-blue-950/50 border border-blue-200 dark:border-blue-800/70 text-blue-600 dark:text-blue-400 flex items-center justify-center">
                   <Mail size={18} />
                 </div>
                 <div>
                   <div className="flex items-center space-x-2">
-                    <h3 className="text-base font-extrabold text-[#0A0B0F]">Send Platform Email</h3>
+                    <h3 className="text-base font-extrabold text-[#0A0B0F] dark:text-slate-50">Send Platform Email</h3>
                     {smtpStatus && (
                       <span
                         className={`px-2 py-0.5 rounded-md text-[10px] font-bold uppercase border ${
@@ -2500,12 +2502,12 @@ export default function AdminPage() {
                       </span>
                     )}
                   </div>
-                  <p className="text-[11px] text-slate-500">
+                  <p className="text-[11px] text-slate-500 dark:text-slate-400">
                     Uses CodeHost branded HTML email service{smtpStatus?.from ? ` (${smtpStatus.from})` : ''}
                   </p>
                 </div>
               </div>
-              <button type="button" onClick={() => setIsEmailModalOpen(false)} className="text-slate-400 hover:text-slate-700 cursor-pointer">
+              <button type="button" onClick={() => setIsEmailModalOpen(false)} className="text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 cursor-pointer">
                 <X size={18} />
               </button>
             </div>
@@ -2516,7 +2518,7 @@ export default function AdminPage() {
                 <select
                   value={emailTarget}
                   onChange={(e) => setEmailTarget(e.target.value as 'user' | 'all' | 'marketing')}
-                  className="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs font-bold text-slate-900 focus:outline-none focus:border-blue-500"
+                  className="w-full px-3 py-2 bg-white dark:bg-[#11131A] border border-slate-200 dark:border-slate-800 rounded-xl text-xs font-bold text-slate-900 dark:text-slate-50 focus:outline-none focus:border-blue-500"
                 >
                   <option value="user">Specific User Email</option>
                   <option value="all">All Verified Users</option>
@@ -2533,7 +2535,7 @@ export default function AdminPage() {
                     value={emailRecipient}
                     onChange={(e) => setEmailRecipient(e.target.value)}
                     placeholder="student@example.com"
-                    className="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs font-medium text-slate-900 focus:outline-none focus:border-blue-500"
+                    className="w-full px-3 py-2 bg-white dark:bg-[#11131A] border border-slate-200 dark:border-slate-800 rounded-xl text-xs font-medium text-slate-900 dark:text-slate-50 focus:outline-none focus:border-blue-500"
                   />
                 </div>
               )}
@@ -2547,7 +2549,7 @@ export default function AdminPage() {
                     value={emailSubject}
                     onChange={(e) => setEmailSubject(e.target.value)}
                     placeholder="Important CodeHost Update"
-                    className="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs font-medium text-slate-900 focus:outline-none focus:border-blue-500"
+                    className="w-full px-3 py-2 bg-white dark:bg-[#11131A] border border-slate-200 dark:border-slate-800 rounded-xl text-xs font-medium text-slate-900 dark:text-slate-50 focus:outline-none focus:border-blue-500"
                   />
                 </div>
                 <div>
@@ -2558,7 +2560,7 @@ export default function AdminPage() {
                     value={emailTitle}
                     onChange={(e) => setEmailTitle(e.target.value)}
                     placeholder="Platform Update"
-                    className="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs font-medium text-slate-900 focus:outline-none focus:border-blue-500"
+                    className="w-full px-3 py-2 bg-white dark:bg-[#11131A] border border-slate-200 dark:border-slate-800 rounded-xl text-xs font-medium text-slate-900 dark:text-slate-50 focus:outline-none focus:border-blue-500"
                   />
                 </div>
               </div>
@@ -2571,7 +2573,7 @@ export default function AdminPage() {
                   value={emailMessage}
                   onChange={(e) => setEmailMessage(e.target.value)}
                   placeholder="Write your announcement or notice..."
-                  className="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs font-medium text-slate-900 focus:outline-none focus:border-blue-500"
+                  className="w-full px-3 py-2 bg-white dark:bg-[#11131A] border border-slate-200 dark:border-slate-800 rounded-xl text-xs font-medium text-slate-900 dark:text-slate-50 focus:outline-none focus:border-blue-500"
                 />
               </div>
 
@@ -2583,7 +2585,7 @@ export default function AdminPage() {
                     value={emailCtaLabel}
                     onChange={(e) => setEmailCtaLabel(e.target.value)}
                     placeholder="Open Dashboard"
-                    className="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs font-medium text-slate-900 focus:outline-none focus:border-blue-500"
+                    className="w-full px-3 py-2 bg-white dark:bg-[#11131A] border border-slate-200 dark:border-slate-800 rounded-xl text-xs font-medium text-slate-900 dark:text-slate-50 focus:outline-none focus:border-blue-500"
                   />
                 </div>
                 <div>
@@ -2593,16 +2595,16 @@ export default function AdminPage() {
                     value={emailCtaUrl}
                     onChange={(e) => setEmailCtaUrl(e.target.value)}
                     placeholder="https://code-host.online/dashboard"
-                    className="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs font-medium text-slate-900 focus:outline-none focus:border-blue-500"
+                    className="w-full px-3 py-2 bg-white dark:bg-[#11131A] border border-slate-200 dark:border-slate-800 rounded-xl text-xs font-medium text-slate-900 dark:text-slate-50 focus:outline-none focus:border-blue-500"
                   />
                 </div>
               </div>
 
-              <div className="flex items-center justify-end space-x-3 pt-4 border-t border-slate-100">
+              <div className="flex items-center justify-end space-x-3 pt-4 border-t border-slate-100 dark:border-slate-800/80">
                 <button
                   type="button"
                   onClick={() => setIsEmailModalOpen(false)}
-                  className="px-4 py-2 text-xs font-bold text-slate-500 hover:text-slate-800 cursor-pointer"
+                  className="px-4 py-2 text-xs font-bold text-slate-500 dark:text-slate-400 hover:text-slate-800 cursor-pointer"
                 >
                   Cancel
                 </button>
@@ -2625,13 +2627,13 @@ export default function AdminPage() {
       {/* ============================================================ */}
       {creditModalUser && (
         <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white border border-slate-200 rounded-2xl w-full max-w-md p-6 shadow-2xl">
+          <div className="bg-white dark:bg-[#11131A] border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-md p-6 shadow-2xl">
             <div className="flex items-center justify-between mb-4">
               <div>
-                <h3 className="text-base font-extrabold text-[#0A0B0F]">Adjust Wallet Credits</h3>
-                <p className="text-[11px] text-slate-500">{creditModalUser.email} (Current: {creditModalUser.wallet?.balance ?? 0} cr)</p>
+                <h3 className="text-base font-extrabold text-[#0A0B0F] dark:text-slate-50">Adjust Wallet Credits</h3>
+                <p className="text-[11px] text-slate-500 dark:text-slate-400">{creditModalUser.email} (Current: {creditModalUser.wallet?.balance ?? 0} cr)</p>
               </div>
-              <button onClick={() => setCreditModalUser(null)} className="text-slate-400 hover:text-slate-700">
+              <button onClick={() => setCreditModalUser(null)} className="text-slate-400 hover:text-slate-700 dark:hover:text-slate-200">
                 <X size={18} />
               </button>
             </div>
@@ -2645,7 +2647,7 @@ export default function AdminPage() {
                   type="number"
                   value={creditAmount}
                   onChange={(e) => setCreditAmount(parseInt(e.target.value) || 0)}
-                  className="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs font-bold text-slate-900 focus:outline-none focus:border-blue-500"
+                  className="w-full px-3 py-2 bg-white dark:bg-[#11131A] border border-slate-200 dark:border-slate-800 rounded-xl text-xs font-bold text-slate-900 dark:text-slate-50 focus:outline-none focus:border-blue-500"
                 />
               </div>
 
@@ -2655,15 +2657,15 @@ export default function AdminPage() {
                   type="text"
                   value={creditReason}
                   onChange={(e) => setCreditReason(e.target.value)}
-                  className="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs font-medium text-slate-900 focus:outline-none focus:border-blue-500"
+                  className="w-full px-3 py-2 bg-white dark:bg-[#11131A] border border-slate-200 dark:border-slate-800 rounded-xl text-xs font-medium text-slate-900 dark:text-slate-50 focus:outline-none focus:border-blue-500"
                 />
               </div>
 
-              <div className="flex items-center justify-end space-x-3 pt-4 border-t border-slate-100">
+              <div className="flex items-center justify-end space-x-3 pt-4 border-t border-slate-100 dark:border-slate-800/80">
                 <button
                   type="button"
                   onClick={() => setCreditModalUser(null)}
-                  className="px-4 py-2 text-xs font-bold text-slate-500 hover:text-slate-800"
+                  className="px-4 py-2 text-xs font-bold text-slate-500 dark:text-slate-400 hover:text-slate-800"
                 >
                   Cancel
                 </button>

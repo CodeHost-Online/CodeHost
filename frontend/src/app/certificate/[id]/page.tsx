@@ -435,10 +435,10 @@ export default function CertificatePage({ params: paramsPromise }: { params: Pro
   if (loading) {
     return (
       <div className="min-h-screen cert-page-bg flex items-center justify-center p-6">
-        <div className="flex flex-col items-center gap-3 bg-white border border-slate-200 px-8 py-7 rounded-2xl shadow-xs">
+        <div className="flex flex-col items-center gap-3 bg-white dark:bg-[#11131A] border border-slate-200 dark:border-slate-800 px-8 py-7 rounded-2xl shadow-xs">
           <Logo className="w-11 h-11 animate-pulse" />
-          <p className="text-sm font-bold text-[#0A0B0F]">Verifying credential on CodeHost registry...</p>
-          <span className="text-[11px] font-mono text-[#0052FF] font-semibold">code-host.online</span>
+          <p className="text-sm font-bold text-[#0A0B0F] dark:text-slate-50">Verifying credential on CodeHost registry...</p>
+          <span className="text-[11px] font-mono text-[#0052FF] dark:text-blue-400 font-semibold">code-host.online</span>
         </div>
       </div>
     );
@@ -447,12 +447,12 @@ export default function CertificatePage({ params: paramsPromise }: { params: Pro
   if (error || !data) {
     return (
       <div className="min-h-screen cert-page-bg flex items-center justify-center p-6">
-        <div className="max-w-md w-full bg-white p-8 rounded-2xl border border-slate-200 text-center shadow-xs">
-          <div className="w-14 h-14 bg-red-50 text-red-600 border border-red-200 rounded-2xl flex items-center justify-center mx-auto mb-4">
+        <div className="max-w-md w-full bg-white dark:bg-[#11131A] p-8 rounded-2xl border border-slate-200 dark:border-slate-800 text-center shadow-xs">
+          <div className="w-14 h-14 bg-red-50 dark:bg-red-950/50 text-red-600 border border-red-200 dark:border-red-800/70 rounded-2xl flex items-center justify-center mx-auto mb-4">
             <ShieldCheck size={28} />
           </div>
-          <h1 className="text-xl font-black text-[#0A0B0F] mb-2">Certificate Not Found</h1>
-          <p className="text-sm text-slate-600 mb-6">
+          <h1 className="text-xl font-black text-[#0A0B0F] dark:text-slate-50 mb-2">Certificate Not Found</h1>
+          <p className="text-sm text-slate-600 dark:text-slate-300 mb-6">
             The requested certificate ID could not be verified or has not been issued yet.
           </p>
           <Link
@@ -514,7 +514,7 @@ export default function CertificatePage({ params: paramsPromise }: { params: Pro
     : null;
 
   return (
-    <div className="min-h-screen cert-page-bg text-[#0A0B0F] pt-24 pb-12 print:py-0 px-4 sm:px-6 lg:px-8 selection:bg-blue-100">
+    <div className="min-h-screen cert-page-bg text-[#0A0B0F] dark:text-slate-50 pt-24 pb-12 print:py-0 px-4 sm:px-6 lg:px-8 selection:bg-blue-100">
       <style jsx global>{`
         @media print {
           @page {
@@ -544,7 +544,7 @@ export default function CertificatePage({ params: paramsPromise }: { params: Pro
       <div className="max-w-[1060px] mx-auto space-y-5">
         {/* Official Registry Verification Header Strip */}
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 print:hidden">
-          <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 bg-white border border-slate-200/90 rounded-full text-xs font-extrabold text-[#0A0B0F] self-start shadow-xs">
+          <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 bg-white dark:bg-[#11131A] border border-slate-200/90 dark:border-slate-800 rounded-full text-xs font-extrabold text-[#0A0B0F] dark:text-slate-50 self-start shadow-xs">
             <span className="relative flex h-2 w-2" aria-hidden="true">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#00A86B] opacity-75" />
               <span className="relative inline-flex rounded-full h-2 w-2 bg-[#00875A]" />
@@ -555,14 +555,14 @@ export default function CertificatePage({ params: paramsPromise }: { params: Pro
           </div>
 
           <div className="flex items-center gap-2.5 self-start sm:self-auto">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border border-slate-200/90 rounded-full text-[11px] font-mono font-bold text-[#0A0B0F] shadow-xs">
-              <Hash size={12} className="text-[#0052FF]" />
+            <div className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white dark:bg-[#11131A] border border-slate-200/90 dark:border-slate-800 rounded-full text-[11px] font-mono font-bold text-[#0A0B0F] dark:text-slate-50 shadow-xs">
+              <Hash size={12} className="text-[#0052FF] dark:text-blue-400" />
               <span>{data.certNumber}</span>
             </div>
 
             {/* Obsidian / Light Foil Finish Switcher */}
             <div
-              className="inline-flex items-center p-1 bg-white border border-slate-200/90 rounded-full shadow-xs"
+              className="inline-flex items-center p-1 bg-white dark:bg-[#11131A] border border-slate-200/90 dark:border-slate-800 rounded-full shadow-xs"
               role="group"
               aria-label="Certificate surface finish"
             >
@@ -595,9 +595,9 @@ export default function CertificatePage({ params: paramsPromise }: { params: Pro
         </div>
 
         {/* Share & Download Toolbar */}
-        <div className="bg-white rounded-2xl border border-slate-200/90 p-3 sm:p-4 shadow-xs flex flex-wrap items-center justify-between gap-3 print:hidden">
+        <div className="bg-white dark:bg-[#11131A] rounded-2xl border border-slate-200/90 dark:border-slate-800 p-3 sm:p-4 shadow-xs flex flex-wrap items-center justify-between gap-3 print:hidden">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-[11px] font-extrabold text-slate-500 uppercase tracking-wider mr-1 hidden sm:inline">
+            <span className="text-[11px] font-extrabold text-slate-500 dark:text-slate-400 uppercase tracking-wider mr-1 hidden sm:inline">
               Share
             </span>
 
@@ -616,7 +616,7 @@ export default function CertificatePage({ params: paramsPromise }: { params: Pro
               href={linkedInCertUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 h-9 px-3 bg-[#EEF4FF] hover:bg-[#DCE8FF] text-[#0052FF] border border-[#C2D6FF] rounded-xl text-xs font-extrabold transition transform active:scale-95 cursor-pointer"
+              className="inline-flex items-center gap-1.5 h-9 px-3 bg-[#EEF4FF] hover:bg-[#DCE8FF] text-[#0052FF] dark:text-blue-400 border border-[#C2D6FF] rounded-xl text-xs font-extrabold transition transform active:scale-95 cursor-pointer"
               title="Add to LinkedIn Licenses & Certifications"
               aria-label="Add to LinkedIn Profile"
             >
@@ -975,7 +975,7 @@ export default function CertificatePage({ params: paramsPromise }: { params: Pro
                 </div>
 
                 <div className="flex flex-col items-center shrink-0">
-                  <div className="p-1.5 bg-white rounded-xl border border-[#0052FF]/45 shadow-xs mb-1">
+                  <div className="p-1.5 bg-white dark:bg-[#11131A] rounded-xl border border-[#0052FF]/45 shadow-xs mb-1">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={qrCodeUrl}
@@ -1000,33 +1000,33 @@ export default function CertificatePage({ params: paramsPromise }: { params: Pro
 
         {/* Credential Metadata Summary Strip */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 print:hidden">
-          <div className="bg-white border border-slate-200/90 rounded-2xl p-4 shadow-xs flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-[#EEF4FF] text-[#0052FF] flex items-center justify-center shrink-0">
+          <div className="bg-white dark:bg-[#11131A] border border-slate-200/90 dark:border-slate-800 rounded-2xl p-4 shadow-xs flex items-center gap-3">
+            <div className="w-9 h-9 rounded-xl bg-[#EEF4FF] text-[#0052FF] dark:text-blue-400 flex items-center justify-center shrink-0">
               <ShieldCheck size={18} />
             </div>
             <div className="min-w-0">
               <p className="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Issued To</p>
-              <p className="text-sm font-black text-[#0A0B0F] truncate capitalize">{data.recipientName}</p>
+              <p className="text-sm font-black text-[#0A0B0F] dark:text-slate-50 truncate capitalize">{data.recipientName}</p>
             </div>
           </div>
 
-          <div className="bg-white border border-slate-200/90 rounded-2xl p-4 shadow-xs flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-[#EEF4FF] text-[#0052FF] flex items-center justify-center shrink-0">
+          <div className="bg-white dark:bg-[#11131A] border border-slate-200/90 dark:border-slate-800 rounded-2xl p-4 shadow-xs flex items-center gap-3">
+            <div className="w-9 h-9 rounded-xl bg-[#EEF4FF] text-[#0052FF] dark:text-blue-400 flex items-center justify-center shrink-0">
               <Calendar size={18} />
             </div>
             <div className="min-w-0">
               <p className="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Issue Date</p>
-              <p className="text-sm font-black text-[#0A0B0F] truncate">{issueDateFormatted}</p>
+              <p className="text-sm font-black text-[#0A0B0F] dark:text-slate-50 truncate">{issueDateFormatted}</p>
             </div>
           </div>
 
-          <div className="bg-white border border-slate-200/90 rounded-2xl p-4 shadow-xs flex items-center gap-3">
+          <div className="bg-white dark:bg-[#11131A] border border-slate-200/90 dark:border-slate-800 rounded-2xl p-4 shadow-xs flex items-center gap-3">
             <div className="w-9 h-9 rounded-xl bg-[#E8F8F2] text-[#00875A] flex items-center justify-center shrink-0">
               <Globe size={18} />
             </div>
             <div className="min-w-0">
               <p className="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Verified Deployment</p>
-              <p className="text-xs font-mono font-bold text-[#0A0B0F] truncate">
+              <p className="text-xs font-mono font-bold text-[#0A0B0F] dark:text-slate-50 truncate">
                 {resolvedDeploymentUrl || 'CodeHost Cloud Platform'}
               </p>
             </div>
@@ -1069,9 +1069,9 @@ export default function CertificatePage({ params: paramsPromise }: { params: Pro
         )}
 
         {/* Footer */}
-        <div className="text-center text-xs text-slate-500 pt-2 print:hidden flex flex-col sm:flex-row items-center justify-between gap-2 max-w-[1060px] mx-auto">
+        <div className="text-center text-xs text-slate-500 dark:text-slate-400 pt-2 print:hidden flex flex-col sm:flex-row items-center justify-between gap-2 max-w-[1060px] mx-auto">
           <p>© {new Date().getFullYear()} CodeHost Cloud Services. All rights reserved.</p>
-          <p className="font-mono font-semibold text-slate-500">code-host.online</p>
+          <p className="font-mono font-semibold text-slate-500 dark:text-slate-400">code-host.online</p>
         </div>
       </div>
     </div>

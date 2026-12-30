@@ -52,9 +52,9 @@ function CallbackHandler() {
   }, [router, searchParams]);
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center bg-slate-50 space-y-4">
-      <Loader2 className="h-10 w-10 animate-spin text-blue-600" />
-      <p className="text-slate-600 font-medium">Signing you in...</p>
+    <div className="min-h-screen flex flex-col items-center justify-center bg-slate-50 dark:bg-slate-900/60 space-y-4">
+      <Loader2 className="h-10 w-10 animate-spin text-blue-600 dark:text-blue-400" />
+      <p className="text-slate-600 dark:text-slate-300 font-medium">Signing you in...</p>
     </div>
   );
 }
@@ -62,9 +62,9 @@ function CallbackHandler() {
 export default function AuthCallback() {
   return (
     <Suspense fallback={
-      <div className="min-h-screen flex flex-col items-center justify-center bg-slate-50 space-y-4">
-        <Loader2 className="h-10 w-10 animate-spin text-blue-600" />
-        <p className="text-slate-600 font-medium">Signing you in...</p>
+      <div className="min-h-screen flex flex-col items-center justify-center bg-slate-50 dark:bg-slate-900/60 space-y-4">
+        <Loader2 className="h-10 w-10 animate-spin text-blue-600 dark:text-blue-400" />
+        <p className="text-slate-600 dark:text-slate-300 font-medium">Signing you in...</p>
       </div>
     }>
       <CallbackHandler />

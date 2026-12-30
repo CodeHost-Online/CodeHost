@@ -194,17 +194,17 @@ function SignupForm() {
   const loginHref = loginQuery.toString() ? `/login?${loginQuery.toString()}` : '/login';
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#FAFAFA] px-4 pt-16 pb-6 sm:px-6 lg:px-8">
-      <div className="w-full max-w-4xl bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden grid grid-cols-1 lg:grid-cols-12">
-        <div className="hidden lg:flex lg:col-span-5 bg-slate-50/80 border-r border-slate-200/80 p-7 flex-col justify-center gap-6">
+    <div className="flex min-h-screen items-center justify-center bg-[#FAFAFA] dark:bg-[#0A0B0F] px-4 pt-16 pb-6 sm:px-6 lg:px-8">
+      <div className="w-full max-w-4xl bg-white dark:bg-[#11131A] rounded-3xl shadow-sm border border-slate-200 dark:border-slate-800 overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+        <div className="hidden lg:flex lg:col-span-5 bg-slate-50/80 dark:bg-slate-900/60 border-r border-slate-200/80 dark:border-slate-800 p-7 flex-col justify-center gap-6">
           <div>
-            <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-white border border-slate-200 text-[10px] font-mono font-bold uppercase tracking-wider text-[#0052FF]">
+            <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-white dark:bg-[#11131A] border border-slate-200 dark:border-slate-800 text-[10px] font-mono font-bold uppercase tracking-wider text-[#0052FF] dark:text-blue-400">
               Free Tier · 7-Day Renewable
             </span>
-            <h3 className="text-xl font-black text-[#0A0B0F] tracking-tight mt-3">
+            <h3 className="text-xl font-black text-[#0A0B0F] dark:text-slate-50 tracking-tight mt-3">
               Your project live in under 30 seconds.
             </h3>
-            <p className="text-xs text-slate-500 mt-1.5 leading-relaxed">
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-1.5 leading-relaxed">
               Create an account to get instant cloud containers, HTTPS subdomains, and AI agent deployment support.
             </p>
           </div>
@@ -219,7 +219,7 @@ function SignupForm() {
             />
           </div>
 
-          <ul className="space-y-2 text-xs font-medium text-slate-600">
+          <ul className="space-y-2 text-xs font-medium text-slate-600 dark:text-slate-300">
             <li className="flex items-center space-x-2">
               <CheckCircle2 size={14} className="text-emerald-600 shrink-0" />
               <span>Zero credit card required to start</span>
@@ -237,14 +237,14 @@ function SignupForm() {
 
         <div className="lg:col-span-7 p-5 sm:p-6 space-y-3">
         <div>
-          <h2 className="text-center text-2xl font-black tracking-tight text-slate-900 leading-tight">
+          <h2 className="text-center text-2xl font-black tracking-tight text-slate-900 dark:text-slate-50 leading-tight">
             Create your account
           </h2>
-          <p className="mt-1.5 text-center text-sm text-slate-500 font-medium">
+          <p className="mt-1.5 text-center text-sm text-slate-500 dark:text-slate-400 font-medium">
             Already have an account?{' '}
             <Link
               href={loginHref}
-              className="font-bold text-[#0052FF] hover:text-blue-500"
+              className="font-bold text-[#0052FF] dark:text-blue-400 hover:text-blue-500"
             >
               Sign in
             </Link>
@@ -252,22 +252,22 @@ function SignupForm() {
         </div>
 
         {safeRedirectParam?.includes('mcpPrompt=1') && (
-          <div className="p-3.5 bg-blue-50 text-blue-800 rounded-xl text-xs text-center border border-blue-200 font-semibold">
+          <div className="p-3.5 bg-blue-50 dark:bg-blue-950/50 text-blue-800 rounded-xl text-xs text-center border border-blue-200 dark:border-blue-800/70 font-semibold">
             Create your free account &mdash; your configured AI prompt and MCP setup will open automatically after signup.
           </div>
         )}
 
         {/* Referral Welcome Notification Banner */}
         {activeReferrerDetails?.valid && (
-          <div className="p-4 bg-emerald-50 border border-emerald-200/80 rounded-xl flex items-start gap-3">
-            <div className="p-1.5 bg-emerald-100 text-emerald-700 rounded-lg shrink-0 mt-0.5">
+          <div className="p-4 bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200/80 rounded-xl flex items-start gap-3">
+            <div className="p-1.5 bg-emerald-100 text-emerald-700 dark:text-emerald-400 rounded-lg shrink-0 mt-0.5">
               <Gift size={18} />
             </div>
             <div className="text-xs text-emerald-900">
               <p className="font-bold text-sm text-emerald-950">
                 You were invited by @{activeReferrerDetails.referrerUsername || activeReferrerDetails.referrerName}!
               </p>
-              <p className="mt-0.5 text-emerald-700 font-medium">
+              <p className="mt-0.5 text-emerald-700 dark:text-emerald-400 font-medium">
                 <span className="font-bold text-emerald-900">+{activeReferrerDetails.bonusCredits || 25} free credits</span> will be added to your wallet once your email is verified.
               </p>
             </div>
@@ -302,10 +302,10 @@ function SignupForm() {
             />
           </div>
           {error && (
-            <div className="p-3 bg-red-50 text-red-600 rounded-xl text-xs text-center border border-red-200 font-medium">
+            <div className="p-3 bg-red-50 dark:bg-red-950/50 text-red-600 rounded-xl text-xs text-center border border-red-200 dark:border-red-800/70 font-medium">
               {error}
               {retryCountdown > 0 && (
-                <span className="block mt-1 font-mono text-[11px] text-red-700">
+                <span className="block mt-1 font-mono text-[11px] text-red-700 dark:text-red-400">
                   Try again in {Math.floor(retryCountdown / 60)}m {String(retryCountdown % 60).padStart(2, '0')}s
                 </span>
               )}
@@ -314,7 +314,7 @@ function SignupForm() {
 
           <div className="space-y-2">
             <div>
-              <label className="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1">Username *</label>
+              <label className="block text-xs font-bold text-slate-600 dark:text-slate-300 uppercase tracking-wider mb-1">Username *</label>
               <input
                 type="text"
                 required
@@ -336,10 +336,10 @@ function SignupForm() {
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1">Full Name (Optional)</label>
+              <label className="block text-xs font-bold text-slate-600 dark:text-slate-300 uppercase tracking-wider mb-1">Full Name (Optional)</label>
               <input
                 type="text"
-                className="block w-full rounded-xl border border-slate-200 py-1.5 px-3.5 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 sm:text-sm"
+                className="block w-full rounded-xl border border-slate-200 dark:border-slate-800 py-1.5 px-3.5 text-slate-900 dark:text-slate-50 placeholder:text-slate-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 sm:text-sm"
                 placeholder="Alex Rivera"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
@@ -347,11 +347,11 @@ function SignupForm() {
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1">Email address *</label>
+              <label className="block text-xs font-bold text-slate-600 dark:text-slate-300 uppercase tracking-wider mb-1">Email address *</label>
               <input
                 type="email"
                 required
-                className="block w-full rounded-xl border border-slate-200 py-1.5 px-3.5 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 sm:text-sm"
+                className="block w-full rounded-xl border border-slate-200 dark:border-slate-800 py-1.5 px-3.5 text-slate-900 dark:text-slate-50 placeholder:text-slate-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 sm:text-sm"
                 placeholder="you@example.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
@@ -359,13 +359,13 @@ function SignupForm() {
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1">Password *</label>
+              <label className="block text-xs font-bold text-slate-600 dark:text-slate-300 uppercase tracking-wider mb-1">Password *</label>
               <div className="relative">
                 <input
                   type={showPassword ? 'text' : 'password'}
                   required
                   minLength={6}
-                  className="block w-full rounded-xl border border-slate-200 py-1.5 pl-3.5 pr-10 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 sm:text-sm"
+                  className="block w-full rounded-xl border border-slate-200 dark:border-slate-800 py-1.5 pl-3.5 pr-10 text-slate-900 dark:text-slate-50 placeholder:text-slate-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 sm:text-sm"
                   placeholder="Min. 6 characters"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
@@ -373,7 +373,7 @@ function SignupForm() {
                 <button
                   type="button"
                   onClick={() => setShowPassword((v) => !v)}
-                  className="absolute right-1.5 top-1/2 -translate-y-1/2 p-2 text-slate-400 hover:text-slate-700 cursor-pointer"
+                  className="absolute right-1.5 top-1/2 -translate-y-1/2 p-2 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 cursor-pointer"
                   aria-label={showPassword ? 'Hide password' : 'Show password'}
                 >
                   {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
@@ -388,17 +388,17 @@ function SignupForm() {
               <button
                 type="button"
                 onClick={() => setShowReferralInput(true)}
-                className="flex items-center gap-1.5 text-xs font-bold text-[#0052FF] hover:text-blue-700 transition cursor-pointer"
+                className="flex items-center gap-1.5 text-xs font-bold text-[#0052FF] dark:text-blue-400 hover:text-blue-700 transition cursor-pointer"
               >
                 <Tag size={13} />
                 <span>Have a referral code?</span>
                 <ChevronDown size={14} />
               </button>
             ) : (
-              <div className="space-y-1.5 bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+              <div className="space-y-1.5 bg-slate-50 dark:bg-slate-900/60 p-3.5 rounded-xl border border-slate-200 dark:border-slate-800">
                 <div className="flex items-center justify-between">
-                  <label className="text-xs font-bold text-slate-700 flex items-center gap-1.5">
-                    <Tag size={13} className="text-[#0052FF]" />
+                  <label className="text-xs font-bold text-slate-700 dark:text-slate-200 flex items-center gap-1.5">
+                    <Tag size={13} className="text-[#0052FF] dark:text-blue-400" />
                     <span>Referral Code (Optional)</span>
                   </label>
                   {!initialRef && (
@@ -418,7 +418,7 @@ function SignupForm() {
                 <div className="relative">
                   <input
                     type="text"
-                    className="block w-full rounded-lg border border-slate-200 bg-white py-2 px-3 text-slate-900 uppercase font-mono text-sm placeholder:normal-case placeholder:font-sans placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600"
+                    className="block w-full rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#11131A] py-2 px-3 text-slate-900 dark:text-slate-50 uppercase font-mono text-sm placeholder:normal-case placeholder:font-sans placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600"
                     placeholder="e.g. ALEX-9K2M"
                     value={referralCode}
                     onChange={(e) => setReferralCode(e.target.value.toUpperCase())}
@@ -446,15 +446,15 @@ function SignupForm() {
                 required
                 checked={acceptedTos}
                 onChange={(e) => setAcceptedTos(e.target.checked)}
-                className="mt-0.5 h-4 w-4 rounded border-slate-300 text-[#0052FF] focus:ring-blue-500 cursor-pointer"
+                className="mt-0.5 h-4 w-4 rounded border-slate-300 dark:border-slate-700 text-[#0052FF] dark:text-blue-400 focus:ring-blue-500 cursor-pointer"
               />
-              <span className="text-xs text-slate-600 leading-snug">
+              <span className="text-xs text-slate-600 dark:text-slate-300 leading-snug">
                 I agree to CodeHost&apos;s{' '}
-                <Link href="/terms" target="_blank" className="font-semibold text-[#0052FF] hover:underline">
+                <Link href="/terms" target="_blank" className="font-semibold text-[#0052FF] dark:text-blue-400 hover:underline">
                   Terms of Service
                 </Link>{' '}
                 and{' '}
-                <Link href="/privacy" target="_blank" className="font-semibold text-[#0052FF] hover:underline">
+                <Link href="/privacy" target="_blank" className="font-semibold text-[#0052FF] dark:text-blue-400 hover:underline">
                   Privacy Policy
                 </Link>
                 . <span className="text-red-500">*</span>
@@ -466,9 +466,9 @@ function SignupForm() {
                 type="checkbox"
                 checked={marketingEmails}
                 onChange={(e) => setMarketingEmails(e.target.checked)}
-                className="mt-0.5 h-4 w-4 rounded border-slate-300 text-[#0052FF] focus:ring-blue-500 cursor-pointer"
+                className="mt-0.5 h-4 w-4 rounded border-slate-300 dark:border-slate-700 text-[#0052FF] dark:text-blue-400 focus:ring-blue-500 cursor-pointer"
               />
-              <span className="text-xs text-slate-500 leading-snug">
+              <span className="text-xs text-slate-500 dark:text-slate-400 leading-snug">
                 Send me deployment notifications, security updates, and free credit giveaways. (Unsubscribe anytime).
               </span>
             </label>
@@ -500,8 +500,8 @@ function SignupForm() {
 export default function Signup() {
   return (
     <Suspense fallback={
-      <div className="min-h-screen flex items-center justify-center bg-slate-50">
-        <Loader2 className="h-10 w-10 animate-spin text-blue-600" />
+      <div className="min-h-screen flex items-center justify-center bg-slate-50 dark:bg-slate-900/60">
+        <Loader2 className="h-10 w-10 animate-spin text-blue-600 dark:text-blue-400" />
       </div>
     }>
       <SignupForm />
