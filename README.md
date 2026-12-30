@@ -1,16 +1,17 @@
 <p align="center">
-  <img src="frontend/public/logo.svg" alt="Code Host Logo" width="120" />
+  <img src="frontend/public/logo.svg" alt="CodeHost Logo" width="120" />
 </p>
 
-<h1 align="center">Code Host</h1>
+<h1 align="center">CodeHost</h1>
 
 <p align="center">
-  <strong>Next-Generation Cloud Platform and PaaS Built for Developers and Students</strong><br>
-  <em>Deploy repositories, templates, and Docker containers in seconds with automated TLS, isolated virtualization, and transparent prepaid credits.</em>
+  <strong>Cloud Platform &amp; PaaS Built for Developers and Students</strong><br>
+  <em>Deploy repositories, starter templates, ZIP archives, and Docker containers in seconds with automated HTTPS, isolated sandboxes, AI-native MCP tools, and transparent prepaid credits.</em>
 </p>
 
 <p align="center">
-  <a href="https://code-host.online"><img src="https://img.shields.io/badge/Production-Live%20Platform-2563EB?style=for-the-badge&logo=vercel&logoColor=white" alt="Live Platform"></a>
+  <a href="https://code-host.online"><img src="https://img.shields.io/badge/Production-Live%20Platform-0052FF?style=for-the-badge&logo=vercel&logoColor=white" alt="Live Platform"></a>
+  <a href="https://github.com/CodeHost-Online/CodeHost/actions/workflows/deploy.yml"><img src="https://github.com/CodeHost-Online/CodeHost/actions/workflows/deploy.yml/badge.svg" alt="CI/CD Status"></a>
   <a href="https://discord.gg/gsh2qpEXT4"><img src="https://img.shields.io/badge/Discord-Join%20Community-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Discord"></a>
   <img src="https://img.shields.io/badge/License-MIT-10B981?style=for-the-badge" alt="License">
   <img src="https://img.shields.io/badge/Node.js-20+-339933?style=for-the-badge&logo=nodedotjs&logoColor=white" alt="Node.js">
@@ -22,98 +23,84 @@
 
 ## Overview
 
-**Code Host** is a developer-first Platform as a Service (PaaS) engineered to remove cloud complexity. Built on high-performance container virtualization, automated TLS edge routing, and a zero-surprise prepaid credit model, Code Host allows developers and engineering teams to launch web applications, APIs, worker services, and databases in under 30 seconds without manual server administration.
+**CodeHost** is a developer-first Platform as a Service (PaaS) built as a Turborepo monorepo. It removes server administration by auto-detecting 20+ frameworks, building isolated Docker containers behind an automated Let's Encrypt TLS edge proxy, streaming live logs over authenticated Socket.IO connections, and exposing a native **Model Context Protocol (MCP)** server so AI coding agents can deploy and troubleshoot apps directly.
 
 - **Live Platform**: [https://code-host.online](https://code-host.online)
-- **Documentation**: [https://code-host.online/docs](https://code-host.online/docs)
-- **Community**: [https://discord.gg/gsh2qpEXT4](https://discord.gg/gsh2qpEXT4)
+- **Web Documentation**: [https://code-host.online/docs](https://code-host.online/docs)
+- **System Status**: [https://code-host.online/status](https://code-host.online/status)
+- **MCP Server**: `https://api.code-host.online/mcp`
+- **LLM Context**: [llms.txt](https://code-host.online/llms.txt) | [llms-full.txt](https://code-host.online/llms-full.txt)
+- **Discord Community**: [https://discord.gg/gsh2qpEXT4](https://discord.gg/gsh2qpEXT4)
 
 ---
 
-## Key Platform Capabilities
+## Key Capabilities
 
-### 1. One-Click Starter Template Marketplace
-Launch pre-configured, production-ready fullstack applications and APIs with zero setup:
-- **Next.js 15 Fullstack**: App Router, Tailwind CSS, TypeScript, and Docker containerization.
-- **FastAPI AI Server**: Python 3.11, Pydantic v2, CORS, and Swagger UI.
-- **Express TypeScript Microservice**: Production health checks, structured logging, and JSON parsing.
-- **Django REST Framework**: PostgreSQL-ready, migrations configured, and built-in admin panel.
-- **Go Fiber High-Performance API**: Lightweight routing engine with sub-millisecond response benchmarks.
-- **Flask Python Lightweight App**: Minimal WSGI application sandbox for microservices and prototyping.
+- **One-Click Starter Templates**: Launch pre-configured web, backend, and AI starter projects that write real files and trigger deployment automatically upon creation.
+- **Multi-Source Deployments**:
+  - **Public GitHub Repositories** (`repoUrl`, `branch`, optional `subdir`) — automated push webhooks are coming soon.
+  - **ZIP Uploads** (up to 50 MB) directly from the dashboard console.
+  - **Built-in Browser File Manager** for creating, editing, and deploying files inline.
+  - **AI / MCP Direct File Deployment** via `write_project_files` and `deploy_files`.
+- **Universal Stack Auto-Detection**: Zero-config Docker image generation for Next.js, Node.js, Express, Bun, Deno, Python (FastAPI, Django, Flask), Go, Rust, Java, PHP, .NET, Ruby, Static HTML, and custom `Dockerfile` overrides.
+- **7-Day Renewable Free Tier & 24/7 Paid Tiers**:
+  - Free-tier containers (`₹0`) stay online on a **7-day renewable active cycle** with a 24-hour email reminder and 1-click renewal.
+  - Paid tiers (`Basic`, `Pro`, `Business`) and the **Weekend Hackathon Pass** run **24/7 always-on**.
+- **Automated Subdomains & Custom Domains**: Every project gets a free `https://<project-name>.code-host.online` subdomain with automated Let's Encrypt TLS. Custom apex and subdomains with automated SSL are included on paid tiers.
+- **External Databases & Environment Variables**: Configure `DATABASE_URL`, `REDIS_URL`, and secrets via Table or Raw JSON / `.env` editor. One-click managed databases are on the roadmap (*coming soon*).
+- **Transparent Prepaid Credits & Referrals**: Zero-overage guarantee (`1 credit = ₹1.60 / $0.02`) via Razorpay (UPI, Cards, NetBanking). Self-serve `+1` permanent slot unlocks cost `25 cr`; referrals reward `+50 cr` to referrers and `+25 cr` to verified referees.
+- **Security & Reliability**: `CodeHost Shield` workload scanner, Redis atomic per-project deploy locks (`409 Conflict`), cgroup RAM/CPU/PIDs limits (`PidsLimit: 128`, `no-new-privileges:true`), live authenticated Socket.IO logs, and verifiable deployment certificates.
+- **AI-Native MCP Server**: Streamable HTTP JSON-RPC 2.0 server at `https://api.code-host.online/mcp` with **17 tools**, **5 resources**, **3 prompts**, and SEP-973 brand icons.
 
-### 2. Universal Git and Zip Deployment
-- **Git Push to Deploy**: Connect any public or private GitHub repository with branch and subdirectory support.
-- **Drag-and-Drop Archives**: Deploy single or multi-file zip archives directly through the browser console.
-- **Automatic Framework Detection**: Zero-configuration detection for over 20 stacks including Next.js, Node.js, Python, Go, Rust, PHP, Bun, Deno, .NET, Ruby, and custom Dockerfiles.
+---
 
-### 3. Scale-to-Zero Engine & 24/7 Always-On Compute
-- **Free Tier Hibernation**: Free-tier containers automatically sleep after 30 minutes of zero HTTP traffic to conserve shared host memory and compute.
-- **Instant Cold Starts**: Wakes up in under 800 milliseconds on incoming web requests or via one-click manual resume from the console.
-- **24/7 Always-On for Paid Workloads**: Projects on Basic, Pro, Business, or the Weekend Hackathon Pass run 24/7 uninterrupted without hibernation.
+## Documentation
 
-### 4. Managed One-Click Databases
-- Provision isolated instances of PostgreSQL, MySQL, Redis, and MongoDB alongside your compute workloads.
-- Automatic internal DNS resolution with persistent volume storage for database workloads.
+Full platform documentation lives in [`docs/`](docs/README.md):
 
-### 5. Automated Subdomains and Free TLS/SSL
-- **Free HTTPS Subdomain**: Every deployed service receives a free `https://<service-name>.code-host.online` subdomain with automatic Let's Encrypt TLS encryption.
-- **Custom Domains**: Connect custom apex or subdomains with CNAME/A records and automated TLS certificates on all paid tiers (Basic, Pro, Business).
-
-### 6. Transparent Prepaid Credits, Starter Pack & Hackathon Pass
-- **Zero Surprises**: No recurring credit card surprises. Buy credits as needed via Razorpay (UPI, NetBanking, Cards). 1 credit = ₹1.60 ($0.02).
-- **Preset Packages & Volume Savings**:
-  - **Starter Pack**: 50 credits (₹80 / $1.00) — covers 1 full month of Basic Tier hosting.
-  - **Developer Pack**: 100 credits (₹160 / $2.00) — standard bundle for prototyping.
-  - **Team Pack**: 300 credits (₹400 / $5.00) — 17% savings for multi-app setups.
-  - **Pro Scale**: 600 credits (₹720 / $9.00) — 25% savings for heavy production workloads.
-  - **Custom Amount**: Purchase any amount starting from just ₹16 (10 credits).
-- **Self-Serve Server Slot Unlocks**: Instantly unlock additional permanent server capacity directly from the dashboard for 25 credits per slot.
-- **Free Tier Forever**: Deploy a sandbox with 128MB RAM, 0.5 CPU, 1GB NVMe storage, and free SSL at zero cost.
-- **Weekend Hackathon Pass**: Dedicated compute (2 vCPUs, 512MB RAM, 5GB NVMe, priority build queues, 24/7 always-on) for ₹49 (72 hours).
-
-### 7. Reliability, Security & Notification Suite
-- **Authenticated Real-Time Streams**: Cryptographically authenticated Socket.IO terminal logs and live container metrics.
-- **Deployment Concurrency Locks**: Atomic per-project build locks prevent overlapping deployment races.
-- **Container Lifecycle Reconciliation**: Automatic synchronization recovers crashed or OOM-killed containers and updates dashboard state.
-- **Professional Transactional Emails**: Corporate branded emails featuring the official CodeHost logo, itemized payment receipts, pre-renewal low-credit warnings, and zero emojis.
-- **Verifiable Deployment Certificates**: Cryptographically verified student achievement credentials shareable directly on LinkedIn and resumes.
-
-### 8. AI-Native Deployment (MCP Server & `llms.txt`)
-- **Model Context Protocol (MCP)**: Streamable HTTP JSON-RPC 2.0 server at `/mcp` (`https://api.code-host.online/mcp`) exposing 10 tools (`codehost_login`, `list_projects`, `get_project`, `create_project`, `deploy_github`, `write_project_files`, `deploy_files`, `get_project_logs`, `control_project`, `get_wallet_and_tiers`) so LLMs can write code and deploy directly.
-- **LLM-Readable Context**: Machine-friendly documentation served at `/llms.txt` and `/llms-full.txt`, explicitly permitted in `robots.txt` and indexed in `sitemap.xml`.
+| Guide | What It Covers |
+|---|---|
+| [`docs/README.md`](docs/README.md) | Documentation hub and quick navigation |
+| [`docs/architecture.md`](docs/architecture.md) | Monorepo layout, runtime topology, shared packages, background jobs |
+| [`docs/local-development.md`](docs/local-development.md) | Prerequisites, environment variables, local dev, lint, build & tests |
+| [`docs/deployment-engine.md`](docs/deployment-engine.md) | Deploy sources, stack/port detection, deploy locks, sandbox limits, 7-day cycle |
+| [`docs/api-reference.md`](docs/api-reference.md) | REST endpoints, JWT/MCP auth, Socket.IO events, error codes |
+| [`docs/mcp-and-ai.md`](docs/mcp-and-ai.md) | Streamable HTTP MCP server, all 17 tools, 5 resources, 3 prompts, `llms.txt` |
+| [`docs/billing-and-tiers.md`](docs/billing-and-tiers.md) | Resource tiers, credit bundles, Hackathon Pass, Razorpay webhooks, referrals |
+| [`docs/security-and-operations.md`](docs/security-and-operations.md) | CodeHost Shield, abuse guards, Prisma schema, maintenance mode, CI/CD & VPS ops |
+| [`AGENT.md`](AGENT.md) | Contributor guide and invariants for AI coding agents |
 
 ---
 
 ## System Architecture
 
 ```text
-                                  [ Incoming Traffic ]
-                                           |
-                                           v
-                       +--------------------------------------+
-                       |          Nginx Reverse Proxy         |
-                       |  - Automatic Let's Encrypt TLS       |
-                       |  - Subdomain and Edge Routing        |
-                       +-------------------+------------------+
-                                           |
-                 +-------------------------+-------------------------+
-                 v                                                   v
-  +------------------------------+                    +------------------------------+
-  |      Frontend Client         |                    |      Control Plane API       |
-  |  - Next.js 16 + Turbopack    |                    |  - Express + TypeScript      |
-  |  - Tailwind CSS + Lucide     |<--- WebSocket ---->|  - JWT + OAuth (Google, GH)  |
-  |  - Razorpay Integration      |                    |  - PostgreSQL (Prisma ORM)   |
-  +------------------------------+                    |  - Nodemailer SMTP Service   |
-                                                      +--------------+---------------+
-                                                                     |
-                                                                     v
-                                                      +------------------------------+
-                                                      |       Execution Engine       |
-                                                      |  - Docker Container Sandbox  |
-                                                      |  - BuildKit Multi-Stage      |
-                                                      |  - cgroup CPU/RAM Limits     |
-                                                      |  - Live Log Streaming        |
-                                                      +------------------------------+
+                              [ Incoming HTTPS Traffic ]
+                                          |
+                                          v
+                   +---------------------------------------------+
+                   |      Nginx Reverse Proxy + ACME TLS         |
+                   |  - Automated Let's Encrypt Certificates     |
+                   |  - Wildcard *.code-host.online & Custom DNS |
+                   +----------------------+----------------------+
+                                          |
+                  +-----------------------+-----------------------+
+                  v                                               v
+   +------------------------------+               +------------------------------+
+   |   Frontend Web (Next.js 16)  |               |  Control Plane API (Express) |
+   |  - App Router & Standalone   |<--Socket.IO-->|  - JWT + OAuth (Google, GH)  |
+   |  - Tailwind CSS 4 + Radix UI |               |  - MCP Server (/mcp)         |
+   |  - Razorpay Checkout         |               |  - Prisma (PostgreSQL 15)    |
+   +------------------------------+               |  - Redis 7 (Locks & Revoke)  |
+                                                  +--------------+---------------+
+                                                                 |
+                                                                 v
+                                                  +------------------------------+
+                                                  |       Docker Runtime         |
+                                                  |  - Isolated App Containers   |
+                                                  |  - cgroup CPU / RAM / PIDs   |
+                                                  |  - Live Log & Stats Stream   |
+                                                  +------------------------------+
 ```
 
 ---
@@ -122,94 +109,59 @@ Launch pre-configured, production-ready fullstack applications and APIs with zer
 
 | Layer | Technologies |
 |---|---|
-| **Frontend** | Next.js 16 (App Router), TypeScript, Tailwind CSS, Lucide Icons, Canvas Confetti |
-| **Backend** | Express.js, TypeScript, Socket.IO, Nodemailer, Razorpay SDK |
-| **Database and Cache** | PostgreSQL 15, Prisma ORM, Redis 7 |
-| **Infrastructure** | Docker Engine, Docker Compose, Nginx Reverse Proxy, Ubuntu Linux VPS |
-| **Payments** | Razorpay (UPI, Cards, NetBanking, Wallets) |
+| **Frontend** | Next.js 16 (App Router, standalone), React 19, TypeScript 5, Tailwind CSS 4, Radix UI, Lucide React, Recharts, Socket.IO Client, React Hook Form + Zod |
+| **Backend** | Express 4, TypeScript 5 (ESM), Socket.IO 4, Zod, Nodemailer, Razorpay SDK, `express-rate-limit`, Multer, `adm-zip`, `tar-fs` |
+| **Database & Cache** | PostgreSQL 15 (Prisma ORM 5.22), Redis 7 (`ioredis`) |
+| **Infrastructure** | Docker Engine, Docker Compose, Nginx + ACME companion, GitHub Actions + GHCR, Turborepo |
+| **Payments** | Razorpay (INR — UPI, Cards, NetBanking) |
 
 ---
 
-## Resource Plans and Compute Tiers
+## Resource Plans & Credit Bundles
 
-| Tier | Price / Month | Included Credits | RAM Quota | vCPU Quota | NVMe Storage | Active Projects | Uptime Policy | Custom Domains | Daily Builds |
+Single source of truth: [`packages/config/tiers.ts`](packages/config/tiers.ts). (`1 credit = ₹1.60 INR / $0.02 USD`)
+
+| Tier | Credits / Month | Monthly Price | RAM | vCPU | NVMe Storage | Max Projects | Uptime Policy | Custom Domains | Daily Builds |
 |---|---|---|---|---|---|---|---|---|---|
-| **Free** | **INR 0** (Forever) | 0 | 128 MB | 0.5 | 1 GB | 1 (+1 slot / 25 cr) | Sleep after 30m idle | Subdomain only | 10 / day |
-| **Basic** | **INR 80** | 50 | 256 MB | 1.0 | 2 GB | 3 | 24/7 Always-On | Custom Apex & Sub | Unlimited |
-| **Pro** | **INR 240** | 150 | 512 MB | 2.0 | 5 GB | 5 | 24/7 Always-On | Custom Apex & Sub | Unlimited |
-| **Business** | **INR 640** | 400 | 1.0 GB | 4.0 | 10 GB | 10 | 24/7 Always-On | Custom Apex & Sub | Unlimited |
-| **Hackathon Pass** | **INR 49** (72h) | +50 bonus | 512 MB | 2.0 | 5 GB | Up to 5 | 24/7 Always-On | Included (Free TLS) | Unlimited |
+| **Free** | 0 | ₹0 | 128 MB | 0.5 | 1 GB | 1 (+1 slot / 25 cr) | 7-day renewable cycle | `.code-host.online` only | 10 / day |
+| **Basic** | 50 | ₹80 ($1.00) | 256 MB | 1.0 | 2 GB | 3 | 24/7 Always-On | Included (Free TLS) | Unlimited |
+| **Pro** | 150 | ₹240 ($3.00) | 512 MB | 2.0 | 5 GB | 5 | 24/7 Always-On | Included (Free TLS) | Unlimited |
+| **Business** | 400 | ₹640 ($8.00) | 1 GB | 4.0 | 10 GB | 10 | 24/7 Always-On | Included (Free TLS) | Unlimited |
+| **Hackathon Pass** | +50 bonus | ₹49 (72h one-time) | 512 MB | 2.0 | 5 GB | Up to 5 | 24/7 Always-On | Included (Free TLS) | Unlimited |
 
-*Note: Custom credit top-ups can be purchased at any time starting from INR 16 (10 credits). Additional server slots can be unlocked on-demand for 25 credits.*
+**Credit Top-Up Bundles:** Starter (`50 cr` / ₹80), Developer (`100 cr` / ₹160), Team (`300 cr` / ₹400, 17% savings), Pro Scale (`600 cr` / ₹720, 25% savings), or Custom (`>= 10 cr` / ₹16).
 
 ---
 
-## Local Development and Self-Hosting
+## Local Development & Self-Hosting
 
-### 1. Prerequisites
-- Docker Engine and Docker Compose (v24 or newer)
-- Node.js 20 or newer with npm
+See [`docs/local-development.md`](docs/local-development.md) for the complete environment variable table and troubleshooting notes.
+
+### Prerequisites
+- Node.js 20+ and npm 10+
+- Docker Engine and Docker Compose
 - Git
 
-### 2. Clone Repository
+### Quick Start (Docker Compose)
 ```bash
 git clone https://github.com/CodeHost-Online/CodeHost.git
 cd CodeHost
-```
 
-### 3. Environment Configuration
-Copy the sample environment file in `infra/`:
-```bash
-cd infra
-cp .env.example .env
-```
+cp infra/.env.example infra/.env
+# Edit infra/.env with DB credentials, JWT_SECRET, JWT_REFRESH_SECRET, and optional OAuth/SMTP/Razorpay keys
 
-Configure your environment variables:
-```env
-# Database
-POSTGRES_USER="codehost"
-POSTGRES_PASSWORD="change-me-strong-password"
-POSTGRES_DB="codehost"
-DATABASE_URL="postgresql://codehost:change-me-strong-password@postgres:5432/codehost?schema=public"
-
-# Authentication and App URLs
-JWT_SECRET="your-secure-jwt-secret"
-JWT_REFRESH_SECRET="your-secure-refresh-secret"
-APP_URL="http://localhost:3000"
-API_URL="http://localhost:4000"
-
-# Payments
-RAZORPAY_KEY_ID="rzp_test_..."
-RAZORPAY_KEY_SECRET="your_razorpay_secret"
-
-# Email Delivery (SMTP)
-SMTP_HOST="smtp.gmail.com"
-SMTP_PORT=587
-SMTP_USER="your-email@gmail.com"
-SMTP_PASS="your-app-password"
-```
-
-### 4. Boot Services
-```bash
-# Create shared proxy network expected by infra/docker-compose.yml
 docker network create proxy
-
-# Launch containers
-docker compose up -d
+docker compose -f infra/docker-compose.yml up -d
 ```
 
-### 5. Apply Database Schema
+### Verify Changes (Matches CI)
 ```bash
-docker exec -it codehost-api npx prisma migrate deploy --schema=./database/prisma/schema.prisma
-```
-
-### 6. Run Automated Tests and Build Verification
-```bash
-# Run unit and integration test suites
-npm test --workspaces --if-present
-
-# Compile TypeScript and production builds
-npm run build --workspaces --if-present
+npm ci
+DATABASE_URL=postgresql://user:pass@localhost:5432/codehost npx prisma generate --schema=database/prisma/schema.prisma
+DATABASE_URL=postgresql://user:pass@localhost:5432/codehost npx prisma validate --schema=database/prisma/schema.prisma
+npm run lint --workspace=frontend
+NEXT_PUBLIC_API_URL=https://api.code-host.online npm run build
+npm test
 ```
 
 ---
@@ -218,51 +170,35 @@ npm run build --workspaces --if-present
 
 ```text
 CodeHost/
-├── backend/                  # Express TypeScript API server (@codehost/api)
-│   ├── src/
-│   │   ├── lib/              # Email templates, validation, socket registry
-│   │   ├── routes/           # Auth, Projects, Deployments, Billing, MCP, Admin
-│   │   └── services/         # Docker builder/runner, lifecycle, Razorpay
-├── billing/                  # Standalone billing micro-worker
-├── database/                 # Top-level Prisma schema, migrations, client (@codehost/database)
-├── frontend/                 # Next.js 16 Web Application (@codehost/web)
-│   ├── public/               # Static assets, Devicon SVGs, llms.txt
-│   └── src/
-│       ├── app/              # App Router pages (Landing, Dashboard, Billing, Docs)
-│       └── components/       # Layouts, navigation, brand components, consoles
-├── packages/                 # Shared monorepo packages
-│   ├── config/               # Environment schemas and resource tier definitions
-│   ├── docker/               # Dockerode singleton and log demuxer
-│   ├── logger/               # Pino structured logging with field redaction
-│   ├── redis/                # Shared Redis client
-│   └── types/                # Shared TypeScript interfaces
-├── infra/                    # Docker Compose, Nginx proxy, monitoring configs
-└── README.md                 # Project documentation
+├── backend/         # Express TypeScript API server (@codehost/api) & unit tests
+├── billing/         # Standalone billing service (@codehost/billing)
+├── database/        # Prisma schema, migrations, and client (@codehost/database)
+├── docs/            # Platform technical documentation (Markdown)
+├── frontend/        # Next.js 16 web application (web) & llms*.txt
+├── infra/           # Docker Compose, .env.example, custom error pages
+├── packages/        # Shared packages: config, docker, logger, redis, types
+├── .github/         # CI/CD workflow (deploy.yml)
+├── AGENT.md         # Instructions for AI coding agents contributing to CodeHost
+├── Dockerfile       # Multi-stage build (deps, api-builder, web-builder, api, web)
+├── turbo.json       # Turborepo task pipeline
+└── package.json     # npm workspaces root
 ```
-
----
-
-## Security and Container Isolation
-
-- **Sandboxed Execution**: Workloads run inside unprivileged, isolated Docker containers with memory limits and CPU quotas.
-- **Resource Clamping**: Kernel cgroup enforcement prevents noisy-neighbor resource starvation.
-- **Network Isolation**: Workloads communicate strictly through isolated Docker bridges without access to the host network.
 
 ---
 
 ## Contributing
 
-Contributions, issues, and feature requests are welcome:
-1. Fork the repository.
-2. Create your branch (`git checkout -b feature/your-feature`).
-3. Commit your changes (`git commit -m 'feat: add your feature'`).
-4. Push to your branch (`git push origin feature/your-feature`).
-5. Open a Pull Request.
+Contributions, bug reports, and feature PRs are welcome:
+1. Fork [`CodeHost-Online/CodeHost`](https://github.com/CodeHost-Online/CodeHost).
+2. Create a feature branch (`git checkout -b feat/your-change`).
+3. Follow repository conventions and verify all CI checks pass locally.
+4. **Using an AI coding agent?** Point it at [`AGENT.md`](AGENT.md) first so it respects platform invariants, ESM rules, React Compiler lint checks, and security guards.
+5. Open a Pull Request against `main`.
 
 ---
 
 ## License
 
-Distributed under the **MIT License**. See `LICENSE` for details.
+Distributed under the **MIT License**. See [`LICENSE`](LICENSE) for details.
 
-Developed by [Arsh Pathan](https://github.com/ArshPathan) and the Code Host Community.
+Maintained by [CodeHost Online](https://github.com/CodeHost-Online) — founded by [Arsh Pathan](https://github.com/Arsh-Pathan).
