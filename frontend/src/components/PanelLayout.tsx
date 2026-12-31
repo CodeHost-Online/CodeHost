@@ -231,7 +231,7 @@ export default function PanelLayout({
   const tierLabel = effectiveUser ? (effectiveUser.tier || 'FREE').toUpperCase() : null;
 
   return (
-    <div className="min-h-screen bg-[#FAFAFA] dark:bg-[#0A0B0F] flex font-sans text-[#0A0B0F] dark:text-slate-50 selection:bg-blue-100 dark:selection:bg-blue-900/60 selection:text-blue-900 dark:selection:text-blue-100 relative overflow-x-hidden">
+    <div className="min-h-screen bg-[#FAFAFA] dark:bg-[#0A0B0F] flex font-sans text-[#0A0B0F] dark:text-slate-50 selection:bg-blue-100 dark:selection:bg-blue-900/60 selection:text-blue-900 dark:selection:text-blue-100 relative overflow-x-clip">
       {/* Mobile Drawer Backdrop */}
       {isMobileOpen && (
         <div

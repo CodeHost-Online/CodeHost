@@ -600,10 +600,10 @@ function BillingContent() {
               return (
                 <div
                   key={pkg.credits}
-                  className={`bg-white rounded-3xl p-6 sm:p-7 shadow-xs transition-all flex flex-col justify-between relative group ${
+                  className={`bg-white dark:bg-[#11131A] rounded-3xl p-6 sm:p-7 shadow-xs transition-all flex flex-col justify-between relative group ${
                     isPopular 
                       ? 'border-2 border-blue-600 shadow-lg shadow-blue-500/10 ring-4 ring-blue-500/10' 
-                      : 'border border-slate-200 hover:border-slate-300 hover:shadow-md'
+                      : 'border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 hover:shadow-md'
                   }`}
                 >
                   {isPopular && (
@@ -647,7 +647,7 @@ function BillingContent() {
 
                     <div className="h-6 mb-4">
                       {pkg.savings ? (
-                        <span className="inline-block px-2.5 py-0.5 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 border border-emerald-100 text-[10px] font-black uppercase tracking-wider rounded-full">
+                        <span className="inline-block px-2.5 py-0.5 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400 border border-emerald-100 dark:border-emerald-800/60 text-[10px] font-black uppercase tracking-wider rounded-full">
                           {pkg.savings}
                         </span>
                       ) : (
@@ -673,7 +673,7 @@ function BillingContent() {
                     className={`w-full py-3.5 rounded-2xl text-xs font-black uppercase tracking-wider transition-all flex items-center justify-center space-x-2 cursor-pointer active:scale-95 ${
                       isPopular
                         ? 'bg-[#0052FF] hover:bg-blue-700 text-white shadow-sm'
-                        : 'bg-slate-100 hover:bg-slate-900 hover:text-white text-slate-900'
+                        : 'bg-slate-100 dark:bg-slate-800 hover:bg-slate-900 dark:hover:bg-slate-700 hover:text-white text-slate-900 dark:text-slate-100'
                     } disabled:opacity-50`}
                   >
                     {purchasing === pkg.credits ? (
@@ -714,7 +714,7 @@ function BillingContent() {
                       className={`px-3 py-1 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                         parsedCustomCredits === preset
                           ? 'bg-blue-600 text-white shadow-sm'
-                          : 'bg-white border border-slate-200 text-slate-700 hover:border-blue-400'
+                          : 'bg-white dark:bg-[#11131A] border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 hover:border-blue-400'
                       }`}
                     >
                       +{preset} cr
@@ -822,7 +822,7 @@ function BillingContent() {
               <button
                 onClick={() => setSelectedTxFilter('all')}
                 className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-                  selectedTxFilter === 'all' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-500 hover:text-slate-800'
+                  selectedTxFilter === 'all' ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-xs' : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
                 }`}
               >
                 All
@@ -830,7 +830,7 @@ function BillingContent() {
               <button
                 onClick={() => setSelectedTxFilter('purchase')}
                 className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-                  selectedTxFilter === 'purchase' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-500 hover:text-slate-800'
+                  selectedTxFilter === 'purchase' ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-xs' : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
                 }`}
               >
                 Purchases
@@ -838,7 +838,7 @@ function BillingContent() {
               <button
                 onClick={() => setSelectedTxFilter('tier_charge')}
                 className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-                  selectedTxFilter === 'tier_charge' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-500 hover:text-slate-800'
+                  selectedTxFilter === 'tier_charge' ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-xs' : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
                 }`}
               >
                 Usage Charges
@@ -846,7 +846,7 @@ function BillingContent() {
               <button
                 onClick={() => setSelectedTxFilter('other')}
                 className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-                  selectedTxFilter === 'other' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-500 hover:text-slate-800'
+                  selectedTxFilter === 'other' ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-xs' : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
                 }`}
               >
                 Bonuses &amp; Refunds
@@ -865,7 +865,7 @@ function BillingContent() {
               <div className="overflow-x-auto">
                 <table className="w-full">
                   <thead>
-                    <tr className="border-b border-slate-100 dark:border-slate-800/80 bg-slate-50/70 text-[10px] font-black uppercase tracking-wider text-slate-400">
+                    <tr className="border-b border-slate-100 dark:border-slate-800/80 bg-slate-50/70 dark:bg-slate-900/60 text-[10px] font-black uppercase tracking-wider text-slate-400">
                       <th className="text-left p-4 pl-6">Date</th>
                       <th className="text-left p-4">Type</th>
                       <th className="text-left p-4">Description</th>
@@ -877,23 +877,23 @@ function BillingContent() {
                     {filteredTransactions.map((tx) => {
                       const isCredit = tx.amount > 0;
                       return (
-                        <tr key={tx.id} className="hover:bg-slate-50/70 transition-colors">
+                        <tr key={tx.id} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/50 transition-colors">
                           <td className="p-4 pl-6 text-xs font-medium text-slate-500 dark:text-slate-400 whitespace-nowrap">
                             {new Date(tx.createdAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}
                           </td>
                           <td className="p-4 whitespace-nowrap">
                             <span className={`inline-flex items-center space-x-1 px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider ${
-                              tx.type === 'purchase' ? 'bg-blue-50 text-blue-700 border border-blue-100' :
-                              tx.type === 'tier_charge' ? 'bg-amber-50 text-amber-700 border border-amber-100' :
-                              tx.type === 'refund' ? 'bg-emerald-50 text-emerald-700 border border-emerald-100' :
-                              'bg-slate-100 text-slate-700'
+                              tx.type === 'purchase' ? 'bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border border-blue-100 dark:border-blue-800/60' :
+                              tx.type === 'tier_charge' ? 'bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 border border-amber-100 dark:border-amber-800/60' :
+                              tx.type === 'refund' ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-100 dark:border-emerald-800/60' :
+                              'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300'
                             }`}>
                               <span>{tx.type.replace('_', ' ')}</span>
                             </span>
                           </td>
                           <td className="p-4 text-xs font-medium text-slate-700 dark:text-slate-200">{tx.description || '-'}</td>
                           <td className="p-4 text-right whitespace-nowrap">
-                            <span className={`inline-flex items-center space-x-0.5 text-xs font-black font-mono ${isCredit ? 'text-emerald-600' : 'text-slate-900'}`}>
+                            <span className={`inline-flex items-center space-x-0.5 text-xs font-black font-mono ${isCredit ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-900 dark:text-slate-100'}`}>
                               {isCredit ? <ArrowUpRight size={13} /> : <ArrowDownRight size={13} className="text-slate-400" />}
                               <span>{isCredit ? '+' : ''}{tx.amount} cr</span>
                             </span>

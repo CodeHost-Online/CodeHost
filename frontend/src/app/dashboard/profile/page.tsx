@@ -318,13 +318,13 @@ export default function ProfilePage() {
                 </div>
               </div>
             ) : certStatus?.eligible ? (
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 bg-emerald-50/60 p-5 rounded-2xl border border-emerald-200 dark:border-emerald-800/70">
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 bg-emerald-50/60 dark:bg-emerald-950/35 p-5 rounded-2xl border border-emerald-200 dark:border-emerald-800/70">
                 <div className="space-y-1">
-                  <div className="flex items-center gap-1.5 text-xs font-bold text-emerald-900">
-                    <Sparkles size={14} className="text-emerald-600" />
+                  <div className="flex items-center gap-1.5 text-xs font-bold text-emerald-900 dark:text-emerald-300">
+                    <Sparkles size={14} className="text-emerald-600 dark:text-emerald-400" />
                     <span>Certificate Unlocked &amp; Ready to Claim!</span>
                   </div>
-                  <p className="text-xs text-emerald-800/80">
+                  <p className="text-xs text-emerald-800/80 dark:text-emerald-200/80">
                     You deployed on CodeHost! Claim your official verified certificate with a scannable QR code and add it to your LinkedIn profile.
                   </p>
                 </div>
@@ -403,7 +403,7 @@ export default function ProfilePage() {
               <div className="space-y-4">
                 {/* Google Account Card */}
                 <div className={`p-4 rounded-2xl border flex items-center justify-between transition-all ${
-                  isGoogleConnected ? 'bg-slate-50 border-slate-200' : 'bg-slate-50/50 border-slate-100 opacity-75'
+                  isGoogleConnected ? 'bg-slate-50 dark:bg-slate-900/60 border-slate-200 dark:border-slate-800' : 'bg-slate-50/50 dark:bg-slate-900/40 border-slate-100 dark:border-slate-800/80 opacity-85'
                 }`}>
                   <div className="flex items-center space-x-3">
                     <div className="w-10 h-10 bg-white dark:bg-[#11131A] rounded-xl flex items-center justify-center border border-slate-200 dark:border-slate-800 shadow-xs shrink-0">
@@ -423,7 +423,7 @@ export default function ProfilePage() {
 
                 {/* GitHub Account Card */}
                 <div className={`p-4 rounded-2xl border flex items-center justify-between transition-all ${
-                  isGithubConnected ? 'bg-slate-50 border-slate-200' : 'bg-slate-50/50 border-slate-100 opacity-75'
+                  isGithubConnected ? 'bg-slate-50 dark:bg-slate-900/60 border-slate-200 dark:border-slate-800' : 'bg-slate-50/50 dark:bg-slate-900/40 border-slate-100 dark:border-slate-800/80 opacity-85'
                 }`}>
                   <div className="flex items-center space-x-3">
                     <div className="w-10 h-10 bg-white dark:bg-[#11131A] rounded-xl flex items-center justify-center border border-slate-200 dark:border-slate-800 shadow-xs shrink-0">

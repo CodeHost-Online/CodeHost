@@ -328,7 +328,15 @@ export default function ReferralsPage() {
               alt="Refer friends and earn CodeHost credits"
               width={400}
               height={300}
-              className="w-full max-w-[260px] h-auto object-contain mix-blend-multiply dark:mix-blend-normal dark:invert dark:hue-rotate-180 dark:brightness-95 dark:contrast-110 rounded-xl"
+              className="block dark:hidden w-full max-w-[260px] h-auto object-contain mix-blend-multiply rounded-xl"
+            />
+            <Image
+              src="/illustrations/refer-friends-dark-v2.jpg"
+              alt="Refer friends and earn CodeHost credits"
+              width={400}
+              height={300}
+              unoptimized
+              className="hidden dark:block w-full max-w-[260px] h-auto object-contain rounded-xl"
             />
           </div>
           </div>
