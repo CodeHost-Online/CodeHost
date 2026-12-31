@@ -60,44 +60,44 @@ export default function OverviewMetricsBar({
   const formattedCpus = Number.isInteger(totalCpus) ? `${totalCpus}` : totalCpus.toFixed(1);
 
   return (
-    <div className="bg-white rounded-2xl border border-slate-200/85 overflow-hidden shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
+    <div className="bg-white dark:bg-[#11151E] rounded-2xl border border-slate-200/85 dark:border-[#232A3A] overflow-hidden shadow-[0_1px_2px_rgba(15,23,42,0.03)] dark:shadow-none">
       <div className="grid grid-cols-2 xl:grid-cols-4">
         {/* 1. Active Projects */}
-        <div className="p-4 sm:p-5 border-b border-r border-slate-200/80 xl:border-b-0 flex flex-col min-w-0">
+        <div className="p-4 sm:p-5 border-b border-r border-slate-200/80 dark:border-[#1B2230] xl:border-b-0 flex flex-col min-w-0">
           <div className="flex items-center justify-between gap-2">
             <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400 truncate">
               Active Projects
             </span>
             {onlineCount > 0 && (
-              <span className="inline-flex items-center space-x-1 text-[10px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200/80 px-1.5 py-0.5 rounded-md shrink-0">
+              <span className="inline-flex items-center space-x-1 text-[10px] font-semibold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-500/15 border border-emerald-200/80 dark:border-emerald-500/30 px-1.5 py-0.5 rounded-md shrink-0">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                 <span>Live</span>
               </span>
             )}
           </div>
           <div className="mt-2 flex items-baseline space-x-1">
-            <span className="text-2xl font-bold text-[#0A0B0F] tracking-tight font-mono tabular-nums">
+            <span className="text-2xl font-bold text-[#0A0B0F] dark:text-slate-100 tracking-tight font-mono tabular-nums">
               {onlineCount}
             </span>
             <span className="text-xs font-mono font-medium text-slate-400 tabular-nums">
               / {projects.length === 0 ? serverLimit : projects.length}
             </span>
           </div>
-          <p className="mt-auto pt-2 text-[11px] text-slate-500 truncate">{activeSubtext}</p>
+          <p className="mt-auto pt-2 text-[11px] text-slate-500 dark:text-slate-400 truncate">{activeSubtext}</p>
         </div>
 
         {/* 2. Project Slots */}
-        <div className="p-4 sm:p-5 border-b border-slate-200/80 xl:border-b-0 xl:border-r flex flex-col min-w-0">
+        <div className="p-4 sm:p-5 border-b border-slate-200/80 dark:border-[#1B2230] xl:border-b-0 xl:border-r flex flex-col min-w-0">
           <div className="flex items-center justify-between gap-1.5 min-w-0">
             <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400 truncate">
               Slots
             </span>
             {isLimitReached ? (
-              <span className="text-[10px] font-semibold text-amber-700 bg-amber-50 border border-amber-200/80 px-1.5 py-0.5 rounded-md whitespace-nowrap shrink-0">
+              <span className="text-[10px] font-semibold text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-500/15 border border-amber-200/80 dark:border-amber-500/30 px-1.5 py-0.5 rounded-md whitespace-nowrap shrink-0">
                 Full
               </span>
             ) : (
-              <span className="text-[10px] font-mono font-medium text-slate-500 tabular-nums whitespace-nowrap shrink-0">
+              <span className="text-[10px] font-mono font-medium text-slate-500 dark:text-slate-400 tabular-nums whitespace-nowrap shrink-0">
                 {serverLimit - projects.length} free
               </span>
             )}
@@ -105,7 +105,7 @@ export default function OverviewMetricsBar({
 
           <div className="mt-2 flex items-center justify-between gap-2">
             <div className="flex items-baseline space-x-1">
-              <span className="text-2xl font-bold text-[#0A0B0F] tracking-tight font-mono tabular-nums">
+              <span className="text-2xl font-bold text-[#0A0B0F] dark:text-slate-100 tracking-tight font-mono tabular-nums">
                 {projects.length}
               </span>
               <span className="text-xs font-mono font-medium text-slate-400 tabular-nums">
@@ -118,7 +118,7 @@ export default function OverviewMetricsBar({
                 type="button"
                 onClick={onUnlockSlot}
                 disabled={unlockingSlot}
-                className="inline-flex items-center space-x-1 px-2 py-1 rounded-lg bg-blue-50 hover:bg-[#0052FF] text-[#0052FF] hover:text-white border border-blue-200/80 hover:border-[#0052FF] text-[11px] font-semibold transition-colors cursor-pointer disabled:opacity-50 shrink-0"
+                className="inline-flex items-center space-x-1 px-2 py-1 rounded-lg bg-blue-50 dark:bg-blue-500/15 hover:bg-[#0052FF] dark:hover:bg-[#0052FF] text-[#0052FF] dark:text-[#8AB4FF] hover:text-white border border-blue-200/80 dark:border-blue-500/30 hover:border-[#0052FF] text-[11px] font-semibold transition-colors cursor-pointer disabled:opacity-50 shrink-0"
               >
                 {unlockingSlot ? (
                   <Loader2 size={11} className="animate-spin" />
@@ -139,14 +139,14 @@ export default function OverviewMetricsBar({
                     <span
                       key={idx}
                       className={`h-1.5 flex-1 rounded-full transition-colors ${
-                        used ? (isLimitReached ? 'bg-amber-500' : 'bg-[#0052FF]') : 'bg-slate-100'
+                        used ? (isLimitReached ? 'bg-amber-500' : 'bg-[#0052FF]') : 'bg-slate-100 dark:bg-[#1C2230]'
                       }`}
                     />
                   );
                 })}
               </div>
             ) : (
-              <div className="h-1.5 w-full bg-slate-100 rounded-full overflow-hidden">
+              <div className="h-1.5 w-full bg-slate-100 dark:bg-[#1C2230] rounded-full overflow-hidden">
                 <div
                   className={`h-full rounded-full transition-all duration-300 ${
                     isLimitReached ? 'bg-amber-500' : 'bg-[#0052FF]'
@@ -159,20 +159,20 @@ export default function OverviewMetricsBar({
         </div>
 
         {/* 3. Allocated Compute */}
-        <div className="p-4 sm:p-5 border-r border-slate-200/80 flex flex-col min-w-0">
+        <div className="p-4 sm:p-5 border-r border-slate-200/80 dark:border-[#1B2230] flex flex-col min-w-0">
           <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400 truncate">
             Compute
           </span>
           <div className="mt-2 flex items-baseline gap-1.5 flex-wrap">
-            <span className="text-base sm:text-lg font-bold text-[#0A0B0F] tracking-tight font-mono tabular-nums whitespace-nowrap">
+            <span className="text-base sm:text-lg font-bold text-[#0A0B0F] dark:text-slate-100 tracking-tight font-mono tabular-nums whitespace-nowrap">
               {projects.length === 0 ? '0 vCPU' : `${formattedCpus} vCPU`}
             </span>
-            <span className="text-slate-300 font-mono">·</span>
-            <span className="text-sm font-semibold text-slate-700 font-mono tabular-nums whitespace-nowrap">
+            <span className="text-slate-300 dark:text-slate-600 font-mono">·</span>
+            <span className="text-sm font-semibold text-slate-700 dark:text-slate-300 font-mono tabular-nums whitespace-nowrap">
               {projects.length === 0 ? '0 MB' : formatRamMb(totalRamMb)}
             </span>
           </div>
-          <p className="mt-auto pt-2 text-[10.5px] sm:text-[11px] text-slate-500 font-mono leading-snug">
+          <p className="mt-auto pt-2 text-[10.5px] sm:text-[11px] text-slate-500 dark:text-slate-400 font-mono leading-snug">
             {totalStorageGb} GB NVMe · {projects.length} {projects.length === 1 ? 'project' : 'projects'}
           </p>
         </div>
@@ -186,18 +186,18 @@ export default function OverviewMetricsBar({
             <button
               type="button"
               onClick={onOpenTopUp}
-              className="text-[11px] font-semibold text-[#0052FF] hover:text-blue-700 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+              className="text-[11px] font-semibold text-[#0052FF] dark:text-[#5B94FF] hover:text-blue-700 dark:hover:text-[#8AB4FF] transition-colors cursor-pointer whitespace-nowrap shrink-0"
             >
               + Top up
             </button>
           </div>
           <div className="mt-2 flex items-baseline space-x-1">
-            <span className="text-2xl font-bold text-[#0A0B0F] tracking-tight font-mono tabular-nums">
+            <span className="text-2xl font-bold text-[#0A0B0F] dark:text-slate-100 tracking-tight font-mono tabular-nums">
               {walletBalance}
             </span>
             <span className="text-xs font-mono font-semibold text-slate-400">cr</span>
           </div>
-          <p className="mt-auto pt-2 text-[11px] text-slate-500 truncate">
+          <p className="mt-auto pt-2 text-[11px] text-slate-500 dark:text-slate-400 truncate">
             {monthlyCredits > 0 ? `${monthlyCredits} cr/mo est.` : 'Free tier · ₹0/mo'}
           </p>
         </div>

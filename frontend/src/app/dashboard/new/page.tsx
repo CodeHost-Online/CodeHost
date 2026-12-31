@@ -212,10 +212,10 @@ function NewProjectContent() {
     >
       <div className="max-w-4xl mx-auto py-4 sm:py-6 space-y-6">
         {user && user.emailVerified === false && (
-          <div className="rounded-2xl bg-amber-50 border border-amber-200 p-4 flex items-center justify-between gap-4">
+          <div className="rounded-2xl bg-amber-50 dark:bg-amber-500/15 border border-amber-200 dark:border-amber-500/30 p-4 flex items-center justify-between gap-4">
             <div>
-              <p className="text-sm font-bold text-amber-900">Email verification required</p>
-              <p className="text-xs text-amber-700 mt-0.5">
+              <p className="text-sm font-bold text-amber-900 dark:text-amber-100">Email verification required</p>
+              <p className="text-xs text-amber-700 dark:text-amber-200/90 mt-0.5">
                 Please verify your email address before deploying your server. Check your inbox or return to the dashboard to resend the link.
               </p>
             </div>
@@ -225,15 +225,15 @@ function NewProjectContent() {
         {tiersLoading && (
           <div className="space-y-6 animate-pulse">
             <div className="flex items-center justify-center gap-6 pb-2">
-              <div className="h-9 w-36 bg-slate-200/70 rounded-xl" />
-              <div className="w-12 h-px bg-slate-200" />
-              <div className="h-9 w-40 bg-slate-200/70 rounded-xl" />
+              <div className="h-9 w-36 bg-slate-200/70 dark:bg-[#1B2230] rounded-xl" />
+              <div className="w-12 h-px bg-slate-200 dark:bg-[#232A3A]" />
+              <div className="h-9 w-40 bg-slate-200/70 dark:bg-[#1B2230] rounded-xl" />
             </div>
-            <div className="bg-white rounded-3xl border border-slate-200/90 p-8 sm:p-10 space-y-6">
-              <div className="h-8 w-64 bg-slate-100 rounded-xl mx-auto" />
-              <div className="h-14 max-w-2xl bg-slate-100 rounded-2xl mx-auto" />
+            <div className="bg-white dark:bg-[#11151E] rounded-3xl border border-slate-200/90 dark:border-[#232A3A] p-8 sm:p-10 space-y-6">
+              <div className="h-8 w-64 bg-slate-100 dark:bg-[#1B2230] rounded-xl mx-auto" />
+              <div className="h-14 max-w-2xl bg-slate-100 dark:bg-[#1B2230] rounded-2xl mx-auto" />
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 max-w-3xl mx-auto">
-                {[1, 2, 3].map((n) => <div key={n} className="h-24 bg-slate-100 rounded-2xl" />)}
+                {[1, 2, 3].map((n) => <div key={n} className="h-24 bg-slate-100 dark:bg-[#1B2230] rounded-2xl" />)}
               </div>
             </div>
           </div>
@@ -242,16 +242,16 @@ function NewProjectContent() {
         {!tiersLoading && (
           <>
             {isLimitReached && (
-              <div className="rounded-2xl bg-white border border-amber-300 p-5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="rounded-2xl bg-white dark:bg-[#11151E] border border-amber-300 dark:border-amber-500/40 p-5 shadow-xs dark:shadow-none flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div className="flex items-start space-x-3">
-                  <div className="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200 text-amber-600 flex items-center justify-center shrink-0">
+                  <div className="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-500/15 border border-amber-200 dark:border-amber-500/30 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
                     <AlertTriangle size={18} />
                   </div>
                   <div>
-                    <p className="text-sm font-black text-slate-900">
+                    <p className="text-sm font-black text-slate-900 dark:text-slate-100">
                       Project slot limit reached ({projectCount} / {serverLimit})
                     </p>
-                    <p className="text-xs text-slate-600 mt-0.5">
+                    <p className="text-xs text-slate-600 dark:text-slate-400 mt-0.5">
                       Unlock an extra permanent project slot for 25 credits, or delete an unused app from your dashboard.
                     </p>
                   </div>
@@ -264,7 +264,7 @@ function NewProjectContent() {
                     className={`px-4 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider cursor-pointer disabled:opacity-50 transition-colors ${
                       resolvedWalletBalance >= 25
                         ? 'bg-[#0052FF] hover:bg-blue-700 text-white'
-                        : 'bg-slate-100 hover:bg-slate-200 text-slate-700'
+                        : 'bg-slate-100 dark:bg-[#1C2230] hover:bg-slate-200 dark:hover:bg-[#242C3D] text-slate-700 dark:text-slate-200'
                     }`}
                   >
                     {unlockingSlot ? 'Unlocking...' : 'Unlock +1 Slot (25 cr)'}
@@ -275,7 +275,7 @@ function NewProjectContent() {
                     className={`px-4 py-2.5 rounded-xl text-xs font-bold cursor-pointer transition-colors ${
                       resolvedWalletBalance < 25
                         ? 'bg-[#0052FF] hover:bg-blue-700 text-white'
-                        : 'bg-slate-100 hover:bg-slate-200 text-slate-800'
+                        : 'bg-slate-100 dark:bg-[#1C2230] hover:bg-slate-200 dark:hover:bg-[#242C3D] text-slate-800 dark:text-slate-200'
                     }`}
                   >
                     Buy Credits
@@ -304,15 +304,15 @@ function NewProjectContent() {
                       >
                         <span className={`flex h-9 w-9 items-center justify-center rounded-xl shadow-xs transition-all ${
                           step === s.id ? 'bg-[#0052FF] text-white' :
-                          step > s.id ? 'bg-emerald-500 text-white' : 'bg-slate-200 text-slate-500'
+                          step > s.id ? 'bg-emerald-500 text-white' : 'bg-slate-200 dark:bg-[#1C2230] text-slate-500 dark:text-slate-400'
                         }`}>
                           {step > s.id ? <Check size={18} /> : <s.icon size={17} />}
                         </span>
-                        <span className={`text-xs sm:text-sm font-black tracking-tight ${step >= s.id ? 'text-slate-900' : 'text-slate-400'}`}>
+                        <span className={`text-xs sm:text-sm font-black tracking-tight ${step >= s.id ? 'text-slate-900 dark:text-slate-100' : 'text-slate-400'}`}>
                           {s.label}
                         </span>
                       </button>
-                      {idx === 0 && <div className="ml-4 sm:ml-8 w-8 sm:w-16 h-px bg-slate-200" />}
+                      {idx === 0 && <div className="ml-4 sm:ml-8 w-8 sm:w-16 h-px bg-slate-200 dark:bg-[#232A3A]" />}
                     </li>
                   );
                 })}
@@ -323,16 +323,16 @@ function NewProjectContent() {
 
         {/* Step 1: Name & Starter */}
         {!tiersLoading && step === 1 && (
-          <div className="bg-white rounded-3xl shadow-xs border border-slate-200/90 p-5 sm:p-8 lg:p-10 space-y-8">
+          <div className="bg-white dark:bg-[#11151E] rounded-3xl shadow-xs dark:shadow-none border border-slate-200/90 dark:border-[#232A3A] p-5 sm:p-8 lg:p-10 space-y-8">
             <div className="text-center max-w-lg mx-auto">
-              <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">Create a New Project</h2>
-              <p className="mt-2 text-sm text-slate-500 font-medium">
+              <h2 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-slate-100 tracking-tight">Create a New Project</h2>
+              <p className="mt-2 text-sm text-slate-500 dark:text-slate-400 font-medium">
                 Pick a subdomain to create your server. Upload a ZIP, connect GitHub, or push via MCP right after.
               </p>
             </div>
 
             {error && (
-              <div className="p-4 bg-rose-50 text-rose-700 rounded-2xl text-xs font-bold border border-rose-200 max-w-2xl mx-auto">
+              <div className="p-4 bg-rose-50 dark:bg-rose-500/15 text-rose-700 dark:text-rose-300 rounded-2xl text-xs font-bold border border-rose-200 dark:border-rose-500/30 max-w-2xl mx-auto">
                 {error}
               </div>
             )}
@@ -352,25 +352,25 @@ function NewProjectContent() {
                   maxLength={50}
                   value={name}
                   onChange={(e) => setName(e.target.value.replace(/[^a-zA-Z0-9-]/g, '').toLowerCase())}
-                  className={`block w-full rounded-2xl border-2 py-3.5 pl-11 pr-4 text-slate-900 font-bold focus:ring-0 transition-all outline-none bg-slate-50/70 focus:bg-white text-base sm:text-lg ${
+                  className={`block w-full rounded-2xl border-2 py-3.5 pl-11 pr-4 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 font-bold focus:ring-0 transition-all outline-none bg-slate-50/70 dark:bg-[#161B26] focus:bg-white dark:focus:bg-[#161B26] text-base sm:text-lg ${
                     nameError
-                      ? 'border-rose-300 focus:border-rose-500'
+                      ? 'border-rose-300 dark:border-rose-500/50 focus:border-rose-500'
                       : isNameValid
-                        ? 'border-emerald-300 focus:border-[#0052FF]'
-                        : 'border-slate-200 focus:border-[#0052FF]'
+                        ? 'border-emerald-300 dark:border-emerald-500/50 focus:border-[#0052FF]'
+                        : 'border-slate-200 dark:border-[#2B354B] focus:border-[#0052FF]'
                   }`}
                   placeholder="my-cool-app"
                 />
               </div>
               {nameError ? (
-                <p className="text-xs font-semibold text-rose-600 px-1">{nameError}</p>
+                <p className="text-xs font-semibold text-rose-600 dark:text-rose-400 px-1">{nameError}</p>
               ) : isNameValid ? (
-                <div className="px-3.5 py-2.5 bg-blue-50/60 rounded-xl border border-blue-100 flex items-center justify-between gap-2 text-xs">
-                  <span className="inline-flex items-center space-x-1.5 text-slate-600 font-medium truncate">
+                <div className="px-3.5 py-2.5 bg-blue-50/60 dark:bg-blue-500/15 rounded-xl border border-blue-100 dark:border-blue-500/30 flex items-center justify-between gap-2 text-xs">
+                  <span className="inline-flex items-center space-x-1.5 text-slate-600 dark:text-slate-300 font-medium truncate">
                     <Globe size={13} className="text-[#0052FF] shrink-0" />
-                    <span className="font-mono font-bold text-slate-900 truncate">https://{name}.code-host.online</span>
+                    <span className="font-mono font-bold text-slate-900 dark:text-slate-100 truncate">https://{name}.code-host.online</span>
                   </span>
-                  <span className="text-[10px] font-black uppercase tracking-wider text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full shrink-0">
+                  <span className="text-[10px] font-black uppercase tracking-wider text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-500/15 border border-emerald-200 dark:border-emerald-500/30 px-2 py-0.5 rounded-full shrink-0">
                     Valid
                   </span>
                 </div>
@@ -382,14 +382,14 @@ function NewProjectContent() {
             </div>
 
             {selectedTemplateId !== 'blank' && STARTER_TEMPLATES_MAP[selectedTemplateId] && (
-              <div className="max-w-2xl mx-auto px-3.5 py-2 rounded-xl bg-blue-50/70 border border-blue-200/80 flex items-center justify-between gap-2 text-xs">
-                <span className="font-semibold text-slate-700 truncate">
-                  Selected template: <strong className="text-[#0052FF]">{STARTER_TEMPLATES_MAP[selectedTemplateId].name}</strong>
+              <div className="max-w-2xl mx-auto px-3.5 py-2 rounded-xl bg-blue-50/70 dark:bg-blue-500/15 border border-blue-200/80 dark:border-blue-500/30 flex items-center justify-between gap-2 text-xs">
+                <span className="font-semibold text-slate-700 dark:text-slate-200 truncate">
+                  Selected template: <strong className="text-[#0052FF] dark:text-[#8AB4FF]">{STARTER_TEMPLATES_MAP[selectedTemplateId].name}</strong>
                 </span>
                 <button
                   type="button"
                   onClick={() => setSelectedTemplateId('blank')}
-                  className="text-[11px] font-bold text-slate-500 hover:text-slate-800 shrink-0 cursor-pointer"
+                  className="text-[11px] font-bold text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-100 shrink-0 cursor-pointer"
                 >
                   Change
                 </button>
@@ -412,16 +412,16 @@ function NewProjectContent() {
                   onClick={() => setSelectedTemplateId('blank')}
                   className={`p-3.5 rounded-2xl border text-left transition-all cursor-pointer ${
                     selectedTemplateId === 'blank'
-                      ? 'border-[#0052FF] bg-blue-50/50 ring-1 ring-[#0052FF]/20'
-                      : 'border-slate-200 bg-slate-50/40 hover:bg-white hover:border-slate-300'
+                      ? 'border-[#0052FF] dark:border-[#3B82F6] bg-blue-50/50 dark:bg-blue-500/15 ring-1 ring-[#0052FF]/20'
+                      : 'border-slate-200 dark:border-[#232A3A] bg-slate-50/40 dark:bg-[#161B26] hover:bg-white dark:hover:bg-[#1C2230] hover:border-slate-300 dark:hover:border-[#33405A]'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2 mb-1">
                     <span className="text-[10px] font-mono font-bold uppercase text-slate-500">Custom Code</span>
                     {selectedTemplateId === 'blank' && <Check size={14} className="text-[#0052FF]" />}
                   </div>
-                  <p className="text-xs font-bold text-slate-900">Blank Project</p>
-                  <p className="text-[11px] text-slate-500 mt-0.5 line-clamp-2">Upload a ZIP, import GitHub, or push via AI / MCP.</p>
+                  <p className="text-xs font-bold text-slate-900 dark:text-slate-100">Blank Project</p>
+                  <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-2">Upload a ZIP, import GitHub, or push via AI / MCP.</p>
                 </button>
                 {Object.values(STARTER_TEMPLATES_MAP).map((tpl) => {
                   const active = selectedTemplateId === tpl.id;
@@ -432,16 +432,16 @@ function NewProjectContent() {
                       onClick={() => setSelectedTemplateId(tpl.id)}
                       className={`p-3.5 rounded-2xl border text-left transition-all cursor-pointer ${
                         active
-                          ? 'border-[#0052FF] bg-blue-50/50 ring-1 ring-[#0052FF]/20'
-                          : 'border-slate-200 bg-slate-50/40 hover:bg-white hover:border-slate-300'
+                          ? 'border-[#0052FF] dark:border-[#3B82F6] bg-blue-50/50 dark:bg-blue-500/15 ring-1 ring-[#0052FF]/20'
+                          : 'border-slate-200 dark:border-[#232A3A] bg-slate-50/40 dark:bg-[#161B26] hover:bg-white dark:hover:bg-[#1C2230] hover:border-slate-300 dark:hover:border-[#33405A]'
                       }`}
                     >
                       <div className="flex items-center justify-between gap-2 mb-1">
                         <span className="text-[10px] font-mono font-bold uppercase text-slate-500 truncate">{tpl.tag}</span>
                         {active && <Check size={14} className="text-[#0052FF] shrink-0" />}
                       </div>
-                      <p className="text-xs font-bold text-slate-900 truncate">{tpl.name}</p>
-                      <p className="text-[11px] text-slate-500 mt-0.5 line-clamp-2">{tpl.description}</p>
+                      <p className="text-xs font-bold text-slate-900 dark:text-slate-100 truncate">{tpl.name}</p>
+                      <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-2">{tpl.description}</p>
                     </button>
                   );
                 })}
@@ -451,7 +451,7 @@ function NewProjectContent() {
             {/* Action Buttons */}
             <div className="max-w-md mx-auto space-y-3 pt-2">
               {isLimitReached && (
-                <div className="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 font-medium text-center">
+                <div className="p-3 rounded-xl bg-amber-50 dark:bg-amber-500/15 border border-amber-200 dark:border-amber-500/30 text-xs text-amber-900 dark:text-amber-200 font-medium text-center">
                   You&apos;ve used <strong>{projectCount} / {serverLimit}</strong> project slots. Delete an existing project or{' '}
                   <Link href="/dashboard/billing" className="font-bold underline hover:no-underline">upgrade / unlock a slot</Link> to create another.
                 </div>
@@ -487,7 +487,7 @@ function NewProjectContent() {
                   }
                 }}
                 disabled={loading || unlockingSlot || (!isLimitReached && !isNameValid)}
-                className="w-full rounded-2xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 px-6 py-3.5 text-xs font-bold disabled:opacity-40 disabled:cursor-not-allowed transition-all flex items-center justify-center space-x-2 cursor-pointer"
+                className="w-full rounded-2xl border border-slate-200 dark:border-[#232A3A] bg-white dark:bg-[#161B26] hover:bg-slate-50 dark:hover:bg-[#1C2230] text-slate-700 dark:text-slate-200 px-6 py-3.5 text-xs font-bold disabled:opacity-40 disabled:cursor-not-allowed transition-all flex items-center justify-center space-x-2 cursor-pointer"
               >
                 <span>{isLimitReached ? (unlockingSlot ? 'Unlocking Slot...' : 'Unlock +1 Slot (25 cr)') : 'Customize Plan & 24/7 Uptime'}</span>
                 <ArrowRight size={14} />
@@ -502,27 +502,27 @@ function NewProjectContent() {
 
         {/* Step 2: Tier Selection */}
         {step === 2 && (
-          <div className="bg-white rounded-3xl shadow-xs border border-slate-200/90 p-5 sm:p-8 lg:p-10">
+          <div className="bg-white dark:bg-[#11151E] rounded-3xl shadow-xs dark:shadow-none border border-slate-200/90 dark:border-[#232A3A] p-5 sm:p-8 lg:p-10">
             <div className="text-center mb-6">
-              <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">Choose a Plan</h2>
-              <p className="mt-2 text-sm text-slate-500 font-medium">
-                Wallet balance: <span className="font-black text-slate-900">{resolvedWalletBalance} credits</span>
+              <h2 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-slate-100 tracking-tight">Choose a Plan</h2>
+              <p className="mt-2 text-sm text-slate-500 dark:text-slate-400 font-medium">
+                Wallet balance: <span className="font-black text-slate-900 dark:text-slate-100">{resolvedWalletBalance} credits</span>
               </p>
             </div>
 
             {/* Project Summary Bar */}
-            <div className="max-w-2xl mx-auto mb-8 px-4 py-3 rounded-2xl bg-slate-50 border border-slate-200/80 flex flex-wrap items-center justify-between gap-2 text-xs">
-              <div className="flex items-center space-x-2 font-mono font-bold text-slate-800">
+            <div className="max-w-2xl mx-auto mb-8 px-4 py-3 rounded-2xl bg-slate-50 dark:bg-[#161B26] border border-slate-200/80 dark:border-[#232A3A] flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div className="flex items-center space-x-2 font-mono font-bold text-slate-800 dark:text-slate-200">
                 <Globe size={14} className="text-[#0052FF]" />
                 <span>{name}.code-host.online</span>
               </div>
-              <span className="px-2.5 py-0.5 rounded-full bg-white border border-slate-200 font-bold text-slate-600">
+              <span className="px-2.5 py-0.5 rounded-full bg-white dark:bg-[#1C2230] border border-slate-200 dark:border-[#2B354B] font-bold text-slate-600 dark:text-slate-300">
                 Free Auto-HTTPS
               </span>
             </div>
 
             {error && (
-              <div className="p-4 bg-rose-50 text-rose-700 rounded-2xl text-xs font-bold border border-rose-200 mb-6">
+              <div className="p-4 bg-rose-50 dark:bg-rose-500/15 text-rose-700 dark:text-rose-300 rounded-2xl text-xs font-bold border border-rose-200 dark:border-rose-500/30 mb-6">
                 {error}
               </div>
             )}
@@ -530,7 +530,7 @@ function NewProjectContent() {
             {tiersLoading ? (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8 animate-pulse">
                 {[1, 2, 3, 4].map((n) => (
-                  <div key={n} className="h-56 rounded-2xl bg-slate-100 border border-slate-200" />
+                  <div key={n} className="h-56 rounded-2xl bg-slate-100 dark:bg-[#1B2230] border border-slate-200 dark:border-[#232A3A]" />
                 ))}
               </div>
             ) : (
@@ -543,8 +543,8 @@ function NewProjectContent() {
                       key={t.id}
                       className={`relative rounded-2xl border-2 text-left transition-all flex flex-col justify-between ${
                         isSelected
-                          ? 'border-[#0052FF] bg-blue-50/40 shadow-md shadow-blue-500/10'
-                          : 'border-slate-200/80 hover:border-slate-300 bg-white'
+                          ? 'border-[#0052FF] dark:border-[#3B82F6] bg-blue-50/40 dark:bg-blue-500/15 shadow-md shadow-blue-500/10 dark:shadow-none'
+                          : 'border-slate-200/80 dark:border-[#232A3A] hover:border-slate-300 dark:hover:border-[#33405A] bg-white dark:bg-[#161B26]'
                       } ${!canAfford ? 'opacity-80' : ''}`}
                     >
                       <button
@@ -557,20 +557,20 @@ function NewProjectContent() {
                             <Check size={14} className="text-white" />
                           </div>
                         )}
-                        <h3 className="text-lg font-black text-slate-900 mb-0.5">{t.label}</h3>
-                        <p className="text-[11px] font-medium text-slate-500 mb-3">
+                        <h3 className="text-lg font-black text-slate-900 dark:text-slate-100 mb-0.5">{t.label}</h3>
+                        <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400 mb-3">
                           {t.creditsPerMonth === 0 ? '7-day renewable cycle' : '24/7 always-on + custom domain'}
                         </p>
-                        <div className="text-2xl font-black text-slate-900 mb-4">
+                        <div className="text-2xl font-black text-slate-900 dark:text-slate-100 mb-4">
                           {t.creditsPerMonth === 0 ? (
-                            <span className="text-emerald-600">Free</span>
+                            <span className="text-emerald-600 dark:text-emerald-400">Free</span>
                           ) : (
                             <>
                               {t.creditsPerMonth} <span className="text-xs font-bold text-slate-400">cr/mo</span>
                             </>
                           )}
                         </div>
-                        <div className="space-y-2 text-xs text-slate-600">
+                        <div className="space-y-2 text-xs text-slate-600 dark:text-slate-300">
                           <div className="flex items-center space-x-2">
                             <HardDrive size={12} className="text-blue-500 shrink-0" />
                             <span>{formatBytes(t.memory)} RAM</span>
@@ -593,15 +593,15 @@ function NewProjectContent() {
                         )}
                       </button>
                       {!canAfford && t.creditsPerMonth > 0 && (
-                        <div className="mx-5 mb-4 pt-2 border-t border-slate-100 flex items-center justify-between">
-                          <span className="text-[10px] font-bold text-rose-600">Low balance</span>
+                        <div className="mx-5 mb-4 pt-2 border-t border-slate-100 dark:border-[#1B2230] flex items-center justify-between">
+                          <span className="text-[10px] font-bold text-rose-600 dark:text-rose-400">Low balance</span>
                           <button
                             type="button"
                             onClick={() => {
                               setTopUpCredits(t.creditsPerMonth - resolvedWalletBalance);
                               setIsTopUpOpen(true);
                             }}
-                            className="inline-flex items-center space-x-1 text-[10px] font-black uppercase tracking-wider text-blue-600 bg-blue-50 px-2 py-0.5 rounded-lg hover:bg-blue-100 transition-colors cursor-pointer"
+                            className="inline-flex items-center space-x-1 text-[10px] font-black uppercase tracking-wider text-blue-600 dark:text-[#8AB4FF] bg-blue-50 dark:bg-blue-500/15 px-2 py-0.5 rounded-lg hover:bg-blue-100 dark:hover:bg-blue-500/25 transition-colors cursor-pointer"
                           >
                             <Plus size={10} />
                             <span>Top Up</span>
@@ -615,10 +615,10 @@ function NewProjectContent() {
             )}
 
             {selectedTier && selectedTier.creditsPerMonth > 0 && resolvedWalletBalance < selectedTier.creditsPerMonth && (
-              <div className="max-w-lg mx-auto mb-6 p-4 bg-amber-50 rounded-2xl border border-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+              <div className="max-w-lg mx-auto mb-6 p-4 bg-amber-50 dark:bg-amber-500/15 rounded-2xl border border-amber-200 dark:border-amber-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
                 <div>
-                  <p className="font-bold text-amber-900">Insufficient credits for {selectedTier.label} tier</p>
-                  <p className="text-amber-700 font-medium mt-0.5">
+                  <p className="font-bold text-amber-900 dark:text-amber-100">Insufficient credits for {selectedTier.label} tier</p>
+                  <p className="text-amber-700 dark:text-amber-200/90 font-medium mt-0.5">
                     Requires {selectedTier.creditsPerMonth} credits/mo. You need {selectedTier.creditsPerMonth - resolvedWalletBalance} more credits.
                   </p>
                 </div>
@@ -639,7 +639,7 @@ function NewProjectContent() {
               <button
                 type="button"
                 onClick={() => setStep(1)}
-                className="flex-1 rounded-2xl border border-slate-200 bg-white px-6 py-3.5 text-sm font-bold text-slate-600 hover:bg-slate-50 transition-all cursor-pointer"
+                className="flex-1 rounded-2xl border border-slate-200 dark:border-[#232A3A] bg-white dark:bg-[#161B26] px-6 py-3.5 text-sm font-bold text-slate-600 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-[#1C2230] transition-all cursor-pointer"
               >
                 Back
               </button>
@@ -669,7 +669,7 @@ function NewProjectContent() {
 export default function NewProject() {
   return (
     <Suspense fallback={
-      <div className="min-h-screen bg-[#FAFAFA] flex items-center justify-center">
+      <div className="min-h-screen bg-[#FAFAFA] dark:bg-[#090B10] flex items-center justify-center">
         <Loader2 className="h-7 w-7 animate-spin text-[#0052FF]" />
       </div>
     }>

@@ -297,14 +297,14 @@ function BillingContent() {
       <PanelLayout user={user} projectName="Billing">
         <div className="max-w-6xl mx-auto space-y-6 pb-12 animate-pulse">
           <div className="space-y-2">
-            <div className="h-7 w-48 bg-slate-200 rounded-lg" />
-            <div className="h-4 w-72 bg-slate-100 rounded-lg" />
+            <div className="h-7 w-48 bg-slate-200 dark:bg-[#1B2230] rounded-lg" />
+            <div className="h-4 w-72 bg-slate-100 dark:bg-[#1B2230] rounded-lg" />
           </div>
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            <div className="lg:col-span-2 h-64 bg-white rounded-3xl border border-slate-200" />
-            <div className="h-64 bg-white rounded-3xl border border-slate-200" />
+            <div className="lg:col-span-2 h-64 bg-white dark:bg-[#11151E] rounded-3xl border border-slate-200 dark:border-[#232A3A]" />
+            <div className="h-64 bg-white dark:bg-[#11151E] rounded-3xl border border-slate-200 dark:border-[#232A3A]" />
           </div>
-          <div className="h-44 bg-white rounded-3xl border border-slate-200" />
+          <div className="h-44 bg-white dark:bg-[#11151E] rounded-3xl border border-slate-200 dark:border-[#232A3A]" />
         </div>
       </PanelLayout>
     );
@@ -322,8 +322,8 @@ function BillingContent() {
       <div className="max-w-6xl mx-auto space-y-8 pb-12">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
           <div>
-            <h1 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">Billing &amp; Credits</h1>
-            <p className="text-sm text-slate-500 font-medium mt-1">
+            <h1 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-slate-100 tracking-tight">Billing &amp; Credits</h1>
+            <p className="text-sm text-slate-500 dark:text-slate-400 font-medium mt-1">
               Prepaid credits with zero surprise bills &middot; 1 credit = ₹1.60 ($0.02).
             </p>
           </div>
@@ -331,7 +331,7 @@ function BillingContent() {
         
         {/* Toast Alerts */}
         {paymentSuccess && (
-          <div className="bg-emerald-50 border border-emerald-200 text-emerald-800 px-6 py-4 rounded-2xl flex items-center justify-between text-xs sm:text-sm font-bold shadow-sm animate-fadeIn">
+          <div className="bg-emerald-50 dark:bg-emerald-500/15 border border-emerald-200 dark:border-emerald-500/30 text-emerald-800 dark:text-emerald-300 px-6 py-4 rounded-2xl flex items-center justify-between text-xs sm:text-sm font-bold shadow-sm animate-fadeIn">
             <div className="flex items-center space-x-2.5">
               <CheckCircle2 size={18} className="text-emerald-600 shrink-0" />
               <span>{paymentSuccess}</span>
@@ -340,7 +340,7 @@ function BillingContent() {
           </div>
         )}
         {paymentError && (
-          <div className="bg-rose-50 border border-rose-200 text-rose-800 px-6 py-4 rounded-2xl flex items-center justify-between text-xs sm:text-sm font-bold shadow-sm animate-fadeIn">
+          <div className="bg-rose-50 dark:bg-rose-500/15 border border-rose-200 dark:border-rose-500/30 text-rose-800 dark:text-rose-300 px-6 py-4 rounded-2xl flex items-center justify-between text-xs sm:text-sm font-bold shadow-sm animate-fadeIn">
             <div className="flex items-center space-x-2.5">
               <AlertCircle size={18} className="text-rose-600 shrink-0" />
               <span>{paymentError}</span>
@@ -351,15 +351,15 @@ function BillingContent() {
 
         {/* Preselected Credits Banner (from external query link) */}
         {validInitialCredits !== null && (
-          <div className="bg-[#EEF4FF] border-2 border-[#C2D6FF] text-slate-900 p-6 rounded-3xl flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xs">
+          <div className="bg-[#EEF4FF] dark:bg-blue-500/15 border-2 border-[#C2D6FF] dark:border-blue-500/40 text-slate-900 dark:text-slate-100 p-6 rounded-3xl flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xs">
             <div>
-              <span className="text-[10px] font-black uppercase tracking-wider text-blue-600 bg-blue-100/80 px-2.5 py-1 rounded-full">
+              <span className="text-[10px] font-black uppercase tracking-wider text-blue-600 dark:text-[#5B94FF] dark:text-[#8AB4FF] bg-blue-100/80 dark:bg-blue-500/20 px-2.5 py-1 rounded-full">
                 Pre-Configured Plan
               </span>
-              <p className="text-base font-black text-slate-900 mt-2">
+              <p className="text-base font-black text-slate-900 dark:text-slate-100 mt-2">
                 {validInitialCredits === 50 ? 'Starter Tier' : validInitialCredits === 150 ? 'Pro Tier' : validInitialCredits === 400 ? 'Team Tier' : 'Custom Top-Up'} ({validInitialCredits} Credits &middot; ₹{Math.round(validInitialCredits * 1.60)})
               </p>
-              <p className="text-xs text-slate-500 font-medium mt-0.5">Instant activation via UPI, Cards, or NetBanking.</p>
+              <p className="text-xs text-slate-500 dark:text-slate-400 font-medium mt-0.5">Instant activation via UPI, Cards, or NetBanking.</p>
             </div>
             <button
               onClick={() => handlePurchase(validInitialCredits, `Top-Up (${validInitialCredits} Credits)`)}
@@ -382,22 +382,22 @@ function BillingContent() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           
           {/* Main Wallet Clean White Card (2 Cols) */}
-          <div className="lg:col-span-2 bg-white rounded-3xl p-7 sm:p-8 text-slate-900 shadow-xs border border-slate-200/90 relative overflow-hidden flex flex-col justify-between">
+          <div className="lg:col-span-2 bg-white dark:bg-[#11151E] rounded-3xl p-7 sm:p-8 text-slate-900 dark:text-slate-100 shadow-xs dark:shadow-none border border-slate-200/90 dark:border-[#232A3A] relative overflow-hidden flex flex-col justify-between">
             {/* Soft top-right blue accent tint */}
-            <div className="absolute -top-16 -right-16 w-64 h-64 bg-blue-50 rounded-full blur-2xl pointer-events-none" />
+            <div className="absolute -top-16 -right-16 w-64 h-64 bg-blue-50 dark:bg-[#0052FF]/15 rounded-full blur-2xl pointer-events-none" />
 
             {/* Card Header */}
             <div className="flex items-center justify-between relative z-10">
               <div className="flex items-center space-x-3">
-                <div className="w-10 h-10 rounded-xl bg-blue-50 border border-blue-100 flex items-center justify-center text-[#0052FF]">
+                <div className="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-500/15 border border-blue-100 dark:border-blue-500/30 flex items-center justify-center text-[#0052FF] dark:text-[#5B94FF]">
                   <Wallet size={19} />
                 </div>
                 <div>
-                  <h3 className="text-xs font-black uppercase tracking-wider text-slate-900">Compute Credits Wallet</h3>
+                  <h3 className="text-xs font-black uppercase tracking-wider text-slate-900 dark:text-slate-100">Compute Credits Wallet</h3>
                   <p className="text-[11px] text-slate-500 font-medium">Prepaid balance &middot; Credits never expire</p>
                 </div>
               </div>
-              <div className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[11px] font-bold whitespace-nowrap shrink-0">
+              <div className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-500/15 border border-emerald-200 dark:border-emerald-500/30 text-emerald-700 dark:text-emerald-300 text-[11px] font-bold whitespace-nowrap shrink-0">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                 <span>Live Balance</span>
               </div>
@@ -407,20 +407,20 @@ function BillingContent() {
             <div className="my-6 relative z-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
               <div>
                 <div className="flex items-baseline space-x-2.5">
-                  <span className="text-5xl sm:text-6xl font-black tracking-tight text-slate-900 font-mono tabular-nums">
+                  <span className="text-5xl sm:text-6xl font-black tracking-tight text-slate-900 dark:text-slate-100 font-mono tabular-nums">
                     {walletBalance.toLocaleString()}
                   </span>
-                  <span className="text-[#0052FF] font-black text-sm uppercase tracking-wider">Credits</span>
+                  <span className="text-[#0052FF] dark:text-[#5B94FF] font-black text-sm uppercase tracking-wider">Credits</span>
                 </div>
                 <div className="flex flex-wrap items-center gap-2 mt-3 text-xs text-slate-600 font-semibold">
-                  <span className="bg-slate-50 px-2.5 py-1 rounded-lg border border-slate-200 text-slate-700">
+                  <span className="bg-slate-50 dark:bg-[#161B26] px-2.5 py-1 rounded-lg border border-slate-200 dark:border-[#232A3A] text-slate-700 dark:text-slate-300">
                     &asymp; ₹{inrEquivalent.toLocaleString()} INR
                   </span>
-                  <span className="bg-slate-50 px-2.5 py-1 rounded-lg border border-slate-200 text-slate-700">
+                  <span className="bg-slate-50 dark:bg-[#161B26] px-2.5 py-1 rounded-lg border border-slate-200 dark:border-[#232A3A] text-slate-700 dark:text-slate-300">
                     &asymp; ${usdEquivalent} USD
                   </span>
                   {basicMonthsEstimate >= 1 && (
-                    <span className="bg-blue-50 px-2.5 py-1 rounded-lg border border-blue-100 text-blue-700">
+                    <span className="bg-blue-50 dark:bg-blue-500/15 px-2.5 py-1 rounded-lg border border-blue-100 dark:border-blue-500/30 text-blue-700 dark:text-blue-300">
                       ~{basicMonthsEstimate} mo on Basic tier
                     </span>
                   )}
@@ -437,14 +437,14 @@ function BillingContent() {
             </div>
 
             {/* Card Bottom Features Bar */}
-            <div className="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-4 text-xs relative z-10">
-              <div className="flex items-center space-x-2 text-slate-600">
+            <div className="pt-4 border-t border-slate-100 dark:border-[#1B2230] flex flex-wrap items-center justify-between gap-4 text-xs relative z-10">
+              <div className="flex items-center space-x-2 text-slate-600 dark:text-slate-400">
                 <ShieldCheck size={16} className="text-emerald-600 shrink-0" />
                 <span className="text-[11px] font-medium">Zero-Overage Guarantee: Paid containers pause cleanly if balance hits 0</span>
               </div>
               <a
                 href="#top-up-packages"
-                className="inline-flex items-center space-x-1 text-xs font-bold text-[#0052FF] hover:text-blue-700 transition-colors"
+                className="inline-flex items-center space-x-1 text-xs font-bold text-[#0052FF] dark:text-[#5B94FF] hover:text-blue-700 dark:hover:text-[#8AB4FF] transition-colors"
               >
                 <span>View Packs</span>
                 <ChevronRight size={14} />
@@ -455,31 +455,31 @@ function BillingContent() {
           {/* Side Mini Metric Cards (1 Col) */}
           <div className="space-y-4 flex flex-col justify-between">
             {/* Scale-to-Zero Savings Card */}
-            <div className="bg-white rounded-3xl p-6 border border-slate-200/90 shadow-sm flex flex-col justify-between flex-1">
+            <div className="bg-white dark:bg-[#11151E] rounded-3xl p-6 border border-slate-200/90 dark:border-[#232A3A] shadow-sm dark:shadow-none flex flex-col justify-between flex-1">
               <div className="flex items-center justify-between mb-3">
                 <span className="text-[10px] font-black uppercase tracking-wider text-slate-400">Plan Burn Rates</span>
-                <span className="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-bold text-[10px] border border-emerald-100 whitespace-nowrap">
+                <span className="px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 font-bold text-[10px] border border-emerald-100 dark:border-emerald-500/30 whitespace-nowrap">
                   7-Day Free Cycle
                 </span>
               </div>
               <div>
-                <div className="text-xl font-black text-slate-900">
+                <div className="text-xl font-black text-slate-900 dark:text-slate-100">
                   <span>Free ₹0 · Paid from 50 cr/mo</span>
                 </div>
                 <p className="text-xs text-slate-500 mt-1 leading-relaxed">
                   Basic 50 cr/mo · Pro 150 cr/mo · Business 400 cr/mo. Free projects renew weekly via email in 1 click; paid plans run 24/7.
                 </p>
               </div>
-              <div className="mt-4 pt-3 border-t border-slate-100 flex items-center text-[11px] text-emerald-600 font-bold space-x-1">
+              <div className="mt-4 pt-3 border-t border-slate-100 dark:border-[#1B2230] flex items-center text-[11px] text-emerald-600 dark:text-emerald-400 font-bold space-x-1">
                 <CheckCircle2 size={13} />
                 <span>Permanent Free Tier Protected</span>
               </div>
             </div>
 
             {/* Security & Payment Badges Card */}
-            <div className="bg-slate-50 rounded-3xl p-5 border border-slate-200/80 text-xs text-slate-600 flex flex-col justify-between">
-              <div className="flex items-center space-x-2 text-slate-900 font-bold text-xs mb-2">
-                <ShieldCheck size={16} className="text-blue-600" />
+            <div className="bg-slate-50 dark:bg-[#161B26] rounded-3xl p-5 border border-slate-200/80 dark:border-[#232A3A] text-xs text-slate-600 dark:text-slate-300 flex flex-col justify-between">
+              <div className="flex items-center space-x-2 text-slate-900 dark:text-slate-100 font-bold text-xs mb-2">
+                <ShieldCheck size={16} className="text-blue-600 dark:text-[#5B94FF]" />
                 <span>Instant Verified Payments</span>
               </div>
               <p className="text-[11px] text-slate-500 leading-relaxed">
@@ -496,18 +496,18 @@ function BillingContent() {
         </div>
 
         {/* WEEKEND HACKATHON PASS SPECIAL CARD */}
-        <div className={`rounded-3xl p-7 sm:p-8 bg-white transition-all text-slate-900 ${isHackathonParam ? 'border-2 border-blue-600 ring-4 ring-blue-500/10 shadow-md' : 'border border-slate-200 shadow-sm'}`}>
+        <div className={`rounded-3xl p-7 sm:p-8 bg-white dark:bg-[#11151E] transition-all text-slate-900 dark:text-slate-100 ${isHackathonParam ? 'border-2 border-blue-600 ring-4 ring-blue-500/10 shadow-md' : 'border border-slate-200 dark:border-[#232A3A] shadow-sm dark:shadow-none'}`}>
           <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
             <div className="space-y-3 max-w-2xl">
-              <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-700 text-[10px] font-black uppercase tracking-widest">
+              <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-amber-50 dark:bg-amber-500/15 border border-amber-200 dark:border-amber-500/30 text-amber-700 dark:text-amber-300 text-[10px] font-black uppercase tracking-widest">
                 <Flame size={13} className="text-amber-500" />
                 <span>High-Velocity Hackathon Pass</span>
               </div>
-              <h3 className="text-2xl sm:text-3xl font-black text-slate-900">Weekend Hackathon Pass &mdash; ₹49 for 72 Hours</h3>
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
+              <h3 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-slate-100">Weekend Hackathon Pass &mdash; ₹49 for 72 Hours</h3>
+              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed font-medium">
                 Building at a hackathon this weekend? Unlock instant Pro compute: 2 vCPUs, 512MB RAM, up to 5 projects, +50 bonus credits, and free SSL subdomains with zero recurring commitment.
               </p>
-              <div className="flex flex-wrap items-center gap-3 text-xs text-slate-700 pt-1">
+              <div className="flex flex-wrap items-center gap-3 text-xs text-slate-700 dark:text-slate-300 pt-1">
                 <span className="flex items-center space-x-1"><CheckCircle2 size={13} className="text-emerald-600" /><span>2 vCPUs Turbo</span></span>
                 <span className="flex items-center space-x-1"><CheckCircle2 size={13} className="text-emerald-600" /><span>512MB RAM &amp; Up to 5 Projects</span></span>
                 <span className="flex items-center space-x-1"><CheckCircle2 size={13} className="text-emerald-600" /><span>+50 Bonus Credits Included</span></span>
@@ -515,10 +515,10 @@ function BillingContent() {
               </div>
             </div>
 
-            <div className="flex flex-col sm:flex-row lg:flex-col items-stretch sm:items-center lg:items-end justify-between w-full lg:w-auto gap-3 shrink-0 pt-4 lg:pt-0 border-t lg:border-t-0 border-slate-200">
+            <div className="flex flex-col sm:flex-row lg:flex-col items-stretch sm:items-center lg:items-end justify-between w-full lg:w-auto gap-3 shrink-0 pt-4 lg:pt-0 border-t lg:border-t-0 border-slate-200 dark:border-[#1B2230]">
               <div className="text-left lg:text-right">
                 <div className="flex items-baseline gap-1 whitespace-nowrap">
-                  <span className="text-4xl font-black text-slate-900 font-mono">₹49</span>
+                  <span className="text-4xl font-black text-slate-900 dark:text-slate-100 font-mono">₹49</span>
                   <span className="text-xs font-bold text-slate-500 uppercase whitespace-nowrap">/ 72h</span>
                 </div>
                 <span className="block text-[10px] font-bold text-amber-600 uppercase tracking-wider whitespace-nowrap">One-time payment</span>
@@ -526,7 +526,7 @@ function BillingContent() {
               <button
                 onClick={handlePurchaseHackathon}
                 disabled={purchasing !== null}
-                className="px-6 py-3.5 bg-slate-900 hover:bg-slate-800 text-white rounded-2xl text-xs font-black uppercase tracking-wider transition-colors disabled:opacity-50 flex items-center justify-center space-x-2 cursor-pointer whitespace-nowrap shrink-0"
+                className="px-6 py-3.5 bg-slate-900 dark:bg-slate-100 hover:bg-slate-800 dark:hover:bg-[#0052FF] text-white dark:text-[#0A0B0F] dark:hover:text-white rounded-2xl text-xs font-black uppercase tracking-wider transition-colors disabled:opacity-50 flex items-center justify-center space-x-2 cursor-pointer whitespace-nowrap shrink-0"
               >
                 {purchasing === -1 ? (
                   <Loader2 size={16} className="animate-spin" />
@@ -545,11 +545,11 @@ function BillingContent() {
         <div id="top-up-packages" className="space-y-6 scroll-mt-24">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
-              <h2 className="text-xl font-black text-slate-900 tracking-tight flex items-center">
-                <Package size={20} className="mr-2 text-blue-600" />
+              <h2 className="text-xl font-black text-slate-900 dark:text-slate-100 tracking-tight flex items-center">
+                <Package size={20} className="mr-2 text-blue-600 dark:text-[#5B94FF]" />
                 <span>Credit Top-Up Packages</span>
               </h2>
-              <p className="text-xs text-slate-500 font-medium">Select a curated package or customize your exact credit amount.</p>
+              <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">Select a curated package or customize your exact credit amount.</p>
             </div>
             <div className="text-xs font-bold text-slate-400">
               <span>Standard Rate: ₹1.60 / Credit</span>
@@ -563,10 +563,10 @@ function BillingContent() {
               return (
                 <div
                   key={pkg.credits}
-                  className={`bg-white rounded-3xl p-6 sm:p-7 shadow-xs transition-all flex flex-col justify-between relative group ${
+                  className={`bg-white dark:bg-[#11151E] rounded-3xl p-6 sm:p-7 shadow-xs dark:shadow-none transition-all flex flex-col justify-between relative group ${
                     isPopular 
-                      ? 'border-2 border-blue-600 shadow-lg shadow-blue-500/10 ring-4 ring-blue-500/10' 
-                      : 'border border-slate-200 hover:border-slate-300 hover:shadow-md'
+                      ? 'border-2 border-blue-600 dark:border-[#3B82F6] shadow-lg shadow-blue-500/10 dark:shadow-none ring-4 ring-blue-500/10 dark:ring-blue-500/20' 
+                      : 'border border-slate-200 dark:border-[#232A3A] hover:border-slate-300 dark:hover:border-[#33405A] hover:shadow-md dark:hover:shadow-none'
                   }`}
                 >
                   {isPopular && (
@@ -593,12 +593,12 @@ function BillingContent() {
                     </div>
 
                     <div className="flex items-baseline space-x-1.5 mb-2">
-                      <span className="text-4xl font-black text-slate-900 font-mono">{pkg.credits}</span>
+                      <span className="text-4xl font-black text-slate-900 dark:text-slate-100 font-mono">{pkg.credits}</span>
                       <span className="text-xs font-bold text-slate-500 uppercase">Credits</span>
                     </div>
 
                     <div className="flex items-baseline space-x-2 mb-3">
-                      <span className="text-2xl font-black text-slate-900 font-mono">
+                      <span className="text-2xl font-black text-slate-900 dark:text-slate-100 font-mono">
                         {pkg.priceInr ? `₹${pkg.priceInr}` : `$${pkg.priceUsd.toFixed(2)}`}
                       </span>
                       {pkg.priceInr && (
@@ -610,7 +610,7 @@ function BillingContent() {
 
                     <div className="h-6 mb-4">
                       {pkg.savings ? (
-                        <span className="inline-block px-2.5 py-0.5 bg-emerald-50 text-emerald-600 border border-emerald-100 text-[10px] font-black uppercase tracking-wider rounded-full">
+                        <span className="inline-block px-2.5 py-0.5 bg-emerald-50 dark:bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 border border-emerald-100 dark:border-emerald-500/30 text-[10px] font-black uppercase tracking-wider rounded-full">
                           {pkg.savings}
                         </span>
                       ) : (
@@ -618,7 +618,7 @@ function BillingContent() {
                       )}
                     </div>
 
-                    <ul className="space-y-2 text-xs text-slate-500 mb-6 border-t border-slate-100 pt-3">
+                    <ul className="space-y-2 text-xs text-slate-500 dark:text-slate-400 mb-6 border-t border-slate-100 dark:border-[#1B2230] pt-3">
                       <li className="flex items-center space-x-1.5">
                         <CheckCircle2 size={13} className="text-emerald-500 shrink-0" />
                         <span>Instant balance credit</span>
@@ -636,7 +636,7 @@ function BillingContent() {
                     className={`w-full py-3.5 rounded-2xl text-xs font-black uppercase tracking-wider transition-all flex items-center justify-center space-x-2 cursor-pointer active:scale-95 ${
                       isPopular
                         ? 'bg-[#0052FF] hover:bg-blue-700 text-white shadow-sm'
-                        : 'bg-slate-100 hover:bg-slate-900 hover:text-white text-slate-900'
+                        : 'bg-slate-100 dark:bg-[#1C2230] hover:bg-slate-900 dark:hover:bg-[#0052FF] hover:text-white text-slate-900 dark:text-slate-100 border border-transparent dark:border-[#2B354B]'
                     } disabled:opacity-50`}
                   >
                     {purchasing === pkg.credits ? (
@@ -654,14 +654,14 @@ function BillingContent() {
           </div>
 
           {/* CUSTOM AMOUNT TOP-UP CARD (ENHANCED SLIDER & CALCULATOR) */}
-          <div className="bg-[#F8F9FB] rounded-3xl border border-[#E3E7EF] p-7 sm:p-8 shadow-sm">
+          <div className="bg-[#F8F9FB] dark:bg-[#11151E] rounded-3xl border border-[#E3E7EF] dark:border-[#232A3A] p-7 sm:p-8 shadow-sm dark:shadow-none">
             <div className="max-w-3xl">
-              <div className="flex items-center space-x-2 text-blue-600 text-xs font-black uppercase tracking-wider mb-2">
+              <div className="flex items-center space-x-2 text-blue-600 dark:text-[#5B94FF] text-xs font-black uppercase tracking-wider mb-2">
                 <Sliders size={16} />
                 <span>Custom Micro-Top-Up</span>
               </div>
-              <h3 className="text-xl sm:text-2xl font-black text-slate-900">Need a Specific Amount?</h3>
-              <p className="text-xs sm:text-sm text-slate-500 font-medium mt-1">
+              <h3 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-slate-100 dark:text-slate-100">Need a Specific Amount?</h3>
+              <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium mt-1">
                 Enter any amount from 10 credits upwards. Pay only for what your containers use.
               </p>
 
@@ -677,7 +677,7 @@ function BillingContent() {
                       className={`px-3 py-1 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                         parsedCustomCredits === preset
                           ? 'bg-blue-600 text-white shadow-sm'
-                          : 'bg-white border border-slate-200 text-slate-700 hover:border-blue-400'
+                          : 'bg-white dark:bg-[#161B26] border border-slate-200 dark:border-[#232A3A] text-slate-700 dark:text-slate-200 hover:border-blue-400 dark:hover:border-[#3B82F6]'
                       }`}
                     >
                       +{preset} cr
@@ -704,7 +704,7 @@ function BillingContent() {
                 </div>
 
                 {!isNaN(parsedCustomCredits) && parsedCustomCredits >= 250 && (
-                  <div className="rounded-2xl border border-blue-200 bg-blue-50 px-4 py-3 text-xs text-blue-900 flex flex-wrap items-center justify-between gap-2">
+                  <div className="rounded-2xl border border-blue-200 dark:border-blue-500/35 bg-blue-50 dark:bg-blue-500/15 px-4 py-3 text-xs text-blue-900 dark:text-blue-200 flex flex-wrap items-center justify-between gap-2">
                     <span>
                       <strong>Better value available:</strong>{' '}
                       {parsedCustomCredits >= 450
@@ -735,13 +735,13 @@ function BillingContent() {
                       value={customAmount}
                       onChange={(e) => setCustomAmount(e.target.value)}
                       placeholder="Credits"
-                      className="w-full pl-4 pr-20 py-3 bg-white border border-slate-200 rounded-2xl text-xl font-black text-slate-900 font-mono focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent shadow-xs"
+                      className="w-full pl-4 pr-20 py-3 bg-white dark:bg-[#161B26] border border-slate-200 dark:border-[#2B354B] rounded-2xl text-xl font-black text-slate-900 dark:text-slate-100 dark:text-slate-100 font-mono focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent shadow-xs"
                     />
                     <span className="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400 uppercase pointer-events-none">credits</span>
                   </div>
 
                   <div className="flex items-baseline gap-1.5 whitespace-nowrap">
-                    <span className="text-2xl sm:text-3xl font-black text-slate-900 font-mono">
+                    <span className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-slate-100 font-mono">
                       ₹{customPriceInr}
                     </span>
                     <span className="text-xs font-bold text-slate-400 whitespace-nowrap">
@@ -773,19 +773,19 @@ function BillingContent() {
         <div className="space-y-4 pt-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <h2 className="text-xl font-black text-slate-900 tracking-tight flex items-center">
-                <Clock size={20} className="mr-2 text-blue-600" />
+              <h2 className="text-xl font-black text-slate-900 dark:text-slate-100 tracking-tight flex items-center">
+                <Clock size={20} className="mr-2 text-blue-600 dark:text-[#5B94FF]" />
                 <span>Transaction History &amp; Receipts</span>
               </h2>
-              <p className="text-xs text-slate-500 font-medium">View and print payment receipts and invoices for your records.</p>
+              <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">View and print payment receipts and invoices for your records.</p>
             </div>
 
             {/* Filter Tabs */}
-            <div className="flex flex-wrap items-center gap-1 bg-slate-100/80 p-1 rounded-2xl border border-slate-200/80">
+            <div className="flex flex-wrap items-center gap-1 bg-slate-100/80 dark:bg-[#161B26] p-1 rounded-2xl border border-slate-200/80 dark:border-[#232A3A]">
               <button
                 onClick={() => setSelectedTxFilter('all')}
                 className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-                  selectedTxFilter === 'all' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-500 hover:text-slate-800'
+                  selectedTxFilter === 'all' ? 'bg-white dark:bg-[#1C2230] text-slate-900 dark:text-slate-100 shadow-xs dark:shadow-none' : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
                 }`}
               >
                 All
@@ -793,7 +793,7 @@ function BillingContent() {
               <button
                 onClick={() => setSelectedTxFilter('purchase')}
                 className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-                  selectedTxFilter === 'purchase' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-500 hover:text-slate-800'
+                  selectedTxFilter === 'purchase' ? 'bg-white dark:bg-[#1C2230] text-slate-900 dark:text-slate-100 shadow-xs dark:shadow-none' : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
                 }`}
               >
                 Purchases
@@ -801,7 +801,7 @@ function BillingContent() {
               <button
                 onClick={() => setSelectedTxFilter('tier_charge')}
                 className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-                  selectedTxFilter === 'tier_charge' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-500 hover:text-slate-800'
+                  selectedTxFilter === 'tier_charge' ? 'bg-white dark:bg-[#1C2230] text-slate-900 dark:text-slate-100 shadow-xs dark:shadow-none' : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
                 }`}
               >
                 Usage Charges
@@ -809,7 +809,7 @@ function BillingContent() {
               <button
                 onClick={() => setSelectedTxFilter('other')}
                 className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-                  selectedTxFilter === 'other' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-500 hover:text-slate-800'
+                  selectedTxFilter === 'other' ? 'bg-white dark:bg-[#1C2230] text-slate-900 dark:text-slate-100 shadow-xs dark:shadow-none' : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
                 }`}
               >
                 Bonuses &amp; Refunds
@@ -817,18 +817,18 @@ function BillingContent() {
             </div>
           </div>
 
-          <div className="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+          <div className="bg-white dark:bg-[#11151E] rounded-3xl border border-slate-200 dark:border-[#232A3A] shadow-sm dark:shadow-none overflow-hidden">
             {filteredTransactions.length === 0 ? (
               <div className="p-12 text-center text-slate-400 space-y-2">
-                <FileText size={32} className="mx-auto text-slate-300 mb-2" />
-                <p className="text-sm font-bold text-slate-600">No transactions recorded</p>
+                <FileText size={32} className="mx-auto text-slate-300 dark:text-slate-600 mb-2" />
+                <p className="text-sm font-bold text-slate-600 dark:text-slate-300">No transactions recorded</p>
                 <p className="text-xs text-slate-400">Transactions and receipt downloads will appear here as you deploy apps.</p>
               </div>
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full">
                   <thead>
-                    <tr className="border-b border-slate-100 bg-slate-50/70 text-[10px] font-black uppercase tracking-wider text-slate-400">
+                    <tr className="border-b border-slate-100 dark:border-[#1B2230] bg-slate-50/70 dark:bg-[#161B26] text-[10px] font-black uppercase tracking-wider text-slate-400">
                       <th className="text-left p-4 pl-6">Date</th>
                       <th className="text-left p-4">Type</th>
                       <th className="text-left p-4">Description</th>
@@ -836,27 +836,27 @@ function BillingContent() {
                       <th className="text-right p-4 pr-6">Receipt</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100">
+                  <tbody className="divide-y divide-slate-100 dark:divide-[#1B2230]">
                     {filteredTransactions.map((tx) => {
                       const isCredit = tx.amount > 0;
                       return (
-                        <tr key={tx.id} className="hover:bg-slate-50/70 transition-colors">
+                        <tr key={tx.id} className="hover:bg-slate-50/70 dark:hover:bg-[#161B26] transition-colors">
                           <td className="p-4 pl-6 text-xs font-medium text-slate-500 whitespace-nowrap">
                             {new Date(tx.createdAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}
                           </td>
                           <td className="p-4 whitespace-nowrap">
                             <span className={`inline-flex items-center space-x-1 px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider ${
-                              tx.type === 'purchase' ? 'bg-blue-50 text-blue-700 border border-blue-100' :
-                              tx.type === 'tier_charge' ? 'bg-amber-50 text-amber-700 border border-amber-100' :
-                              tx.type === 'refund' ? 'bg-emerald-50 text-emerald-700 border border-emerald-100' :
-                              'bg-slate-100 text-slate-700'
+                              tx.type === 'purchase' ? 'bg-blue-50 dark:bg-blue-500/15 text-blue-700 dark:text-blue-300 border border-blue-100 dark:border-blue-500/30' :
+                              tx.type === 'tier_charge' ? 'bg-amber-50 dark:bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-100 dark:border-amber-500/30' :
+                              tx.type === 'refund' ? 'bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-100 dark:border-emerald-500/30' :
+                              'bg-slate-100 dark:bg-[#1C2230] text-slate-700 dark:text-slate-300'
                             }`}>
                               <span>{tx.type.replace('_', ' ')}</span>
                             </span>
                           </td>
-                          <td className="p-4 text-xs font-medium text-slate-700">{tx.description || '-'}</td>
+                          <td className="p-4 text-xs font-medium text-slate-700 dark:text-slate-300">{tx.description || '-'}</td>
                           <td className="p-4 text-right whitespace-nowrap">
-                            <span className={`inline-flex items-center space-x-0.5 text-xs font-black font-mono ${isCredit ? 'text-emerald-600' : 'text-slate-900'}`}>
+                            <span className={`inline-flex items-center space-x-0.5 text-xs font-black font-mono ${isCredit ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-900 dark:text-slate-100'}`}>
                               {isCredit ? <ArrowUpRight size={13} /> : <ArrowDownRight size={13} className="text-slate-400" />}
                               <span>{isCredit ? '+' : ''}{tx.amount} cr</span>
                             </span>
@@ -865,7 +865,7 @@ function BillingContent() {
                             {(tx.type === 'purchase' || tx.type === 'admin_grant') && tx.amount > 0 ? (
                               <Link
                                 href={`/dashboard/billing/invoice/${tx.id}`}
-                                className="inline-flex items-center space-x-1 text-xs font-bold text-blue-600 hover:text-blue-800 transition-colors bg-blue-50 hover:bg-blue-100/80 px-2.5 py-1 rounded-lg"
+                                className="inline-flex items-center space-x-1 text-xs font-bold text-blue-600 dark:text-[#5B94FF] dark:text-[#8AB4FF] hover:text-blue-800 dark:hover:text-white transition-colors bg-blue-50 dark:bg-blue-500/15 hover:bg-blue-100/80 dark:hover:bg-blue-500/25 px-2.5 py-1 rounded-lg"
                               >
                                 <FileText size={12} />
                                 <span>Receipt</span>
@@ -893,8 +893,8 @@ export default function BillingPage() {
   return (
     <Suspense
       fallback={
-        <div className="flex items-center justify-center min-h-screen bg-slate-50">
-          <Loader2 className="animate-spin text-blue-600" size={36} />
+        <div className="flex items-center justify-center min-h-screen bg-slate-50 dark:bg-[#090B10]">
+          <Loader2 className="animate-spin text-blue-600 dark:text-[#5B94FF]" size={36} />
         </div>
       }
     >

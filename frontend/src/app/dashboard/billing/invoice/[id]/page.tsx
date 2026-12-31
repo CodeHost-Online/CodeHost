@@ -51,7 +51,7 @@ export default function InvoicePage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-slate-50">
+      <div className="min-h-screen flex items-center justify-center bg-slate-50 dark:bg-[#090B10]">
         <Loader2 className="animate-spin text-blue-600" size={32} />
       </div>
     );
@@ -59,10 +59,10 @@ export default function InvoicePage() {
 
   if (error || !transaction) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-slate-50 px-4">
-        <div className="max-w-md w-full bg-white rounded-2xl border border-slate-200 p-8 text-center space-y-4 shadow-sm">
-          <h1 className="text-lg font-black text-slate-900">Receipt Unavailable</h1>
-          <p className="text-sm text-slate-500">{error || 'This payment receipt could not be found.'}</p>
+      <div className="min-h-screen flex items-center justify-center bg-slate-50 dark:bg-[#090B10] px-4">
+        <div className="max-w-md w-full bg-white dark:bg-[#11151E] rounded-2xl border border-slate-200 dark:border-[#232A3A] p-8 text-center space-y-4 shadow-sm dark:shadow-none">
+          <h1 className="text-lg font-black text-slate-900 dark:text-slate-100">Receipt Unavailable</h1>
+          <p className="text-sm text-slate-500 dark:text-slate-400">{error || 'This payment receipt could not be found.'}</p>
           <Link
             href="/dashboard/billing"
             className="inline-flex items-center space-x-2 px-5 py-2.5 bg-blue-600 text-white rounded-xl text-sm font-bold hover:bg-blue-700 transition"
@@ -76,12 +76,12 @@ export default function InvoicePage() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 py-10 px-4 font-sans text-slate-900">
+    <div className="min-h-screen bg-slate-50 dark:bg-[#090B10] py-10 px-4 font-sans text-slate-900 dark:text-slate-100">
       <div className="max-w-3xl mx-auto space-y-6">
         {/* Actions - Hidden on print */}
         <div className="flex items-center justify-between print:hidden">
           <Link href="/dashboard/billing">
-            <button className="flex items-center space-x-2 text-sm font-bold text-slate-500 hover:text-slate-900 transition-colors">
+            <button className="flex items-center space-x-2 text-sm font-bold text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors cursor-pointer">
               <ArrowLeft size={16} />
               <span>Back to Billing</span>
             </button>
@@ -96,7 +96,7 @@ export default function InvoicePage() {
         </div>
 
         {/* Invoice Paper */}
-        <div className="bg-white rounded-2xl shadow-xl border border-slate-200 p-12 print:shadow-none print:border-none print:p-0">
+        <div className="invoice-paper-light bg-white rounded-2xl shadow-xl dark:shadow-black/50 border border-slate-200 dark:border-[#232A3A] p-6 sm:p-12 print:shadow-none print:border-none print:p-0 text-slate-900">
           
           <div className="flex justify-between items-start border-b border-slate-100 pb-10">
             <div>

@@ -816,8 +816,8 @@ export default function ProjectDetail({ params: paramsPromise }: { params: Promi
 
   if (loading && !project) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center bg-[#f6f8fa] space-y-4 font-sans text-slate-900">
-        <Loader2 className="h-10 w-10 animate-spin text-blue-600" />
+      <div className="min-h-screen flex flex-col items-center justify-center bg-[#f6f8fa] dark:bg-[#090B10] space-y-4 font-sans text-slate-900 dark:text-slate-100">
+        <Loader2 className="h-10 w-10 animate-spin text-blue-600 dark:text-[#5B94FF]" />
         <p className="font-semibold tracking-tight animate-pulse">Connecting to project...</p>
       </div>
     );
@@ -831,7 +831,7 @@ export default function ProjectDetail({ params: paramsPromise }: { params: Promi
     project.status !== 'building' &&
     project.status !== 'queued';
   const statusConfig = isUndeployedProject
-    ? { color: 'text-slate-500', bg: 'bg-slate-100', border: 'border-slate-200', label: 'Undeployed' }
+    ? { color: 'text-slate-500 dark:text-slate-300', bg: 'bg-slate-100 dark:bg-[#1C2230]', border: 'border-slate-200 dark:border-[#2B354B]', label: 'Undeployed' }
     : getStatusConfig(project.status);
   const tierMemLimitMB = project.tier === 'business' ? 1024 : project.tier === 'pro' ? 512 : project.tier === 'basic' ? 256 : 128;
   const projectDomain = `${project.name.toLowerCase()}.code-host.online`;
@@ -868,7 +868,7 @@ export default function ProjectDetail({ params: paramsPromise }: { params: Promi
       <div className="flex flex-col space-y-8">
 
         {/* Unified Project Control Header + Underline Tabs */}
-        <div className="bg-white rounded-2xl border border-slate-200/90 shadow-2xs overflow-hidden">
+        <div className="bg-white dark:bg-[#11151E] rounded-2xl border border-slate-200/90 dark:border-[#232A3A] shadow-2xs dark:shadow-none overflow-hidden">
           <div className="px-5 sm:px-6 pt-5 pb-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             <div className="flex items-start sm:items-center space-x-3.5 min-w-0">
               <div className={`w-12 h-12 rounded-xl border flex items-center justify-center shrink-0 ${iconMeta.containerClass}`}>
@@ -877,7 +877,7 @@ export default function ProjectDetail({ params: paramsPromise }: { params: Promi
 
               <div className="min-w-0 space-y-1">
                 <div className="flex flex-wrap items-center gap-2">
-                  <h1 className="text-xl sm:text-2xl font-extrabold text-[#0A0B0F] tracking-tight truncate">
+                  <h1 className="text-xl sm:text-2xl font-extrabold text-[#0A0B0F] dark:text-slate-100 tracking-tight truncate">
                     {project.name}
                   </h1>
                   <div className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider border ${statusConfig.bg} ${statusConfig.color} ${statusConfig.border}`}>
@@ -890,41 +890,41 @@ export default function ProjectDetail({ params: paramsPromise }: { params: Promi
                   {user?.role === 'ADMIN' && project.user && project.user.email !== user.email && (
                     <span
                       title={project.user.email}
-                      className="px-2 py-0.5 rounded-md text-[10px] font-mono font-semibold bg-slate-100 text-slate-700 border border-slate-200/80"
+                      className="px-2 py-0.5 rounded-md text-[10px] font-mono font-semibold bg-slate-100 dark:bg-[#1C2230] text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-[#2B354B]"
                     >
                       Owner: @{project.user.username}
                     </span>
                   )}
                 </div>
 
-                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500">
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500 dark:text-slate-400">
                   <div className="inline-flex items-center space-x-1.5 min-w-0">
-                    <Globe size={13} className={isRunning ? 'text-[#0052FF] shrink-0' : 'text-slate-400 shrink-0'} />
+                    <Globe size={13} className={isRunning ? 'text-[#0052FF] dark:text-[#5B94FF] shrink-0' : 'text-slate-400 shrink-0'} />
                     <a
                       href={`https://${projectDomain}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="font-mono text-slate-700 hover:text-[#0052FF] transition-colors truncate"
+                      className="font-mono text-slate-700 dark:text-slate-300 hover:text-[#0052FF] dark:hover:text-[#5B94FF] transition-colors truncate"
                     >
                       {projectDomain}
                     </a>
                     <button
                       type="button"
                       onClick={() => copyText('header-url', `https://${projectDomain}`)}
-                      className="p-1 rounded-md hover:bg-slate-100 text-slate-400 hover:text-slate-700 transition-colors cursor-pointer shrink-0"
+                      className="p-1 rounded-md hover:bg-slate-100 dark:hover:bg-[#1C2230] text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 transition-colors cursor-pointer shrink-0"
                       title="Copy URL"
                     >
-                      {copiedKey === 'header-url' ? <Check size={12} className="text-emerald-600" /> : <Copy size={12} />}
+                      {copiedKey === 'header-url' ? <Check size={12} className="text-emerald-600 dark:text-emerald-400" /> : <Copy size={12} />}
                     </button>
                   </div>
 
                   {repoSlug && (
                     <>
-                      <span className="hidden sm:inline text-slate-200" aria-hidden="true">|</span>
-                      <span className="inline-flex items-center space-x-1 text-[11px] font-medium text-slate-600">
+                      <span className="hidden sm:inline text-slate-200 dark:text-[#232A3A]" aria-hidden="true">|</span>
+                      <span className="inline-flex items-center space-x-1 text-[11px] font-medium text-slate-600 dark:text-slate-300">
                         <GitBranch size={12} className="text-[#0052FF] shrink-0" />
                         <span className="truncate max-w-[180px]">{repoSlug}</span>
-                        <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-slate-100 text-slate-500 border border-slate-200/70">
+                        <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-slate-100 dark:bg-[#1C2230] text-slate-500 dark:text-slate-400 border border-slate-200/70 dark:border-[#2B354B]">
                           {project.repoBranch || 'main'}
                         </span>
                       </span>
@@ -936,13 +936,13 @@ export default function ProjectDetail({ params: paramsPromise }: { params: Promi
 
             {/* Grouped Lifecycle Toolbar + Primary Open App CTA */}
             <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-              <div className="inline-flex items-center rounded-xl border border-slate-200/90 bg-white overflow-hidden divide-x divide-slate-200/80 shadow-2xs">
+              <div className="inline-flex items-center rounded-xl border border-slate-200/90 dark:border-[#232A3A] bg-white dark:bg-[#161B26] overflow-hidden divide-x divide-slate-200/80 dark:divide-[#232A3A] shadow-2xs dark:shadow-none">
                 <button
                   type="button"
                   onClick={() => handleAction('redeploy')}
                   disabled={actionLoading !== null || project.status === 'building' || isUndeployedProject}
                   title={isUndeployedProject ? 'Deploy code first to enable redeploy' : 'Rebuild and redeploy'}
-                  className="h-9 px-3.5 inline-flex items-center space-x-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 hover:text-[#0052FF] transition-colors disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+                  className="h-9 px-3.5 inline-flex items-center space-x-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-[#1C2230] hover:text-[#0052FF] dark:hover:text-[#5B94FF] transition-colors disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
                 >
                   {actionLoading === 'redeploy' ? <Loader2 size={14} className="animate-spin text-[#0052FF]" /> : <RotateCcw size={14} className="text-[#0052FF]" />}
                   <span>Redeploy</span>
@@ -952,16 +952,16 @@ export default function ProjectDetail({ params: paramsPromise }: { params: Promi
                   onClick={() => handleAction('restart')}
                   disabled={actionLoading !== null || project.status === 'building' || isUndeployedProject}
                   title={isUndeployedProject ? 'Deploy code first before starting' : isRunning ? 'Restart container' : 'Start container'}
-                  className="h-9 px-3.5 inline-flex items-center space-x-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 hover:text-slate-900 transition-colors disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+                  className="h-9 px-3.5 inline-flex items-center space-x-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-[#1C2230] hover:text-slate-900 dark:hover:text-white transition-colors disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
                 >
-                  {actionLoading === 'restart' ? <Loader2 size={14} className="animate-spin text-blue-500" /> : <RefreshCw size={14} className="text-emerald-600" />}
+                  {actionLoading === 'restart' ? <Loader2 size={14} className="animate-spin text-blue-500" /> : <RefreshCw size={14} className="text-emerald-600 dark:text-emerald-400" />}
                   <span>{isRunning ? 'Restart' : 'Start'}</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => handleAction('stop')}
                   disabled={actionLoading !== null || project.status === 'stopped' || project.status === 'idle' || project.status === 'building'}
-                  className="h-9 px-3.5 inline-flex items-center space-x-1.5 text-xs font-semibold text-slate-700 hover:bg-rose-50 hover:text-rose-600 transition-colors disabled:opacity-45 cursor-pointer"
+                  className="h-9 px-3.5 inline-flex items-center space-x-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-rose-50 dark:hover:bg-rose-500/15 hover:text-rose-600 dark:hover:text-rose-400 transition-colors disabled:opacity-45 cursor-pointer"
                 >
                   {actionLoading === 'stop' ? <Loader2 size={14} className="animate-spin text-rose-500" /> : <Square size={13} className="text-rose-500" />}
                   <span>Stop</span>
@@ -981,7 +981,7 @@ export default function ProjectDetail({ params: paramsPromise }: { params: Promi
               ) : (
                 <span
                   title={isUndeployedProject ? 'Deploy your project first to open the live URL' : 'Start your project to open the live URL'}
-                  className="h-9 px-4 inline-flex items-center space-x-1.5 rounded-xl bg-slate-100 border border-slate-200 text-slate-400 text-xs font-semibold cursor-not-allowed select-none"
+                  className="h-9 px-4 inline-flex items-center space-x-1.5 rounded-xl bg-slate-100 dark:bg-[#1C2230] border border-slate-200 dark:border-[#232A3A] text-slate-400 text-xs font-semibold cursor-not-allowed select-none"
                 >
                   <ExternalLink size={14} />
                   <span>Open App</span>
@@ -991,7 +991,7 @@ export default function ProjectDetail({ params: paramsPromise }: { params: Promi
           </div>
 
           {/* Attached Underline Tab Strip */}
-          <div className="px-3 sm:px-5 border-t border-slate-100 bg-slate-50/50 flex items-center gap-0.5 overflow-x-auto scrollbar-none">
+          <div className="px-3 sm:px-5 border-t border-slate-100 dark:border-[#1B2230] bg-slate-50/50 dark:bg-[#0D1017] flex items-center gap-0.5 overflow-x-auto scrollbar-none">
             {[
               { id: 'console', label: 'Console', icon: Terminal },
               { id: 'files', label: 'File Manager', icon: FileCode },
@@ -1007,8 +1007,8 @@ export default function ProjectDetail({ params: paramsPromise }: { params: Promi
                   onClick={() => setActiveTab(tab.id as TabType)}
                   className={`relative flex items-center space-x-1.5 px-2.5 sm:px-3 py-3 text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer shrink-0 border-b-2 ${
                     isTabActive
-                      ? 'border-[#0052FF] text-[#0052FF]'
-                      : 'border-transparent text-slate-500 hover:text-slate-900'
+                      ? 'border-[#0052FF] dark:border-[#5B94FF] text-[#0052FF] dark:text-[#5B94FF]'
+                      : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'
                   }`}
                 >
                   <tab.icon size={15} />
@@ -1023,20 +1023,20 @@ export default function ProjectDetail({ params: paramsPromise }: { params: Promi
         {isFreeTier && isRunning && (
           <div className={`px-4 py-3 rounded-2xl border flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${
             isExpiringSoon
-              ? 'bg-amber-50 border-amber-200'
-              : 'bg-white border-slate-200/90 shadow-2xs'
+              ? 'bg-amber-50 dark:bg-amber-500/15 border-amber-200 dark:border-amber-500/30'
+              : 'bg-white dark:bg-[#11151E] border-slate-200/90 dark:border-[#232A3A] shadow-2xs dark:shadow-none'
           }`}>
             <div className="flex items-center space-x-3">
               <div className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 ${
-                isExpiringSoon ? 'bg-amber-100 text-amber-700' : 'bg-blue-50 text-blue-600'
+                isExpiringSoon ? 'bg-amber-100 dark:bg-amber-500/20 text-amber-700 dark:text-amber-300' : 'bg-blue-50 dark:bg-blue-500/15 text-blue-600 dark:text-[#5B94FF]'
               }`}>
                 <Clock size={16} />
               </div>
               <div>
-                <p className={`text-xs sm:text-sm font-bold ${isExpiringSoon ? 'text-amber-900' : 'text-slate-900'}`}>
+                <p className={`text-xs sm:text-sm font-bold ${isExpiringSoon ? 'text-amber-900 dark:text-amber-100' : 'text-slate-900 dark:text-slate-100'}`}>
                   Free-Tier 7-Day Active Cycle {freeCycleRemainingMs !== null ? `· ${freeDaysLeft}d ${freeHoursLeft}h remaining` : ''}
                 </p>
-                <p className={`text-[11px] ${isExpiringSoon ? 'text-amber-700' : 'text-slate-500'}`}>
+                <p className={`text-[11px] ${isExpiringSoon ? 'text-amber-700 dark:text-amber-200/90' : 'text-slate-500 dark:text-slate-400'}`}>
                   We email a reminder before your 7-day window ends. Renew anytime in one click to reset the timer.
                 </p>
               </div>
@@ -1057,14 +1057,14 @@ export default function ProjectDetail({ params: paramsPromise }: { params: Promi
 
         {/* Free-Tier Hibernation Banner */}
         {isFreeTier && project.status === 'stopped' && (
-          <div className="p-4 bg-amber-50 border border-amber-200 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="p-4 bg-amber-50 dark:bg-amber-500/15 border border-amber-200 dark:border-amber-500/30 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex items-start space-x-3">
-              <div className="w-9 h-9 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center shrink-0 mt-0.5">
+              <div className="w-9 h-9 rounded-xl bg-amber-100 dark:bg-amber-500/20 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0 mt-0.5">
                 <Zap size={18} />
               </div>
               <div>
-                <p className="text-sm font-bold text-amber-900">Server Offline / Paused (Free Tier)</p>
-                <p className="text-xs text-amber-700 mt-0.5">
+                <p className="text-sm font-bold text-amber-900 dark:text-amber-100">Server Offline / Paused (Free Tier)</p>
+                <p className="text-xs text-amber-700 dark:text-amber-200/90 mt-0.5">
                   Free-tier servers run for 7 days and pause automatically if not renewed. Upgrade to Basic (50 cr/mo) for 24/7 uptime, 256MB RAM, and custom domains.
                 </p>
               </div>
@@ -1074,7 +1074,7 @@ export default function ProjectDetail({ params: paramsPromise }: { params: Promi
                 type="button"
                 onClick={() => void handleRenewServer()}
                 disabled={actionLoading !== null || renewing}
-                className="px-3.5 py-2 bg-white border border-amber-300 text-amber-900 rounded-xl text-xs font-bold hover:bg-amber-100 transition-colors cursor-pointer disabled:opacity-50 inline-flex items-center space-x-1.5"
+                className="px-3.5 py-2 bg-white dark:bg-[#161B26] border border-amber-300 dark:border-amber-500/40 text-amber-900 dark:text-amber-200 rounded-xl text-xs font-bold hover:bg-amber-100 dark:hover:bg-[#1C2230] transition-colors cursor-pointer disabled:opacity-50 inline-flex items-center space-x-1.5"
               >
                 {renewing && <Loader2 size={13} className="animate-spin" />}
                 <span>{renewing ? 'Waking...' : 'Wake & Renew (+7 Days)'}</span>
@@ -1092,7 +1092,7 @@ export default function ProjectDetail({ params: paramsPromise }: { params: Promi
 
         {/* Error & Success Alerts */}
         {deployWarningParam && !dismissedDeployWarn && (
-          <div className="p-4 bg-amber-50 border border-amber-200 text-amber-900 rounded-2xl text-sm font-semibold flex items-center justify-between gap-4">
+          <div className="p-4 bg-amber-50 dark:bg-amber-500/15 border border-amber-200 dark:border-amber-500/30 text-amber-900 dark:text-amber-100 rounded-2xl text-sm font-semibold flex items-center justify-between gap-4">
             <div className="flex items-center space-x-2.5">
               <AlertTriangle size={16} className="text-amber-600 shrink-0" />
               <span>Project created and starter files uploaded, but auto-deploy could not be queued. Click <strong>Redeploy</strong> above to start the build.</span>
@@ -1103,7 +1103,7 @@ export default function ProjectDetail({ params: paramsPromise }: { params: Promi
           </div>
         )}
         {error && (
-          <div className="p-4 bg-red-50 border border-red-100 text-red-600 rounded-2xl text-sm font-bold flex items-center justify-between">
+          <div className="p-4 bg-red-50 dark:bg-rose-500/15 border border-red-100 dark:border-rose-500/30 text-red-600 dark:text-rose-300 rounded-2xl text-sm font-bold flex items-center justify-between">
              <div className="flex items-center">
                <div className="w-2 h-2 rounded-full bg-red-500 mr-3 animate-pulse" />
                {error}
@@ -1114,7 +1114,7 @@ export default function ProjectDetail({ params: paramsPromise }: { params: Promi
           </div>
         )}
         {successMessage && (
-          <div className="p-4 bg-emerald-50 border border-emerald-200 text-emerald-700 rounded-2xl text-sm font-bold flex items-center justify-between">
+          <div className="p-4 bg-emerald-50 dark:bg-emerald-500/15 border border-emerald-200 dark:border-emerald-500/30 text-emerald-700 dark:text-emerald-300 rounded-2xl text-sm font-bold flex items-center justify-between">
              <div className="flex items-center">
                <Check size={16} className="mr-3 text-emerald-600 shrink-0" />
                {successMessage}
@@ -1138,9 +1138,9 @@ export default function ProjectDetail({ params: paramsPromise }: { params: Promi
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
               {/* Console */}
               <div className={`lg:col-span-2 flex flex-col ${isUndeployed ? 'order-2 lg:order-1 h-[340px]' : 'h-[560px] lg:h-[740px]'}`}>
-                <div className="bg-black rounded-3xl shadow-2xl border border-neutral-800 overflow-hidden flex flex-col flex-1 relative">
+                <div className="bg-black dark:bg-[#06080D] rounded-3xl shadow-2xl border border-neutral-800 dark:border-[#1F2636] overflow-hidden flex flex-col flex-1 relative">
                   {/* Terminal Title Bar */}
-                  <div className="px-5 py-3.5 bg-neutral-950 border-b border-neutral-800 flex items-center justify-between gap-2">
+                  <div className="px-5 py-3.5 bg-neutral-950 dark:bg-[#0A0D14] border-b border-neutral-800 dark:border-[#1F2636] flex items-center justify-between gap-2">
                     <div className="flex items-center space-x-3">
                        <Terminal className="w-4 h-4 text-slate-400" />
                        <span className="text-xs font-black text-slate-200 uppercase tracking-widest">Live Terminal</span>
@@ -1257,7 +1257,7 @@ export default function ProjectDetail({ params: paramsPromise }: { params: Promi
                         </div>
 
                         <div className="mt-4 pt-3 border-t border-white/5 flex flex-wrap items-center justify-between gap-2 font-sans">
-                          <span className="text-[11px] text-slate-500">
+                          <span className="text-[11px] text-slate-500 dark:text-slate-400">
                             Deploy a web app, API, portfolio, or student project — proxies, VPNs, tunnels &amp; miners are automatically rejected.
                           </span>
                           <a
@@ -1297,19 +1297,19 @@ export default function ProjectDetail({ params: paramsPromise }: { params: Promi
               {/* Side Panels */}
               <div className={`flex flex-col space-y-6 ${isUndeployed ? 'order-1 lg:order-2' : ''}`}>
                 {/* Deploy Panel */}
-                <div className="bg-white rounded-3xl border border-slate-200/90 p-6 shadow-xs">
+                <div className="bg-white dark:bg-[#11151E] rounded-3xl border border-slate-200/90 dark:border-[#232A3A] p-6 shadow-xs dark:shadow-none">
                   <div className="flex items-center justify-between mb-4">
-                    <h3 className="text-sm font-black uppercase tracking-widest text-slate-900">Deploy</h3>
-                    <Upload size={18} className="text-blue-600" />
+                    <h3 className="text-sm font-black uppercase tracking-widest text-slate-900 dark:text-slate-100">Deploy</h3>
+                    <Upload size={18} className="text-blue-600 dark:text-[#5B94FF]" />
                   </div>
 
                   {/* Deploy Mode Toggle */}
-                  <div className="flex items-center space-x-1 p-1 bg-slate-100 rounded-xl mb-4">
+                  <div className="flex items-center space-x-1 p-1 bg-slate-100 dark:bg-[#161B26] border border-transparent dark:border-[#232A3A] rounded-xl mb-4">
                     <button
                       type="button"
                       onClick={() => setDeployMode('zip')}
                       className={`flex-1 flex items-center justify-center space-x-1.5 py-2 rounded-lg text-xs font-bold transition-all cursor-pointer ${
-                        deployMode === 'zip' ? 'bg-white text-blue-600 shadow-sm' : 'text-slate-500 hover:text-slate-700'
+                        deployMode === 'zip' ? 'bg-white dark:bg-[#1C2230] text-blue-600 dark:text-[#8AB4FF] shadow-sm dark:shadow-none' : 'text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200'
                       }`}
                     >
                       <Upload size={12} />
@@ -1319,7 +1319,7 @@ export default function ProjectDetail({ params: paramsPromise }: { params: Promi
                       type="button"
                       onClick={() => setDeployMode('github')}
                       className={`flex-1 flex items-center justify-center space-x-1.5 py-2 rounded-lg text-xs font-bold transition-all cursor-pointer ${
-                        deployMode === 'github' ? 'bg-white text-blue-600 shadow-sm' : 'text-slate-500 hover:text-slate-700'
+                        deployMode === 'github' ? 'bg-white dark:bg-[#1C2230] text-blue-600 dark:text-[#8AB4FF] shadow-sm dark:shadow-none' : 'text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200'
                       }`}
                     >
                       <GitBranch size={12} />
@@ -1329,7 +1329,7 @@ export default function ProjectDetail({ params: paramsPromise }: { params: Promi
                       type="button"
                       onClick={() => setDeployMode('mcp')}
                       className={`flex-1 flex items-center justify-center space-x-1.5 py-2 rounded-lg text-xs font-bold transition-all cursor-pointer ${
-                        deployMode === 'mcp' ? 'bg-white text-blue-600 shadow-sm' : 'text-slate-500 hover:text-slate-700'
+                        deployMode === 'mcp' ? 'bg-white dark:bg-[#1C2230] text-blue-600 dark:text-[#8AB4FF] shadow-sm dark:shadow-none' : 'text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200'
                       }`}
                     >
                       <Sparkles size={12} />
@@ -1354,8 +1354,8 @@ export default function ProjectDetail({ params: paramsPromise }: { params: Promi
                       }}
                       className={`border-2 border-dashed rounded-2xl p-6 text-center transition-all cursor-pointer ${
                         isDragOver || uploading || project.status === 'building'
-                          ? 'border-blue-500 bg-blue-50/60'
-                          : 'border-slate-200 hover:border-blue-500 hover:bg-blue-50/30'
+                          ? 'border-blue-500 bg-blue-50/60 dark:bg-blue-500/15'
+                          : 'border-slate-200 dark:border-[#2B354B] hover:border-blue-500 dark:hover:border-[#3B82F6] hover:bg-blue-50/30 dark:hover:bg-blue-500/10'
                       }`}
                     >
                       <input type="file" accept=".zip" className="hidden" ref={fileInputRef} onChange={handleFileUpload} />
@@ -1363,22 +1363,22 @@ export default function ProjectDetail({ params: paramsPromise }: { params: Promi
                       {uploading ? (
                         <div className="flex flex-col items-center">
                           <Loader2 className="h-8 w-8 text-blue-600 animate-spin mb-3" />
-                          <h4 className="text-sm font-bold text-slate-900">Uploading {uploadProgress}%</h4>
-                          <div className="w-full mt-3 bg-slate-100 rounded-full h-2 overflow-hidden">
+                          <h4 className="text-sm font-bold text-slate-900 dark:text-slate-100">Uploading {uploadProgress}%</h4>
+                          <div className="w-full mt-3 bg-slate-100 dark:bg-[#1C2230] rounded-full h-2 overflow-hidden">
                             <div className="bg-blue-600 h-full transition-all duration-500" style={{ width: `${uploadProgress}%` }}></div>
                           </div>
                         </div>
                       ) : project.status === 'building' ? (
                         <div className="flex flex-col items-center">
                           <RefreshCw className="h-8 w-8 text-blue-600 animate-spin mb-3" />
-                          <h4 className="text-sm font-bold text-slate-900 italic">Building...</h4>
+                          <h4 className="text-sm font-bold text-slate-900 dark:text-slate-100 italic">Building...</h4>
                         </div>
                       ) : (
                         <div className="flex flex-col items-center">
-                          <div className="w-12 h-12 bg-blue-50 text-blue-600 rounded-2xl flex items-center justify-center mb-3">
+                          <div className="w-12 h-12 bg-blue-50 dark:bg-blue-500/15 text-blue-600 dark:text-[#5B94FF] border border-transparent dark:border-blue-500/30 rounded-2xl flex items-center justify-center mb-3">
                             <Upload size={20} />
                           </div>
-                          <h4 className="text-sm font-bold text-slate-900">Drop ZIP here</h4>
+                          <h4 className="text-sm font-bold text-slate-900 dark:text-slate-100">Drop ZIP here</h4>
                           <p className="text-[10px] text-slate-400 font-bold uppercase tracking-widest mt-1">Node.js / Python / Static</p>
                         </div>
                       )}
@@ -1392,7 +1392,7 @@ export default function ProjectDetail({ params: paramsPromise }: { params: Promi
                         <input
                           type="url"
                           placeholder="https://github.com/user/repo"
-                          className="w-full p-3 bg-slate-50 rounded-xl border border-slate-100 font-mono text-xs focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                          className="w-full p-3 bg-slate-50 dark:bg-[#161B26] rounded-xl border border-slate-100 dark:border-[#232A3A] font-mono text-xs text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
                           value={githubUrl}
                           onChange={(e) => setGithubUrl(e.target.value)}
                         />
@@ -1403,7 +1403,7 @@ export default function ProjectDetail({ params: paramsPromise }: { params: Promi
                           <input
                             type="text"
                             placeholder="main"
-                            className="w-full p-3 bg-slate-50 rounded-xl border border-slate-100 font-mono text-xs focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                            className="w-full p-3 bg-slate-50 dark:bg-[#161B26] rounded-xl border border-slate-100 dark:border-[#232A3A] font-mono text-xs text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
                             value={githubBranch}
                             onChange={(e) => setGithubBranch(e.target.value)}
                           />
@@ -1413,20 +1413,20 @@ export default function ProjectDetail({ params: paramsPromise }: { params: Promi
                           <input
                             type="text"
                             placeholder="(optional)"
-                            className="w-full p-3 bg-slate-50 rounded-xl border border-slate-100 font-mono text-xs focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                            className="w-full p-3 bg-slate-50 dark:bg-[#161B26] rounded-xl border border-slate-100 dark:border-[#232A3A] font-mono text-xs text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
                             value={githubSubdir}
                             onChange={(e) => setGithubSubdir(e.target.value)}
                           />
                         </div>
                       </div>
-                      <p className="text-[11px] text-slate-500 leading-relaxed">
+                      <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
                         Public GitHub repos supported. Redeploy anytime from the header (automatic push webhooks coming soon).
                       </p>
                       <button
                         type="button"
                         onClick={handleGithubDeploy}
                         disabled={githubDeploying || !githubUrl || project.status === 'building'}
-                        className="w-full py-3 bg-slate-900 text-white rounded-xl text-xs font-black uppercase tracking-widest hover:bg-slate-800 disabled:opacity-50 transition-all flex items-center justify-center space-x-2 cursor-pointer"
+                        className="w-full py-3 bg-slate-900 dark:bg-slate-100 text-white dark:text-[#0A0B0F] rounded-xl text-xs font-black uppercase tracking-widest hover:bg-slate-800 dark:hover:bg-[#0052FF] dark:hover:text-white disabled:opacity-50 transition-all flex items-center justify-center space-x-2 cursor-pointer"
                       >
                         {githubDeploying ? (
                           <Loader2 size={14} className="animate-spin" />
@@ -1442,15 +1442,15 @@ export default function ProjectDetail({ params: paramsPromise }: { params: Promi
                 </div>
 
                 {/* Status Stats + Live Resource Graph */}
-                <div className="bg-white rounded-3xl border border-slate-200/90 p-6 text-slate-900 shadow-xs flex flex-col space-y-4">
+                <div className="bg-white dark:bg-[#11151E] rounded-3xl border border-slate-200/90 dark:border-[#232A3A] p-6 text-slate-900 dark:text-slate-100 shadow-xs dark:shadow-none flex flex-col space-y-4">
                    <div className="flex items-center justify-between">
-                     <span className="text-xs font-black uppercase tracking-widest text-slate-900">Live Resources</span>
+                     <span className="text-xs font-black uppercase tracking-widest text-slate-900 dark:text-slate-100">Live Resources</span>
                      <span className={`inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider border ${
                        isRunning && socketStatus === 'connected'
-                         ? 'bg-emerald-50 border-emerald-200 text-emerald-700'
+                         ? 'bg-emerald-50 dark:bg-emerald-500/15 border-emerald-200 dark:border-emerald-500/30 text-emerald-700 dark:text-emerald-300'
                          : socketStatus === 'reconnecting'
-                           ? 'bg-amber-50 border-amber-200 text-amber-700'
-                           : 'bg-slate-100 border-slate-200 text-slate-500'
+                           ? 'bg-amber-50 dark:bg-amber-500/15 border-amber-200 dark:border-amber-500/30 text-amber-700 dark:text-amber-300'
+                           : 'bg-slate-100 dark:bg-[#1C2230] border-slate-200 dark:border-[#2B354B] text-slate-500 dark:text-slate-300'
                      }`}>
                        <Activity size={11} className={isRunning && socketStatus === 'connected' ? 'text-emerald-500 animate-pulse' : ''} />
                        <span>{isRunning && socketStatus === 'connected' ? 'Live · 5s' : socketStatus === 'reconnecting' ? 'Reconnecting' : 'Offline'}</span>
@@ -1459,29 +1459,29 @@ export default function ProjectDetail({ params: paramsPromise }: { params: Promi
 
                    <div className="space-y-2">
                       <div className="flex justify-between items-end">
-                         <span className="text-xs font-bold text-slate-500 flex items-center"><Cpu size={12} className="mr-1.5 text-emerald-600" />CPU</span>
+                         <span className="text-xs font-bold text-slate-500 dark:text-slate-400 flex items-center"><Cpu size={12} className="mr-1.5 text-emerald-600 dark:text-emerald-400" />CPU</span>
                          <span className="text-xs font-black font-mono tabular-nums text-slate-900">{liveCpu}%</span>
                       </div>
-                      <div className="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                      <div className="w-full h-1.5 bg-slate-100 dark:bg-[#1C2230] rounded-full overflow-hidden">
                          <div className="h-full bg-emerald-500 transition-all duration-700 rounded-full" style={{ width: `${Math.min(liveCpu, 100)}%` }} />
                       </div>
                    </div>
 
                    <div className="space-y-2">
                       <div className="flex justify-between items-end">
-                         <span className="text-xs font-bold text-slate-500 flex items-center"><HardDrive size={12} className="mr-1.5 text-blue-600" />Memory</span>
+                         <span className="text-xs font-bold text-slate-500 dark:text-slate-400 flex items-center"><HardDrive size={12} className="mr-1.5 text-blue-600 dark:text-[#5B94FF]" />Memory</span>
                          <span className="text-xs font-black font-mono tabular-nums text-slate-900">
                            {liveMemUsageMB}MB / {liveMemLimitMB}MB
                          </span>
                       </div>
-                      <div className="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                      <div className="w-full h-1.5 bg-slate-100 dark:bg-[#1C2230] rounded-full overflow-hidden">
                          <div className="h-full bg-blue-600 transition-all duration-700 rounded-full" style={{ width: `${Math.min(liveMemPercent, 100)}%` }} />
                       </div>
                    </div>
 
 
 
-                   <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-[11px]">
+                   <div className="pt-3 border-t border-slate-100 dark:border-[#1B2230] flex items-center justify-between text-[11px]">
                       <div className="flex items-center space-x-2">
                         <span className="text-[10px] font-black uppercase text-slate-400 tracking-widest">Status</span>
                         <span className={`font-black uppercase ${isRunning ? 'text-emerald-600' : 'text-slate-500'}`}>
@@ -1491,7 +1491,7 @@ export default function ProjectDetail({ params: paramsPromise }: { params: Promi
                       {project.port && (
                         <div className="flex items-center space-x-2">
                           <span className="text-[10px] font-black uppercase text-slate-400 tracking-widest">Port</span>
-                          <span className="font-mono font-black text-slate-800">{project.port}</span>
+                          <span className="font-mono font-black text-slate-800 dark:text-slate-200">{project.port}</span>
                         </div>
                       )}
                    </div>
@@ -1507,23 +1507,23 @@ export default function ProjectDetail({ params: paramsPromise }: { params: Promi
 
           {activeTab === 'network' && (
              <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
-               <div className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm min-w-0 overflow-hidden">
-                  <h3 className="text-sm font-black uppercase tracking-widest text-slate-900 mb-6 flex items-center">
+               <div className="bg-white dark:bg-[#11151E] rounded-3xl border border-slate-200 dark:border-[#232A3A] p-6 sm:p-8 shadow-sm dark:shadow-none min-w-0 overflow-hidden">
+                  <h3 className="text-sm font-black uppercase tracking-widest text-slate-900 dark:text-slate-100 mb-6 flex items-center">
                     <ExternalLink size={16} className="mr-3 text-blue-600 shrink-0" />
                     Public Access
                   </h3>
                   <div className="space-y-4">
-                    <div className="p-4 sm:p-5 bg-slate-50 rounded-2xl border border-slate-100 flex items-center justify-between gap-3 hover:border-blue-200 transition-all min-w-0">
+                    <div className="p-4 sm:p-5 bg-slate-50 dark:bg-[#161B26] rounded-2xl border border-slate-100 dark:border-[#232A3A] flex items-center justify-between gap-3 hover:border-blue-200 dark:hover:border-[#3B82F6]/60 transition-all min-w-0">
                       <div className="flex flex-col min-w-0 flex-1">
                         <div className="flex items-center gap-2 mb-1 flex-wrap">
                           <span className="text-[10px] font-black uppercase text-slate-400 tracking-widest whitespace-nowrap">Project URL</span>
-                          <span className="px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[9px] font-bold whitespace-nowrap shrink-0">TLS 1.3</span>
+                          <span className="px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-500/15 border border-emerald-200 dark:border-emerald-500/30 text-emerald-700 dark:text-emerald-300 text-[9px] font-bold whitespace-nowrap shrink-0">TLS 1.3</span>
                         </div>
                         <a
                           href={`https://${projectDomain}`}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="font-mono text-xs sm:text-sm font-bold text-slate-900 hover:text-blue-600 break-all"
+                          className="font-mono text-xs sm:text-sm font-bold text-slate-900 dark:text-slate-100 dark:text-slate-100 hover:text-blue-600 break-all"
                         >
                            {projectDomain}
                         </a>
@@ -1532,16 +1532,16 @@ export default function ProjectDetail({ params: paramsPromise }: { params: Promi
                         <button
                           type="button"
                           onClick={() => copyText('net-url', `https://${projectDomain}`)}
-                          className="p-2 rounded-xl bg-white border border-slate-200 text-slate-500 hover:text-blue-600 cursor-pointer"
+                          className="p-2 rounded-xl bg-white dark:bg-[#1C2230] border border-slate-200 dark:border-[#2B354B] text-slate-500 dark:text-slate-300 hover:text-blue-600 dark:hover:text-[#5B94FF] cursor-pointer"
                           title="Copy Project URL"
                         >
-                          {copiedKey === 'net-url' ? <Check size={14} className="text-emerald-600" /> : <Copy size={14} />}
+                          {copiedKey === 'net-url' ? <Check size={14} className="text-emerald-600 dark:text-emerald-400" /> : <Copy size={14} />}
                         </button>
                         <a
                           href={`https://${projectDomain}`}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="p-2 rounded-xl bg-white border border-slate-200 text-slate-500 hover:text-blue-600"
+                          className="p-2 rounded-xl bg-white dark:bg-[#1C2230] border border-slate-200 dark:border-[#2B354B] text-slate-500 dark:text-slate-300 hover:text-blue-600 dark:hover:text-[#5B94FF]"
                           title="Open in new tab"
                         >
                           <ChevronRight size={14} />
@@ -1550,10 +1550,10 @@ export default function ProjectDetail({ params: paramsPromise }: { params: Promi
                     </div>
 
                     {project.repoUrl && (
-                      <div className="p-5 bg-slate-50 rounded-2xl border border-slate-100 flex items-center justify-between gap-3">
+                      <div className="p-5 bg-slate-50 dark:bg-[#161B26] rounded-2xl border border-slate-100 dark:border-[#232A3A] flex items-center justify-between gap-3">
                         <div className="flex flex-col min-w-0">
                           <span className="text-[10px] font-black uppercase text-slate-400 tracking-widest mb-1">GitHub Repository</span>
-                          <span className="font-mono text-sm font-bold text-slate-900 break-all">{project.repoUrl}</span>
+                          <span className="font-mono text-sm font-bold text-slate-900 dark:text-slate-100 dark:text-slate-100 break-all">{project.repoUrl}</span>
                           <span className="text-[10px] text-slate-400 mt-1">Branch: {project.repoBranch || 'main'}</span>
                         </div>
                         <GitBranch size={18} className="text-slate-300 shrink-0 ml-2" />
@@ -1561,44 +1561,44 @@ export default function ProjectDetail({ params: paramsPromise }: { params: Promi
                     )}
 
                     {project.customDomain ? (
-                      <div className="p-5 bg-slate-50 rounded-2xl border border-slate-100 flex items-center justify-between gap-3 hover:border-blue-200 transition-all">
+                      <div className="p-5 bg-slate-50 dark:bg-[#161B26] rounded-2xl border border-slate-100 dark:border-[#232A3A] flex items-center justify-between gap-3 hover:border-blue-200 dark:hover:border-[#3B82F6]/60 transition-all">
                         <div className="flex flex-col min-w-0">
                           <div className="flex items-center space-x-2 mb-1">
                             <span className="text-[10px] font-black uppercase text-slate-400 tracking-widest">Custom Domain</span>
-                            <span className="px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[9px] font-bold">Auto SSL</span>
+                            <span className="px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-500/15 border border-emerald-200 dark:border-emerald-500/30 text-emerald-700 dark:text-emerald-300 text-[9px] font-bold">Auto SSL</span>
                           </div>
-                          <a href={`https://${project.customDomain}`} target="_blank" rel="noopener noreferrer" className="font-mono text-sm font-bold text-slate-900 hover:underline truncate">
+                          <a href={`https://${project.customDomain}`} target="_blank" rel="noopener noreferrer" className="font-mono text-sm font-bold text-slate-900 dark:text-slate-100 dark:text-slate-100 hover:underline truncate">
                             {project.customDomain}
                           </a>
                         </div>
                         <button
                           type="button"
                           onClick={() => copyText('net-custom', `https://${project.customDomain}`)}
-                          className="p-2 rounded-xl bg-white border border-slate-200 text-slate-500 hover:text-blue-600 cursor-pointer shrink-0"
+                          className="p-2 rounded-xl bg-white dark:bg-[#1C2230] border border-slate-200 dark:border-[#2B354B] text-slate-500 dark:text-slate-300 hover:text-blue-600 dark:hover:text-[#5B94FF] cursor-pointer shrink-0"
                           title="Copy Custom Domain"
                         >
-                          {copiedKey === 'net-custom' ? <Check size={14} className="text-emerald-600" /> : <Copy size={14} />}
+                          {copiedKey === 'net-custom' ? <Check size={14} className="text-emerald-600 dark:text-emerald-400" /> : <Copy size={14} />}
                         </button>
                       </div>
                     ) : (!project.tier || project.tier === 'free') ? (
-                      <div className="p-5 bg-slate-50 rounded-2xl border border-slate-200/80 flex items-center justify-between gap-3">
+                      <div className="p-5 bg-slate-50 dark:bg-[#161B26] rounded-2xl border border-slate-200/80 dark:border-[#232A3A] flex items-center justify-between gap-3">
                         <div className="flex flex-col">
                           <span className="text-[10px] font-black uppercase text-slate-400 tracking-widest mb-1">Custom Domain</span>
-                          <span className="text-sm font-bold text-slate-700">Available on Basic, Pro &amp; Business</span>
+                          <span className="text-sm font-bold text-slate-700 dark:text-slate-200">Available on Basic, Pro &amp; Business</span>
                         </div>
                         <button
                           type="button"
                           onClick={() => setActiveTab('settings')}
-                          className="px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-xs font-bold text-blue-600 hover:bg-blue-50 transition-colors cursor-pointer shrink-0"
+                          className="px-3.5 py-2 rounded-xl bg-white dark:bg-[#1C2230] border border-slate-200 dark:border-[#2B354B] text-xs font-bold text-blue-600 dark:text-[#8AB4FF] hover:bg-blue-50 dark:hover:bg-blue-500/15 transition-colors cursor-pointer shrink-0"
                         >
                           Upgrade Plan
                         </button>
                       </div>
                     ) : (
-                      <div className="p-5 bg-slate-50 rounded-2xl border border-slate-200/80 flex items-center justify-between gap-3">
+                      <div className="p-5 bg-slate-50 dark:bg-[#161B26] rounded-2xl border border-slate-200/80 dark:border-[#232A3A] flex items-center justify-between gap-3">
                         <div className="flex flex-col">
                           <span className="text-[10px] font-black uppercase text-slate-400 tracking-widest mb-1">Custom Domain</span>
-                          <span className="text-sm font-bold text-slate-700">Not configured yet</span>
+                          <span className="text-sm font-bold text-slate-700 dark:text-slate-200">Not configured yet</span>
                         </div>
                         <button
                           type="button"
@@ -1612,36 +1612,36 @@ export default function ProjectDetail({ params: paramsPromise }: { params: Promi
                   </div>
                </div>
 
-               <div className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm min-w-0 overflow-hidden">
-                  <h3 className="text-sm font-black uppercase tracking-widest text-slate-900 mb-6 flex items-center">
+               <div className="bg-white dark:bg-[#11151E] rounded-3xl border border-slate-200 dark:border-[#232A3A] p-6 sm:p-8 shadow-sm dark:shadow-none min-w-0 overflow-hidden">
+                  <h3 className="text-sm font-black uppercase tracking-widest text-slate-900 dark:text-slate-100 mb-6 flex items-center">
                     <Network size={16} className="mr-3 text-emerald-500 shrink-0" />
                     Technical Routing
                   </h3>
                   <div className="space-y-6">
-                    <div className="flex justify-between items-center py-2 border-b border-slate-100">
-                       <span className="text-xs font-bold text-slate-500">Internal IP</span>
-                       <span className="font-mono text-xs font-black text-slate-900">Container Mesh</span>
+                    <div className="flex justify-between items-center py-2 border-b border-slate-100 dark:border-[#1B2230]">
+                       <span className="text-xs font-bold text-slate-500 dark:text-slate-400">Internal IP</span>
+                       <span className="font-mono text-xs font-black text-slate-900 dark:text-slate-100">Container Mesh</span>
                     </div>
-                    <div className="flex justify-between items-center py-2 border-b border-slate-100">
-                       <span className="text-xs font-bold text-slate-500">Protocol</span>
-                       <span className="font-mono text-xs font-black text-slate-900 uppercase">HTTPS / TLS 1.3</span>
+                    <div className="flex justify-between items-center py-2 border-b border-slate-100 dark:border-[#1B2230]">
+                       <span className="text-xs font-bold text-slate-500 dark:text-slate-400">Protocol</span>
+                       <span className="font-mono text-xs font-black text-slate-900 dark:text-slate-100 uppercase">HTTPS / TLS 1.3</span>
                     </div>
-                    <div className="flex justify-between items-center py-2 border-b border-slate-100">
-                       <span className="text-xs font-bold text-slate-500">Gateway Port</span>
-                       <span className="font-mono text-xs font-black text-blue-600">{project.port || 'Auto'}</span>
+                    <div className="flex justify-between items-center py-2 border-b border-slate-100 dark:border-[#1B2230]">
+                       <span className="text-xs font-bold text-slate-500 dark:text-slate-400">Gateway Port</span>
+                       <span className="font-mono text-xs font-black text-blue-600 dark:text-[#5B94FF]">{project.port || 'Auto'}</span>
                     </div>
                     <div className="flex justify-between items-center gap-3 py-2 min-w-0">
-                       <span className="text-xs font-bold text-slate-500 whitespace-nowrap shrink-0">Container ID</span>
+                       <span className="text-xs font-bold text-slate-500 dark:text-slate-400 whitespace-nowrap shrink-0">Container ID</span>
                        <div className="flex items-center gap-2 min-w-0">
                          <span className="font-mono text-xs font-black text-slate-500 truncate">{project.containerId || 'N/A'}</span>
                          {project.containerId && (
                            <button
                              type="button"
                              onClick={() => copyText('net-cid', project.containerId!)}
-                             className="p-1.5 rounded-lg bg-slate-50 border border-slate-200 text-slate-400 hover:text-slate-700 cursor-pointer shrink-0"
+                             className="p-1.5 rounded-lg bg-slate-50 dark:bg-[#161B26] border border-slate-200 dark:border-[#2B354B] text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 cursor-pointer shrink-0"
                              title="Copy Container ID"
                            >
-                             {copiedKey === 'net-cid' ? <Check size={12} className="text-emerald-600" /> : <Copy size={12} />}
+                             {copiedKey === 'net-cid' ? <Check size={12} className="text-emerald-600 dark:text-emerald-400" /> : <Copy size={12} />}
                            </button>
                          )}
                        </div>
@@ -1652,15 +1652,15 @@ export default function ProjectDetail({ params: paramsPromise }: { params: Promi
           )}
 
           {activeTab === 'history' && (
-            <div className="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-sm">
-               <div className="px-6 sm:px-8 py-5 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3">
+            <div className="bg-white dark:bg-[#11151E] rounded-3xl border border-slate-200 dark:border-[#232A3A] overflow-hidden shadow-sm dark:shadow-none">
+               <div className="px-6 sm:px-8 py-5 border-b border-slate-100 dark:border-[#1B2230] flex flex-wrap items-center justify-between gap-3">
                   <div className="flex items-center space-x-3">
-                    <h3 className="text-sm font-black uppercase tracking-widest text-slate-900">Deployment History</h3>
-                    <span className="px-3 py-1 bg-slate-100 rounded-full text-[10px] font-black text-slate-500 uppercase tracking-widest">
+                    <h3 className="text-sm font-black uppercase tracking-widest text-slate-900 dark:text-slate-100">Deployment History</h3>
+                    <span className="px-3 py-1 bg-slate-100 dark:bg-[#1C2230] rounded-full text-[10px] font-black text-slate-500 dark:text-slate-300 uppercase tracking-widest">
                       {filteredDeployments.length} {filteredDeployments.length === 1 ? 'Build' : 'Builds'}
                     </span>
                   </div>
-                  <div className="flex items-center space-x-1 bg-slate-100 p-1 rounded-xl">
+                  <div className="flex items-center space-x-1 bg-slate-100 dark:bg-[#161B26] border border-transparent dark:border-[#232A3A] p-1 rounded-xl">
                     {([
                       { id: 'all', label: 'All' },
                       { id: 'success', label: 'Success' },
@@ -1671,7 +1671,7 @@ export default function ProjectDetail({ params: paramsPromise }: { params: Promi
                         type="button"
                         onClick={() => setHistoryFilter(hf.id)}
                         className={`px-3 py-1 rounded-lg text-[11px] font-bold transition-colors cursor-pointer ${
-                          historyFilter === hf.id ? 'bg-white text-blue-600 shadow-2xs' : 'text-slate-500 hover:text-slate-800'
+                          historyFilter === hf.id ? 'bg-white dark:bg-[#1C2230] text-blue-600 dark:text-[#8AB4FF] shadow-2xs dark:shadow-none' : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
                         }`}
                       >
                         {hf.label}
@@ -1679,39 +1679,39 @@ export default function ProjectDetail({ params: paramsPromise }: { params: Promi
                     ))}
                   </div>
                </div>
-               <div className="divide-y divide-slate-100">
+               <div className="divide-y divide-slate-100 dark:divide-[#1B2230]">
                  {filteredDeployments.map((dep) => {
                    const isExpanded = expandedBuildId === dep.id;
                    const hasLogs = Boolean(dep.logs && dep.logs.trim());
                    return (
                      <div key={dep.id} className="transition-colors">
-                       <div className="px-6 sm:px-8 py-5 flex flex-wrap items-center justify-between gap-4 hover:bg-slate-50/60">
+                       <div className="px-6 sm:px-8 py-5 flex flex-wrap items-center justify-between gap-4 hover:bg-slate-50/60 dark:hover:bg-[#161B26]">
                          <div className="flex items-center space-x-4">
                             <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
-                              dep.status === 'success' ? 'bg-emerald-50 text-emerald-600' :
-                              dep.status === 'failed' ? 'bg-red-50 text-red-600' :
-                              dep.status === 'building' ? 'bg-blue-50 text-blue-600' : 'bg-slate-50 text-slate-600'
+                              dep.status === 'success' ? 'bg-emerald-50 dark:bg-emerald-500/15 text-emerald-600 dark:text-emerald-400' :
+                              dep.status === 'failed' ? 'bg-red-50 dark:bg-rose-500/15 text-red-600 dark:text-rose-400' :
+                              dep.status === 'building' ? 'bg-blue-50 dark:bg-blue-500/15 text-blue-600 dark:text-[#5B94FF]' : 'bg-slate-50 dark:bg-[#1C2230] text-slate-600 dark:text-slate-300'
                             }`}>
                                {dep.source === 'github' ? <GitBranch size={18} /> : <History size={18} />}
                             </div>
                             <div>
                                <div className="flex flex-wrap items-center gap-2">
-                                  <span className="text-sm font-bold text-slate-900">Build #{dep.id.slice(0, 8)}</span>
+                                  <span className="text-sm font-bold text-slate-900 dark:text-slate-100">Build #{dep.id.slice(0, 8)}</span>
                                   <span className={`text-[10px] font-black px-2 py-0.5 rounded uppercase tracking-widest ${
-                                    dep.status === 'success' ? 'bg-emerald-100 text-emerald-700' :
-                                    dep.status === 'failed' ? 'bg-red-100 text-red-700' :
-                                    dep.status === 'building' ? 'bg-blue-100 text-blue-700' : 'bg-slate-100 text-slate-700'
+                                    dep.status === 'success' ? 'bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300' :
+                                    dep.status === 'failed' ? 'bg-red-100 dark:bg-rose-500/20 text-red-700 dark:text-rose-300' :
+                                    dep.status === 'building' ? 'bg-blue-100 dark:bg-blue-500/20 text-blue-700 dark:text-blue-300' : 'bg-slate-100 dark:bg-[#1C2230] text-slate-700 dark:text-slate-300'
                                   }`}>{dep.status}</span>
                                   {dep.source && dep.source !== 'zip' && (
-                                    <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-500 uppercase tracking-widest">
+                                    <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-100 dark:bg-[#1C2230] text-slate-500 dark:text-slate-400 uppercase tracking-widest">
                                       {dep.source}
                                     </span>
                                   )}
                                </div>
-                               <p className="text-xs text-slate-500 font-medium mt-0.5 flex items-center">
+                               <p className="text-xs text-slate-500 dark:text-slate-400 font-medium mt-0.5 flex items-center">
                                   <Clock size={12} className="mr-1.5 shrink-0" />
                                   <span>{formatRelativeTime(dep.createdAt)}</span>
-                                  <span className="mx-1.5 text-slate-300">&middot;</span>
+                                  <span className="mx-1.5 text-slate-300 dark:text-slate-600">&middot;</span>
                                   <span className="text-slate-400">{new Date(dep.createdAt).toLocaleString()}</span>
                                </p>
                             </div>
@@ -1721,7 +1721,7 @@ export default function ProjectDetail({ params: paramsPromise }: { params: Promi
                            <button
                              type="button"
                              onClick={() => setExpandedBuildId(isExpanded ? null : dep.id)}
-                             className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-bold text-slate-700 cursor-pointer"
+                             className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-[#2B354B] bg-white dark:bg-[#161B26] hover:bg-slate-50 dark:hover:bg-[#1C2230] text-xs font-bold text-slate-700 dark:text-slate-200 cursor-pointer"
                            >
                              <Terminal size={12} className="text-slate-500" />
                              <span>{isExpanded ? 'Hide Logs' : 'View Build Logs'}</span>
@@ -1732,8 +1732,8 @@ export default function ProjectDetail({ params: paramsPromise }: { params: Promi
 
                        {isExpanded && hasLogs && (
                          <div className="px-6 sm:px-8 pb-5">
-                           <div className="bg-black border border-neutral-800 rounded-2xl overflow-hidden">
-                             <div className="px-4 py-2 bg-neutral-950 border-b border-neutral-800 flex items-center justify-between">
+                           <div className="bg-black dark:bg-[#06080D] border border-neutral-800 dark:border-[#1F2636] rounded-2xl overflow-hidden">
+                             <div className="px-4 py-2 bg-neutral-950 dark:bg-[#0A0D14] border-b border-neutral-800 dark:border-[#1F2636] flex items-center justify-between">
                                <span className="text-[10px] font-mono font-bold text-slate-400">Build Output</span>
                                <button
                                  type="button"
@@ -1755,7 +1755,7 @@ export default function ProjectDetail({ params: paramsPromise }: { params: Promi
                  })}
                  {filteredDeployments.length === 0 && (
                    <div className="p-20 text-center flex flex-col items-center">
-                      <History size={40} className="text-slate-200 mb-4" />
+                      <History size={40} className="text-slate-200 dark:text-slate-700 mb-4" />
                       <p className="text-slate-400 font-medium italic">No deployment history found.</p>
                    </div>
                  )}
@@ -1766,9 +1766,9 @@ export default function ProjectDetail({ params: paramsPromise }: { params: Promi
           {activeTab === 'settings' && (
             <div className="max-w-4xl space-y-8">
               {/* Subdomain Change */}
-              <div className="bg-white rounded-3xl border border-slate-200 p-8 shadow-sm">
-                <h3 className="text-sm font-black uppercase tracking-widest text-slate-900 mb-8 flex items-center">
-                  <Globe size={18} className="mr-3 text-blue-600" />
+              <div className="bg-white dark:bg-[#11151E] rounded-3xl border border-slate-200 dark:border-[#232A3A] p-6 sm:p-8 shadow-sm dark:shadow-none">
+                <h3 className="text-sm font-black uppercase tracking-widest text-slate-900 dark:text-slate-100 mb-8 flex items-center">
+                  <Globe size={18} className="mr-3 text-blue-600 dark:text-[#5B94FF]" />
                   Subdomain Settings
                 </h3>
                 <div className="space-y-6">
@@ -1779,10 +1779,10 @@ export default function ProjectDetail({ params: paramsPromise }: { params: Promi
                         <input
                           type="text"
                           placeholder={project.name}
-                          className={`w-full p-4 bg-slate-50 rounded-2xl border-2 transition-all font-bold text-slate-900 focus:outline-none focus:ring-0 ${
-                            nameAvailable === true ? 'border-emerald-500 bg-emerald-50/10' :
-                            nameAvailable === false ? 'border-red-500 bg-red-50/10' :
-                            'border-slate-100 focus:border-blue-600'
+                          className={`w-full p-4 bg-slate-50 dark:bg-[#161B26] rounded-2xl border-2 transition-all font-bold text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-0 ${
+                            nameAvailable === true ? 'border-emerald-500 bg-emerald-50/10 dark:bg-emerald-500/10' :
+                            nameAvailable === false ? 'border-red-500 bg-red-50/10 dark:bg-rose-500/10' :
+                            'border-slate-100 dark:border-[#232A3A] focus:border-blue-600 dark:focus:border-[#3B82F6]'
                           }`}
                           value={newName}
                           onChange={(e) => {
@@ -1791,7 +1791,7 @@ export default function ProjectDetail({ params: paramsPromise }: { params: Promi
                           }}
                         />
                         <div className="absolute right-4 top-1/2 -translate-y-1/2 flex items-center space-x-2">
-                          {checkingName && <Loader2 size={16} className="animate-spin text-blue-600" />}
+                          {checkingName && <Loader2 size={16} className="animate-spin text-blue-600 dark:text-[#5B94FF]" />}
                           {nameAvailable === true && <Check size={16} className="text-emerald-500" />}
                           {nameAvailable === false && <X size={16} className="text-red-500" />}
                         </div>
@@ -1821,23 +1821,23 @@ export default function ProjectDetail({ params: paramsPromise }: { params: Promi
                           }
                         }}
                         disabled={!nameAvailable || actionLoading !== null}
-                        className="px-8 py-4 bg-slate-900 text-white rounded-2xl text-xs font-black uppercase tracking-widest hover:bg-slate-800 disabled:opacity-30 transition-all flex items-center justify-center space-x-2 cursor-pointer disabled:cursor-not-allowed"
+                        className="px-8 py-4 bg-slate-900 dark:bg-slate-100 text-white dark:text-[#0A0B0F] rounded-2xl text-xs font-black uppercase tracking-widest hover:bg-slate-800 dark:hover:bg-[#0052FF] dark:hover:text-white disabled:opacity-30 transition-all flex items-center justify-center space-x-2 cursor-pointer disabled:cursor-not-allowed"
                       >
                         {actionLoading === 'rename' ? <Loader2 size={16} className="animate-spin" /> : <Save size={14} />}
                         <span>Change Subdomain</span>
                       </button>
                     </div>
                     <p className="text-[10px] text-slate-400 font-medium px-1">
-                      Current: <span className="text-slate-900 font-black">{project.name}.code-host.online</span>.
-                      If the app is running, it will be <span className="text-blue-600 font-black">automatically restarted</span> on the new subdomain.
+                      Current: <span className="text-slate-900 dark:text-slate-100 font-black">{project.name}.code-host.online</span>.
+                      If the app is running, it will be <span className="text-blue-600 dark:text-[#5B94FF] font-black">automatically restarted</span> on the new subdomain.
                     </p>
                   </div>
                   
-                  <div className="space-y-2 mt-8 pt-8 border-t border-slate-100">
+                  <div className="space-y-2 mt-8 pt-8 border-t border-slate-100 dark:border-[#1B2230]">
                     <div className="flex items-center justify-between px-1">
                       <label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Custom Domain</label>
                       {(!project.tier || project.tier === 'free') && (
-                        <span className="text-[10px] font-bold text-amber-700 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-full">
+                        <span className="text-[10px] font-bold text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-500/15 border border-amber-200 dark:border-amber-500/30 px-2 py-0.5 rounded-full">
                           Paid Plan Required (Basic+)
                         </span>
                       )}
@@ -1847,14 +1847,14 @@ export default function ProjectDetail({ params: paramsPromise }: { params: Promi
                         type="text"
                         placeholder={(!project.tier || project.tier === 'free') ? 'yourdomain.com (Basic+)' : 'e.g., app.mywebsite.com'}
                         disabled={!project.tier || project.tier === 'free'}
-                        className="flex-1 p-4 bg-slate-50 rounded-2xl border border-slate-100 font-bold text-slate-900 focus:outline-none focus:ring-0 focus:border-blue-600 transition-all disabled:opacity-60 disabled:cursor-not-allowed"
+                        className="flex-1 p-4 bg-slate-50 dark:bg-[#161B26] rounded-2xl border border-slate-100 dark:border-[#232A3A] font-bold text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-0 focus:border-blue-600 dark:focus:border-[#3B82F6] transition-all disabled:opacity-60 disabled:cursor-not-allowed"
                         value={settings.customDomain}
                         onChange={(e) => setSettings({ ...settings, customDomain: e.target.value.toLowerCase().replace(/[^a-z0-9.-]/g, '') })}
                       />
                       <button
                         onClick={() => handleSaveSettings()}
                         disabled={actionLoading !== null || !project.tier || project.tier === 'free'}
-                        className="px-8 py-4 bg-slate-900 text-white rounded-2xl text-xs font-black uppercase tracking-widest hover:bg-slate-800 disabled:opacity-30 transition-all flex items-center justify-center space-x-2 shrink-0 cursor-pointer disabled:cursor-not-allowed"
+                        className="px-8 py-4 bg-slate-900 dark:bg-slate-100 text-white dark:text-[#0A0B0F] rounded-2xl text-xs font-black uppercase tracking-widest hover:bg-slate-800 dark:hover:bg-[#0052FF] dark:hover:text-white disabled:opacity-30 transition-all flex items-center justify-center space-x-2 shrink-0 cursor-pointer disabled:cursor-not-allowed"
                       >
                         {actionLoading === 'save-settings' ? <Loader2 size={16} className="animate-spin" /> : <Globe size={14} />}
                         <span>Save Domain</span>
@@ -1862,13 +1862,13 @@ export default function ProjectDetail({ params: paramsPromise }: { params: Promi
                     </div>
                     <div className="px-1 mt-2 space-y-1">
                       {(!project.tier || project.tier === 'free') ? (
-                        <p className="text-[11px] text-amber-700 font-medium">
+                        <p className="text-[11px] text-amber-700 dark:text-amber-300 font-medium">
                           Custom domains are available on Basic, Pro, and Business tiers. Upgrade your Resource Tier below to attach your own domain with automated Let&apos;s Encrypt SSL.
                         </p>
                       ) : (
                         <>
                           <p className="text-[10px] text-slate-400 font-medium">
-                            Point your domain to the VPS IP using an <span className="text-slate-900 font-black">A Record</span> to enable this custom domain.
+                            Point your domain to the VPS IP using an <span className="text-slate-900 dark:text-slate-100 font-black">A Record</span> to enable this custom domain.
                           </p>
                           <p className="text-[10px] text-slate-400 font-medium">
                             A free Let&apos;s Encrypt SSL certificate will automatically be generated for your custom domain by the proxy.
@@ -1881,12 +1881,12 @@ export default function ProjectDetail({ params: paramsPromise }: { params: Promi
               </div>
 
               {/* Resource Tier */}
-              <div className="bg-white rounded-3xl border border-slate-200 p-8 shadow-sm">
-                <h3 className="text-sm font-black uppercase tracking-widest text-slate-900 mb-4 flex items-center">
-                  <Cpu size={18} className="mr-3 text-purple-600" />
+              <div className="bg-white dark:bg-[#11151E] rounded-3xl border border-slate-200 dark:border-[#232A3A] p-6 sm:p-8 shadow-sm dark:shadow-none">
+                <h3 className="text-sm font-black uppercase tracking-widest text-slate-900 dark:text-slate-100 mb-4 flex items-center">
+                  <Cpu size={18} className="mr-3 text-purple-600 dark:text-purple-400" />
                   Resource Tier
                 </h3>
-                <p className="text-xs text-slate-500 mb-6">Current: <span className="font-black text-slate-900">{tiers.find(t => t.id === project.tier)?.label || 'Free'}</span></p>
+                <p className="text-xs text-slate-500 dark:text-slate-400 mb-6">Current: <span className="font-black text-slate-900">{tiers.find(t => t.id === project.tier)?.label || 'Free'}</span></p>
                 <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
                   {tiers.map((t) => {
                     const isCurrent = t.id === project.tier;
@@ -1896,12 +1896,12 @@ export default function ProjectDetail({ params: paramsPromise }: { params: Promi
                         key={t.id}
                         onClick={() => setSelectedTier(t.id)}
                         className={`p-4 rounded-2xl border-2 text-left transition-all ${
-                          isSelected ? 'border-blue-600 bg-blue-50/50' : 'border-slate-100 hover:border-slate-300'
+                          isSelected ? 'border-blue-600 dark:border-[#3B82F6] bg-blue-50/50 dark:bg-blue-500/15' : 'border-slate-100 dark:border-[#232A3A] bg-transparent dark:bg-[#161B26] hover:border-slate-300 dark:hover:border-[#33405A]'
                         }`}
                       >
                         <div className="flex items-center justify-between mb-2">
                           <span className="text-sm font-black text-slate-900">{t.label}</span>
-                          {isCurrent && <span className="text-[8px] font-black uppercase tracking-widest text-blue-600 bg-blue-50 px-2 py-0.5 rounded-full">Current</span>}
+                          {isCurrent && <span className="text-[8px] font-black uppercase tracking-widest text-blue-600 dark:text-[#8AB4FF] bg-blue-50 dark:bg-blue-500/20 px-2 py-0.5 rounded-full">Current</span>}
                         </div>
                         <p className="text-[10px] text-slate-400 font-medium">
                           {(t.memory / (1024 * 1024)).toFixed(0)}MB RAM · {t.cpus} {t.cpus === 1 ? 'core' : 'cores'}
@@ -1950,8 +1950,8 @@ export default function ProjectDetail({ params: paramsPromise }: { params: Promi
                     role="status"
                     className={`mt-4 px-4 py-3 rounded-xl border text-xs font-semibold flex items-center justify-between gap-2 ${
                       tierFeedback.type === 'error'
-                        ? 'bg-rose-50 border-rose-200 text-rose-700'
-                        : 'bg-emerald-50 border-emerald-200 text-emerald-700'
+                        ? 'bg-rose-50 dark:bg-rose-500/15 border-rose-200 dark:border-rose-500/30 text-rose-700 dark:text-rose-300'
+                        : 'bg-emerald-50 dark:bg-emerald-500/15 border-emerald-200 dark:border-emerald-500/30 text-emerald-700 dark:text-emerald-300'
                     }`}
                   >
                     <span>{tierFeedback.text}</span>
@@ -1967,19 +1967,19 @@ export default function ProjectDetail({ params: paramsPromise }: { params: Promi
                 )}
               </div>
 
-              <div className="bg-white rounded-3xl border border-slate-200 p-8 shadow-sm">
+              <div className="bg-white dark:bg-[#11151E] rounded-3xl border border-slate-200 dark:border-[#232A3A] p-6 sm:p-8 shadow-sm dark:shadow-none">
                 <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
                   <div className="flex items-center space-x-3">
-                    <h3 className="text-sm font-black uppercase tracking-widest text-slate-900 flex items-center">
-                      <Terminal size={18} className="mr-3 text-slate-900" />
+                    <h3 className="text-sm font-black uppercase tracking-widest text-slate-900 dark:text-slate-100 flex items-center">
+                      <Terminal size={18} className="mr-3 text-slate-900 dark:text-slate-200" />
                       Environment Variables
                     </h3>
-                    <span className="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 text-[10px] font-bold">
+                    <span className="px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-[#1C2230] text-slate-600 dark:text-slate-300 text-[10px] font-bold">
                       {parsedEnvCount} {parsedEnvCount === 1 ? 'variable' : 'variables'}
                     </span>
                   </div>
                   <div className="flex items-center space-x-2">
-                    <div className="inline-flex bg-slate-100 p-1 rounded-xl border border-slate-200/70">
+                    <div className="inline-flex bg-slate-100 dark:bg-[#161B26] p-1 rounded-xl border border-slate-200/70 dark:border-[#232A3A]">
                       <button
                         type="button"
                         onClick={() => {
@@ -1995,7 +1995,7 @@ export default function ProjectDetail({ params: paramsPromise }: { params: Promi
                           setEnvMode('kv');
                         }}
                         className={`px-3 py-1 rounded-lg text-[11px] font-bold cursor-pointer ${
-                          envMode === 'kv' ? 'bg-white text-blue-600 shadow-2xs' : 'text-slate-500'
+                          envMode === 'kv' ? 'bg-white dark:bg-[#1C2230] text-blue-600 dark:text-[#8AB4FF] shadow-2xs dark:shadow-none' : 'text-slate-500 dark:text-slate-400'
                         }`}
                       >
                         Table
@@ -2016,7 +2016,7 @@ export default function ProjectDetail({ params: paramsPromise }: { params: Promi
                           setEnvMode('raw');
                         }}
                         className={`px-3 py-1 rounded-lg text-[11px] font-bold cursor-pointer ${
-                          envMode === 'raw' ? 'bg-white text-blue-600 shadow-2xs' : 'text-slate-500'
+                          envMode === 'raw' ? 'bg-white dark:bg-[#1C2230] text-blue-600 dark:text-[#8AB4FF] shadow-2xs dark:shadow-none' : 'text-slate-500 dark:text-slate-400'
                         }`}
                       >
                         Raw JSON / .env
@@ -2032,16 +2032,16 @@ export default function ProjectDetail({ params: paramsPromise }: { params: Promi
                     </button>
                   </div>
                 </div>
-                <p className="text-xs text-slate-500 mb-4">
-                  Add key-value secrets or switch to Raw JSON / <span className="font-mono font-bold text-slate-700">.env</span> paste mode. Redeploy or restart to apply changes.
+                <p className="text-xs text-slate-500 dark:text-slate-400 mb-4">
+                  Add key-value secrets or switch to Raw JSON / <span className="font-mono font-bold text-slate-700 dark:text-slate-300">.env</span> paste mode. Redeploy or restart to apply changes.
                 </p>
                 {envFeedback && (
                   <div
                     role="status"
                     className={`mb-4 px-4 py-3 rounded-xl border text-xs font-semibold flex items-center justify-between gap-2 ${
                       envFeedback.type === 'error'
-                        ? 'bg-rose-50 border-rose-200 text-rose-700'
-                        : 'bg-emerald-50 border-emerald-200 text-emerald-700'
+                        ? 'bg-rose-50 dark:bg-rose-500/15 border-rose-200 dark:border-rose-500/30 text-rose-700 dark:text-rose-300'
+                        : 'bg-emerald-50 dark:bg-emerald-500/15 border-emerald-200 dark:border-emerald-500/30 text-emerald-700 dark:text-emerald-300'
                     }`}
                   >
                     <span>{envFeedback.text}</span>
@@ -2059,14 +2059,14 @@ export default function ProjectDetail({ params: paramsPromise }: { params: Promi
                 {envMode === 'kv' ? (
                   <div className="space-y-2.5">
                     {envRows.length === 0 ? (
-                      <div className="p-6 rounded-2xl border border-dashed border-slate-200 bg-slate-50/70 text-center">
-                        <p className="text-xs text-slate-500 font-medium mb-3">No environment variables configured yet.</p>
+                      <div className="p-6 rounded-2xl border border-dashed border-slate-200 dark:border-[#2B354B] bg-slate-50/70 dark:bg-[#161B26] text-center">
+                        <p className="text-xs text-slate-500 dark:text-slate-400 font-medium mb-3">No environment variables configured yet.</p>
                         <button
                           type="button"
                           onClick={() => setEnvRows([{ id: envRowSeqRef.current++, key: '', value: '' }])}
-                          className="inline-flex items-center space-x-1.5 px-4 py-2 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-700 hover:bg-slate-50 cursor-pointer"
+                          className="inline-flex items-center space-x-1.5 px-4 py-2 rounded-xl bg-white dark:bg-[#1C2230] border border-slate-200 dark:border-[#2B354B] text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-[#242C3D] cursor-pointer"
                         >
-                          <Plus size={14} className="text-blue-600" />
+                          <Plus size={14} className="text-blue-600 dark:text-[#5B94FF]" />
                           <span>Add Variable</span>
                         </button>
                       </div>
@@ -2085,7 +2085,7 @@ export default function ProjectDetail({ params: paramsPromise }: { params: Promi
                                     prev.map((r) => (r.id === row.id ? { ...r, key: e.target.value } : r))
                                   )
                                 }
-                                className="sm:col-span-5 p-3 bg-slate-50 border border-slate-200 rounded-xl font-mono text-xs text-slate-900 focus:outline-none focus:border-blue-500"
+                                className="sm:col-span-5 p-3 bg-slate-50 dark:bg-[#161B26] border border-slate-200 dark:border-[#2B354B] rounded-xl font-mono text-xs text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-blue-500"
                               />
                               <div className="sm:col-span-6 relative">
                                 <input
@@ -2097,7 +2097,7 @@ export default function ProjectDetail({ params: paramsPromise }: { params: Promi
                                       prev.map((r) => (r.id === row.id ? { ...r, value: e.target.value } : r))
                                     )
                                   }
-                                  className="w-full p-3 pr-9 bg-slate-50 border border-slate-200 rounded-xl font-mono text-xs text-slate-900 focus:outline-none focus:border-blue-500"
+                                  className="w-full p-3 pr-9 bg-slate-50 dark:bg-[#161B26] border border-slate-200 dark:border-[#2B354B] rounded-xl font-mono text-xs text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-blue-500"
                                 />
                                 <button
                                   type="button"
@@ -2118,7 +2118,7 @@ export default function ProjectDetail({ params: paramsPromise }: { params: Promi
                               <button
                                 type="button"
                                 onClick={() => setEnvRows((prev) => prev.filter((r) => r.id !== row.id))}
-                                className="sm:col-span-1 p-3 rounded-xl border border-slate-200 text-slate-400 hover:text-red-600 hover:border-red-200 flex items-center justify-center cursor-pointer"
+                                className="sm:col-span-1 p-3 rounded-xl border border-slate-200 dark:border-[#2B354B] text-slate-400 hover:text-red-600 dark:hover:text-rose-400 hover:border-red-200 dark:hover:border-rose-500/40 flex items-center justify-center cursor-pointer"
                                 title="Remove variable"
                               >
                                 <Trash2 size={14} />
@@ -2129,7 +2129,7 @@ export default function ProjectDetail({ params: paramsPromise }: { params: Promi
                         <button
                           type="button"
                           onClick={() => setEnvRows((prev) => [...prev, { id: envRowSeqRef.current++, key: '', value: '' }])}
-                          className="inline-flex items-center space-x-1.5 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700 cursor-pointer mt-1"
+                          className="inline-flex items-center space-x-1.5 px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-[#1C2230] hover:bg-slate-200 dark:hover:bg-[#242C3D] text-xs font-bold text-slate-700 dark:text-slate-200 cursor-pointer mt-1"
                         >
                           <Plus size={14} />
                           <span>Add Variable</span>
@@ -2143,48 +2143,48 @@ export default function ProjectDetail({ params: paramsPromise }: { params: Promi
                       value={settings.envVars}
                       onChange={(e) => setSettings({ ...settings, envVars: e.target.value })}
                       placeholder={'PORT=3000\nNODE_ENV=production'}
-                      className="w-full h-48 p-4 bg-black text-slate-100 font-mono text-xs rounded-2xl focus:outline-none focus:ring-2 focus:ring-blue-500 resize-y border border-neutral-800"
+                      className="w-full h-48 p-4 bg-black dark:bg-[#06080D] text-slate-100 font-mono text-xs rounded-2xl focus:outline-none focus:ring-2 focus:ring-blue-500 resize-y border border-neutral-800 dark:border-[#1F2636]"
                       spellCheck={false}
                     />
                   </div>
                 )}
               </div>
 
-              <div className="bg-white rounded-3xl border border-slate-200 p-8 shadow-sm">
-                <h3 className="text-sm font-black uppercase tracking-widest text-slate-900 mb-8">General Information</h3>
+              <div className="bg-white dark:bg-[#11151E] rounded-3xl border border-slate-200 dark:border-[#232A3A] p-6 sm:p-8 shadow-sm dark:shadow-none">
+                <h3 className="text-sm font-black uppercase tracking-widest text-slate-900 dark:text-slate-100 mb-8">General Information</h3>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                    <div className="space-y-2">
                      <label className="text-[10px] font-black uppercase tracking-widest text-slate-400 px-1">Project Identifier</label>
-                     <div className="p-4 bg-slate-50 rounded-2xl border border-slate-100 font-mono text-xs font-bold text-slate-400 select-all">
+                     <div className="p-4 bg-slate-50 dark:bg-[#161B26] rounded-2xl border border-slate-100 dark:border-[#232A3A] font-mono text-xs font-bold text-slate-400 select-all">
                         {project.id}
                      </div>
                    </div>
                    <div className="space-y-2">
                      <label className="text-[10px] font-black uppercase tracking-widest text-slate-400 px-1">Created By</label>
-                     <div className="p-4 bg-slate-50 rounded-2xl border border-slate-100 flex items-center space-x-3">
-                        <div className="w-6 h-6 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center font-black text-[10px]">
+                     <div className="p-4 bg-slate-50 dark:bg-[#161B26] rounded-2xl border border-slate-100 dark:border-[#232A3A] flex items-center space-x-3">
+                        <div className="w-6 h-6 rounded-full bg-blue-100 dark:bg-blue-500/20 text-blue-600 dark:text-[#8AB4FF] flex items-center justify-center font-black text-[10px]">
                            {project.user?.username?.[0] || 'U'}
                         </div>
-                        <span className="text-xs font-bold text-slate-900">{project.user?.username || project.user?.email}</span>
+                        <span className="text-xs font-bold text-slate-900 dark:text-slate-100">{project.user?.username || project.user?.email}</span>
                      </div>
                    </div>
                 </div>
               </div>
 
-              <div className="bg-white rounded-3xl border border-slate-200 p-8 shadow-sm">
-                 <h3 className="text-sm font-black uppercase tracking-widest text-slate-900 mb-8 flex items-center">
-                    <HardDrive size={16} className="mr-3 text-blue-600" />
+              <div className="bg-white dark:bg-[#11151E] rounded-3xl border border-slate-200 dark:border-[#232A3A] p-6 sm:p-8 shadow-sm dark:shadow-none">
+                 <h3 className="text-sm font-black uppercase tracking-widest text-slate-900 dark:text-slate-100 mb-8 flex items-center">
+                    <HardDrive size={16} className="mr-3 text-blue-600 dark:text-[#5B94FF]" />
                     Endpoints &amp; MCP Integration
                  </h3>
                  <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                    <div className="p-6 bg-slate-50 rounded-2xl border border-slate-100">
+                    <div className="p-6 bg-slate-50 dark:bg-[#161B26] rounded-2xl border border-slate-100 dark:border-[#232A3A]">
                        <span className="text-[10px] font-black uppercase text-slate-400 tracking-widest block mb-2">Live HTTPS Endpoint</span>
-                       <p className="text-xs font-mono font-bold text-slate-900 mb-1 break-all">https://{project.name.toLowerCase()}.code-host.online</p>
+                       <p className="text-xs font-mono font-bold text-slate-900 dark:text-slate-100 mb-1 break-all">https://{project.name.toLowerCase()}.code-host.online</p>
                        <p className="text-[10px] text-slate-400">Automated Let&apos;s Encrypt TLS termination.</p>
                     </div>
-                    <div className="p-6 bg-slate-50 rounded-2xl border border-slate-100">
+                    <div className="p-6 bg-slate-50 dark:bg-[#161B26] rounded-2xl border border-slate-100 dark:border-[#232A3A]">
                        <span className="text-[10px] font-black uppercase text-slate-400 tracking-widest block mb-2">AI Agent MCP Endpoint</span>
-                       <p className="text-xs font-mono font-bold text-slate-900 mb-1 break-all">https://api.code-host.online/mcp</p>
+                       <p className="text-xs font-mono font-bold text-slate-900 dark:text-slate-100 mb-1 break-all">https://api.code-host.online/mcp</p>
                        <p className="text-[10px] text-slate-400">Deploy files or inspect logs directly from Claude, Cursor, or Windsurf.</p>
                     </div>
                  </div>
@@ -2192,11 +2192,11 @@ export default function ProjectDetail({ params: paramsPromise }: { params: Promi
 
               <McpSetupCard projectId={project.id} projectName={project.name} />
 
-              <div className="bg-white rounded-3xl border border-slate-200 p-8 shadow-sm">
+              <div className="bg-white dark:bg-[#11151E] rounded-3xl border border-slate-200 dark:border-[#232A3A] p-6 sm:p-8 shadow-sm dark:shadow-none">
                 <div className="flex items-center justify-between mb-8">
                   <div>
-                    <h3 className="text-sm font-black uppercase tracking-widest text-slate-900">Custom Run Configuration</h3>
-                    <p className="text-xs font-medium text-slate-500 mt-1">Control how your app builds and starts.</p>
+                    <h3 className="text-sm font-black uppercase tracking-widest text-slate-900 dark:text-slate-100">Custom Run Configuration</h3>
+                    <p className="text-xs font-medium text-slate-500 dark:text-slate-400 mt-1">Control how your app builds and starts.</p>
                   </div>
                   <button
                     onClick={() => handleSaveSettings()}
@@ -2213,8 +2213,8 @@ export default function ProjectDetail({ params: paramsPromise }: { params: Promi
                     role="status"
                     className={`mb-6 px-4 py-3 rounded-xl border text-xs font-semibold flex items-center justify-between gap-2 ${
                       envFeedback.type === 'error'
-                        ? 'bg-rose-50 border-rose-200 text-rose-700'
-                        : 'bg-emerald-50 border-emerald-200 text-emerald-700'
+                        ? 'bg-rose-50 dark:bg-rose-500/15 border-rose-200 dark:border-rose-500/30 text-rose-700 dark:text-rose-300'
+                        : 'bg-emerald-50 dark:bg-emerald-500/15 border-emerald-200 dark:border-emerald-500/30 text-emerald-700 dark:text-emerald-300'
                     }`}
                   >
                     <span>{envFeedback.text}</span>
@@ -2234,7 +2234,7 @@ export default function ProjectDetail({ params: paramsPromise }: { params: Promi
                       <input
                          type="text"
                          placeholder="npm install"
-                         className="w-full p-4 bg-slate-50 rounded-2xl border border-slate-100 font-mono text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                         className="w-full p-4 bg-slate-50 dark:bg-[#161B26] rounded-2xl border border-slate-100 dark:border-[#232A3A] font-mono text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
                          value={settings.buildCommand}
                          onChange={(e) => setSettings({ ...settings, buildCommand: e.target.value })}
                       />
@@ -2246,19 +2246,19 @@ export default function ProjectDetail({ params: paramsPromise }: { params: Promi
                       <input
                          type="text"
                          placeholder="npm start"
-                         className="w-full p-4 bg-slate-50 rounded-2xl border border-slate-100 font-mono text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                         className="w-full p-4 bg-slate-50 dark:bg-[#161B26] rounded-2xl border border-slate-100 dark:border-[#232A3A] font-mono text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
                          value={settings.startCommand}
                          onChange={(e) => setSettings({ ...settings, startCommand: e.target.value })}
                       />
                       <p className="text-[10px] text-slate-400 italic px-1">Command to launch your app. Must listen on PORT.</p>
                    </div>
 
-                   <div className="pt-4 border-t border-slate-100">
-                     <label className="text-[10px] font-black uppercase tracking-widest text-slate-900 px-1 block mb-3">Power User: Dockerfile Override</label>
+                   <div className="pt-4 border-t border-slate-100 dark:border-[#1B2230]">
+                     <label className="text-[10px] font-black uppercase tracking-widest text-slate-900 dark:text-slate-100 px-1 block mb-3">Power User: Dockerfile Override</label>
                      <textarea
                        rows={6}
                        placeholder="FROM node:18-alpine ..."
-                       className="w-full p-6 bg-black text-slate-300 rounded-2xl border border-neutral-800 font-mono text-xs focus:outline-none scrollbar-thin scrollbar-thumb-neutral-800"
+                       className="w-full p-6 bg-black dark:bg-[#06080D] text-slate-300 rounded-2xl border border-neutral-800 dark:border-[#1F2636] font-mono text-xs focus:outline-none scrollbar-thin scrollbar-thumb-neutral-800"
                        value={settings.dockerfileOverride}
                        onChange={(e) => setSettings({ ...settings, dockerfileOverride: e.target.value })}
                      />
@@ -2267,15 +2267,15 @@ export default function ProjectDetail({ params: paramsPromise }: { params: Promi
                 </div>
               </div>
 
-              <div className="bg-white rounded-3xl border border-red-200 p-8 shadow-sm">
-                 <h3 className="text-sm font-black uppercase tracking-widest text-red-600 mb-2">Danger Zone</h3>
-                 <p className="text-xs font-medium text-slate-500 mb-6">Irreversible actions that will permanently affect your app.</p>
+              <div className="bg-white dark:bg-[#11151E] rounded-3xl border border-red-200 dark:border-rose-500/35 p-6 sm:p-8 shadow-sm dark:shadow-none">
+                 <h3 className="text-sm font-black uppercase tracking-widest text-red-600 dark:text-rose-400 mb-2">Danger Zone</h3>
+                 <p className="text-xs font-medium text-slate-500 dark:text-slate-400 mb-6">Irreversible actions that will permanently affect your app.</p>
 
-                 <div className="p-6 bg-red-50 rounded-2xl border border-red-100 space-y-4">
+                 <div className="p-6 bg-red-50 dark:bg-rose-500/10 rounded-2xl border border-red-100 dark:border-rose-500/30 space-y-4">
                     <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                       <div>
-                        <h4 className="text-sm font-black text-red-900">Delete Project</h4>
-                        <p className="text-xs font-medium text-red-700/80 mt-1">Stop the app, remove the container, and delete all deployment history.</p>
+                        <h4 className="text-sm font-black text-red-900 dark:text-rose-200">Delete Project</h4>
+                        <p className="text-xs font-medium text-red-700/80 dark:text-rose-300/80 mt-1">Stop the app, remove the container, and delete all deployment history.</p>
                       </div>
                       {!showDeleteConfirm && (
                         <button
@@ -2295,9 +2295,9 @@ export default function ProjectDetail({ params: paramsPromise }: { params: Promi
                     </div>
 
                     {showDeleteConfirm && (
-                      <div id="danger-zone-confirm" className="pt-4 border-t border-red-200/80 space-y-3">
-                        <p className="text-xs font-bold text-red-900">
-                          Type <span className="font-mono bg-white px-1.5 py-0.5 rounded border border-red-200 select-all">{project.name}</span> to confirm permanent deletion:
+                      <div id="danger-zone-confirm" className="pt-4 border-t border-red-200/80 dark:border-rose-500/25 space-y-3">
+                        <p className="text-xs font-bold text-red-900 dark:text-rose-200">
+                          Type <span className="font-mono bg-white dark:bg-[#161B26] text-slate-900 dark:text-slate-100 px-1.5 py-0.5 rounded border border-red-200 dark:border-rose-500/40 select-all">{project.name}</span> to confirm permanent deletion:
                         </p>
                         <div className="flex flex-col sm:flex-row gap-3">
                           <input
@@ -2305,13 +2305,13 @@ export default function ProjectDetail({ params: paramsPromise }: { params: Promi
                             value={deleteConfirmName}
                             onChange={(e) => setDeleteConfirmName(e.target.value)}
                             placeholder={project.name}
-                            className="flex-1 p-3 bg-white border border-red-200 rounded-xl font-mono text-xs text-slate-900 focus:outline-none focus:border-red-500"
+                            className="flex-1 p-3 bg-white dark:bg-[#161B26] border border-red-200 dark:border-rose-500/40 rounded-xl font-mono text-xs text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-red-500"
                           />
                           <div className="flex items-center space-x-2 shrink-0">
                             <button
                               type="button"
                               onClick={() => { setShowDeleteConfirm(false); setDeleteConfirmName(''); }}
-                              className="px-4 py-3 bg-white border border-red-200 text-red-900 rounded-xl text-xs font-bold hover:bg-red-100/50 cursor-pointer"
+                              className="px-4 py-3 bg-white dark:bg-[#161B26] border border-red-200 dark:border-rose-500/40 text-red-900 dark:text-rose-200 rounded-xl text-xs font-bold hover:bg-red-100/50 dark:hover:bg-rose-500/20 cursor-pointer"
                             >
                               Cancel
                             </button>

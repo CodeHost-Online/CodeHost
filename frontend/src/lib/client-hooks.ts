@@ -273,3 +273,101 @@ export function useCachedWalletBalance(): number | null {
     () => null
   );
 }
+
+export type DashboardTheme = 'system' | 'light' | 'dark';
+export type ResolvedDashboardTheme = 'light' | 'dark';
+
+export const DASHBOARD_THEME_STORAGE_KEY = 'codehost_dashboard_theme';
+const DASHBOARD_THEME_EVENT = 'codehost-dashboard-theme-change';
+
+function readDashboardThemeSnapshot(): DashboardTheme {
+  if (typeof window === 'undefined') return 'system';
+  try {
+    const raw = localStorage.getItem(DASHBOARD_THEME_STORAGE_KEY);
+    if (raw === 'light' || raw === 'dark') return raw;
+    return 'system';
+  } catch {
+    return 'system';
+  }
+}
+
+function subscribeDashboardTheme(callback: () => void) {
+  if (typeof window === 'undefined') return () => {};
+  window.addEventListener('storage', callback);
+  window.addEventListener(DASHBOARD_THEME_EVENT, callback);
+  return () => {
+    window.removeEventListener('storage', callback);
+    window.removeEventListener(DASHBOARD_THEME_EVENT, callback);
+  };
+}
+
+export function useDashboardTheme(): DashboardTheme {
+  return useSyncExternalStore(
+    subscribeDashboardTheme,
+    readDashboardThemeSnapshot,
+    () => 'system'
+  );
+}
+
+function readSystemColorSchemeSnapshot(): ResolvedDashboardTheme {
+  if (typeof window === 'undefined' || !window.matchMedia) return 'light';
+  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+}
+
+function subscribeSystemColorScheme(callback: () => void) {
+  if (typeof window === 'undefined' || !window.matchMedia) return () => {};
+  const mq = window.matchMedia('(prefers-color-scheme: dark)');
+  mq.addEventListener('change', callback);
+  return () => {
+    mq.removeEventListener('change', callback);
+  };
+}
+
+export function useSystemColorScheme(): ResolvedDashboardTheme {
+  return useSyncExternalStore(
+    subscribeSystemColorScheme,
+    readSystemColorSchemeSnapshot,
+    () => 'light'
+  );
+}
+
+export function useResolvedDashboardTheme(): ResolvedDashboardTheme {
+  const pref = useDashboardTheme();
+  const sys = useSystemColorScheme();
+  return pref === 'system' ? sys : pref;
+}
+
+export function setDashboardTheme(theme: DashboardTheme) {
+  if (typeof window === 'undefined') return;
+  try {
+    if (theme === 'system') {
+      localStorage.removeItem(DASHBOARD_THEME_STORAGE_KEY);
+    } else {
+      localStorage.setItem(DASHBOARD_THEME_STORAGE_KEY, theme);
+    }
+  } catch {
+    // ignore storage errors
+  }
+  const sys = readSystemColorSchemeSnapshot();
+  const resolved: ResolvedDashboardTheme = theme === 'system' ? sys : theme;
+  if (resolved === 'dark') {
+    document.documentElement.dataset.dashboardDark = '1';
+  } else {
+    delete document.documentElement.dataset.dashboardDark;
+  }
+  window.dispatchEvent(new Event(DASHBOARD_THEME_EVENT));
+}
+
+export function toggleDashboardTheme() {
+  if (typeof window === 'undefined') return;
+  const sys = readSystemColorSchemeSnapshot();
+  const stored = readDashboardThemeSnapshot();
+  const rendered: ResolvedDashboardTheme = stored === 'system' ? sys : stored;
+  const target: ResolvedDashboardTheme = rendered === 'dark' ? 'light' : 'dark';
+  // MWG 2-state toggle: revert to system when target matches OS preference
+  if (target === sys) {
+    setDashboardTheme('system');
+  } else {
+    setDashboardTheme(target);
+  }
+}

@@ -2,7 +2,7 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
-@custom-variant dark (&:is(.dark *));
+@custom-variant dark (&:is(.dark *, [data-dashboard-dark="1"] .dashboard-theme-root, [data-dashboard-dark="1"] .dashboard-theme-root *));
 
 @theme inline {
   --color-background: var(--background);
@@ -145,6 +145,68 @@
   --sidebar-accent-foreground: oklch(0.985 0 0);
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.556 0 0);
+}
+
+html[data-dashboard-dark="1"] {
+  color-scheme: dark;
+  background-color: #090B10;
+  accent-color: #3B82F6;
+  --dashboard-scroll-track: #0D1017;
+  --dashboard-scroll-thumb: #364156;
+  scrollbar-color: var(--dashboard-scroll-thumb) var(--dashboard-scroll-track);
+}
+
+@supports not (scrollbar-color: auto) {
+  html[data-dashboard-dark="1"]::-webkit-scrollbar,
+  [data-dashboard-dark="1"] .dashboard-theme-root *::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  html[data-dashboard-dark="1"]::-webkit-scrollbar-track,
+  [data-dashboard-dark="1"] .dashboard-theme-root *::-webkit-scrollbar-track {
+    background: var(--dashboard-scroll-track);
+  }
+  html[data-dashboard-dark="1"]::-webkit-scrollbar-thumb,
+  [data-dashboard-dark="1"] .dashboard-theme-root *::-webkit-scrollbar-thumb {
+    background: var(--dashboard-scroll-thumb);
+    border-radius: 9999px;
+  }
+}
+
+[data-dashboard-dark="1"] .dashboard-theme-root {
+  --background: #090B10;
+  --foreground: #F1F5F9;
+  --card: #11151E;
+  --card-foreground: #F1F5F9;
+  --popover: #11151E;
+  --popover-foreground: #F1F5F9;
+  --primary: #0052FF;
+  --primary-foreground: #FFFFFF;
+  --secondary: #161B26;
+  --secondary-foreground: #F1F5F9;
+  --muted: #1C2230;
+  --muted-foreground: #94A3B8;
+  --accent: #1C2230;
+  --accent-foreground: #F1F5F9;
+  --destructive: #F43F5E;
+  --border: #232A3A;
+  --input: #232A3A;
+  --ring: #3B82F6;
+  color-scheme: dark;
+  background-color: #090B10;
+  color: #F1F5F9;
+}
+
+[data-dashboard-dark="1"] .dashboard-theme-root select,
+[data-dashboard-dark="1"] .dashboard-theme-root option {
+  background-color: #161B26;
+  color: #F1F5F9;
+}
+
+[data-dashboard-dark="1"] .dashboard-theme-root .invoice-paper-light {
+  color-scheme: light;
+  background-color: #FFFFFF;
+  color: #0A0B0F;
 }
 
 .glow-border {

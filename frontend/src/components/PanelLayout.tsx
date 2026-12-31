@@ -20,6 +20,8 @@ import {
   Coins,
   Plus,
   ExternalLink,
+  Moon,
+  Sun,
   type LucideIcon,
 } from 'lucide-react';
 import UserAvatar from './UserAvatar';
@@ -33,6 +35,9 @@ import {
   setCachedUser,
   useCachedWalletBalance,
   setCachedWalletBalance,
+  useIsMounted,
+  useResolvedDashboardTheme,
+  toggleDashboardTheme,
 } from '@/lib/client-hooks';
 
 interface PanelLayoutProps {
@@ -68,6 +73,8 @@ export default function PanelLayout({
   const pathname = usePathname();
   const router = useRouter();
   const isSidebarOpen = !useSidebarCollapsed();
+  const mounted = useIsMounted();
+  const isDark = useResolvedDashboardTheme() === 'dark';
   const cachedUser = useCachedUser();
   const cachedBalance = useCachedWalletBalance();
   const effectiveUser = user ?? cachedUser;
@@ -196,8 +203,8 @@ export default function PanelLayout({
           isSidebarOpen ? 'space-x-2.5' : 'md:justify-center md:space-x-0 space-x-2.5'
         } ${
           isActive
-            ? 'bg-blue-50/80 text-slate-900 font-semibold border border-blue-200/60'
-            : 'text-slate-600 font-medium hover:bg-slate-100/75 hover:text-slate-900 border border-transparent'
+            ? 'bg-blue-50/80 dark:bg-[#0052FF]/15 text-slate-900 dark:text-slate-100 font-semibold border border-blue-200/60 dark:border-[#0052FF]/35'
+            : 'text-slate-600 dark:text-slate-400 font-medium hover:bg-slate-100/75 dark:hover:bg-[#1C2230] hover:text-slate-900 dark:hover:text-slate-100 border border-transparent'
         }`}
       >
         {isActive && (
@@ -209,14 +216,14 @@ export default function PanelLayout({
         <Icon
           size={16}
           className={`shrink-0 transition-colors ${
-            isActive ? 'text-[#0052FF]' : 'text-slate-400 group-hover:text-slate-600'
+            isActive ? 'text-[#0052FF] dark:text-[#5B94FF]' : 'text-slate-400 dark:text-slate-400 group-hover:text-slate-600 dark:group-hover:text-slate-200'
           }`}
         />
         <span className={`truncate ${!isSidebarOpen && 'md:hidden'}`}>{item.name}</span>
         {item.badge && isSidebarOpen && (
           <span
             className={`ml-auto text-[10px] font-mono font-bold px-1.5 py-0.5 rounded-md ${
-              isActive ? 'bg-blue-100 text-[#0052FF]' : 'bg-slate-100 text-slate-600'
+              isActive ? 'bg-blue-100 dark:bg-[#0052FF]/25 text-[#0052FF] dark:text-[#8AB4FF]' : 'bg-slate-100 dark:bg-[#1C2230] text-slate-600 dark:text-slate-300'
             }`}
           >
             {item.badge}
@@ -229,26 +236,26 @@ export default function PanelLayout({
   const tierLabel = effectiveUser ? (effectiveUser.tier || 'FREE').toUpperCase() : null;
 
   return (
-    <div className="min-h-screen bg-[#FAFAFA] flex font-sans text-[#0A0B0F] selection:bg-blue-100 selection:text-blue-900 relative overflow-x-hidden">
+    <div className="min-h-screen bg-[#FAFAFA] dark:bg-[#090B10] flex font-sans text-[#0A0B0F] dark:text-slate-100 selection:bg-blue-100 selection:text-blue-900 dark:selection:bg-blue-500/30 dark:selection:text-blue-100 relative overflow-x-hidden">
       {/* Mobile Drawer Backdrop */}
       {isMobileOpen && (
         <div
           onClick={() => setIsMobileOpen(false)}
-          className="fixed inset-0 bg-slate-900/40 backdrop-blur-xs z-40 md:hidden transition-opacity"
+          className="fixed inset-0 bg-slate-900/40 dark:bg-black/65 backdrop-blur-xs z-40 md:hidden transition-opacity"
         />
       )}
 
       {/* Sidebar Drawer */}
       <aside
         className={`
-          fixed inset-y-0 left-0 z-50 w-64 bg-white text-slate-600 transition-transform md:transition-all duration-200 ease-in-out border-r border-slate-200/80 flex flex-col h-full
+          fixed inset-y-0 left-0 z-50 w-64 bg-white dark:bg-[#0D1017] text-slate-600 dark:text-slate-300 transition-transform md:transition-all duration-200 ease-in-out border-r border-slate-200/80 dark:border-[#1E2534] flex flex-col h-full
           ${isMobileOpen ? 'translate-x-0 visible pointer-events-auto' : '-translate-x-full invisible pointer-events-none md:translate-x-0 md:visible md:pointer-events-auto'}
           ${isSidebarOpen ? 'md:w-[240px]' : 'md:w-[68px]'}
         `}
       >
         {/* Top Brand Row */}
         <div
-          className={`h-14 border-b border-slate-200/75 flex items-center shrink-0 ${
+          className={`h-14 border-b border-slate-200/75 dark:border-[#1E2534] flex items-center shrink-0 ${
             isSidebarOpen ? 'px-4 justify-between' : 'px-4 md:px-0 md:justify-center justify-between'
           }`}
         >
@@ -257,14 +264,14 @@ export default function PanelLayout({
             className="flex items-center space-x-2.5 cursor-pointer hover:opacity-90 transition-opacity"
           >
             <Logo className="w-7 h-7 shrink-0" />
-            <span className={`text-lg font-extrabold tracking-tight text-[#0A0B0F] ${!isSidebarOpen && 'md:hidden'}`}>
+            <span className={`text-lg font-extrabold tracking-tight text-[#0A0B0F] dark:text-slate-100 ${!isSidebarOpen && 'md:hidden'}`}>
               Code<span className="text-[#0052FF]">Host</span>
             </span>
           </Link>
           <button
             type="button"
             onClick={() => setIsMobileOpen(false)}
-            className="md:hidden p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 cursor-pointer"
+            className="md:hidden p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-[#1C2230] cursor-pointer"
             aria-label="Close menu"
           >
             <X size={17} />
@@ -297,40 +304,40 @@ export default function PanelLayout({
         </nav>
 
         {/* Sidebar Footer */}
-        <div className="p-3 border-t border-slate-200/75 mt-auto space-y-2.5">
+        <div className="p-3 border-t border-slate-200/75 dark:border-[#1E2534] mt-auto space-y-2.5">
           {/* Credits & Tier Hairline Card */}
           {isSidebarOpen ? (
-            <div className="p-3 bg-slate-50/80 rounded-xl border border-slate-200/80">
+            <div className="p-3 bg-slate-50/80 dark:bg-[#11151E] rounded-xl border border-slate-200/80 dark:border-[#232A3A]">
               <div className="flex items-center justify-between">
                 {tierLabel ? (
-                  <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-700 bg-white border border-slate-200/90 px-1.5 py-0.5 rounded-md">
+                  <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200 bg-white dark:bg-[#1C2230] border border-slate-200/90 dark:border-[#2B354B] px-1.5 py-0.5 rounded-md">
                     {tierLabel}
                   </span>
                 ) : (
-                  <span className="h-5 w-11 rounded-md bg-slate-200/80 animate-pulse" aria-hidden="true" />
+                  <span className="h-5 w-11 rounded-md bg-slate-200/80 dark:bg-[#1B2230] animate-pulse" aria-hidden="true" />
                 )}
                 {displayBalance !== null ? (
-                  <div className="flex items-center space-x-1 text-slate-900 font-mono font-bold text-xs tabular-nums">
+                  <div className="flex items-center space-x-1 text-slate-900 dark:text-slate-100 font-mono font-bold text-xs tabular-nums">
                     <Coins size={12} className="text-amber-500 fill-amber-500 shrink-0" />
                     <span>{displayBalance}</span>
                     <span className="text-[10px] font-medium text-slate-400">cr</span>
                   </div>
                 ) : (
-                  <span className="h-4 w-12 rounded bg-slate-200/80 animate-pulse" aria-hidden="true" />
+                  <span className="h-4 w-12 rounded bg-slate-200/80 dark:bg-[#1B2230] animate-pulse" aria-hidden="true" />
                 )}
               </div>
               <div className="mt-2.5 flex items-center justify-between text-[11px]">
                 {displayBalance !== null ? (
-                  <span className="text-slate-500 truncate">
+                  <span className="text-slate-500 dark:text-slate-400 truncate">
                     {displayBalance === 0 ? 'Free tier active' : 'Prepaid wallet'}
                   </span>
                 ) : (
-                  <span className="h-3.5 w-20 rounded bg-slate-200/80 animate-pulse" aria-hidden="true" />
+                  <span className="h-3.5 w-20 rounded bg-slate-200/80 dark:bg-[#1B2230] animate-pulse" aria-hidden="true" />
                 )}
                 <button
                   type="button"
                   onClick={() => setIsTopUpOpen(true)}
-                  className="font-semibold text-[#0052FF] hover:text-blue-700 transition-colors cursor-pointer shrink-0 ml-2"
+                  className="font-semibold text-[#0052FF] dark:text-[#5B94FF] hover:text-blue-700 dark:hover:text-[#8AB4FF] transition-colors cursor-pointer shrink-0 ml-2"
                 >
                   Top up
                 </button>
@@ -341,7 +348,7 @@ export default function PanelLayout({
               type="button"
               onClick={() => setIsTopUpOpen(true)}
               title={displayBalance !== null ? `${displayBalance} credits — Top up` : 'Top up credits'}
-              className="hidden md:flex w-full py-2.5 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200/80 text-slate-700 items-center justify-center transition-colors cursor-pointer"
+              className="hidden md:flex w-full py-2.5 rounded-xl bg-slate-50 dark:bg-[#11151E] hover:bg-slate-100 dark:hover:bg-[#1C2230] border border-slate-200/80 dark:border-[#232A3A] text-slate-700 dark:text-slate-200 items-center justify-center transition-colors cursor-pointer"
             >
               <Coins size={16} className="text-amber-500 fill-amber-500" />
             </button>
@@ -353,7 +360,7 @@ export default function PanelLayout({
               type="button"
               aria-expanded={isProfileMenuOpen}
               onClick={() => setIsProfileMenuOpen(!isProfileMenuOpen)}
-              className={`w-full p-2 rounded-xl border border-slate-200/80 bg-white hover:bg-slate-50 flex items-center text-left transition-colors cursor-pointer group ${
+              className={`w-full p-2 rounded-xl border border-slate-200/80 dark:border-[#232A3A] bg-white dark:bg-[#11151E] hover:bg-slate-50 dark:hover:bg-[#161B26] flex items-center text-left transition-colors cursor-pointer group ${
                 isSidebarOpen ? 'justify-between' : 'md:justify-center justify-between'
               } ${isProfileMenuOpen ? 'ring-2 ring-blue-500/20 border-blue-500/40' : ''}`}
             >
@@ -362,7 +369,7 @@ export default function PanelLayout({
                   <>
                     <UserAvatar user={effectiveUser} size="sm" />
                     <div className={`flex flex-col min-w-0 ${!isSidebarOpen && 'md:hidden'}`}>
-                      <span className="text-xs font-semibold text-slate-900 truncate group-hover:text-[#0052FF] transition-colors">
+                      <span className="text-xs font-semibold text-slate-900 dark:text-slate-100 truncate group-hover:text-[#0052FF] dark:group-hover:text-[#5B94FF] transition-colors">
                         {effectiveUser.name || effectiveUser.username}
                       </span>
                       <span className="text-[11px] text-slate-400 truncate">
@@ -372,10 +379,10 @@ export default function PanelLayout({
                   </>
                 ) : (
                   <>
-                    <div className="w-8 h-8 rounded-full bg-slate-200/80 animate-pulse shrink-0" aria-hidden="true" />
+                    <div className="w-8 h-8 rounded-full bg-slate-200/80 dark:bg-[#1B2230] animate-pulse shrink-0" aria-hidden="true" />
                     <div className={`flex flex-col gap-1.5 min-w-0 ${!isSidebarOpen && 'md:hidden'}`}>
-                      <span className="h-3.5 w-24 rounded bg-slate-200/80 animate-pulse" aria-hidden="true" />
-                      <span className="h-2.5 w-32 rounded bg-slate-200/70 animate-pulse" aria-hidden="true" />
+                      <span className="h-3.5 w-24 rounded bg-slate-200/80 dark:bg-[#1B2230] animate-pulse" aria-hidden="true" />
+                      <span className="h-2.5 w-32 rounded bg-slate-200/70 dark:bg-[#232B3B] animate-pulse" aria-hidden="true" />
                     </div>
                   </>
                 )}
@@ -389,20 +396,20 @@ export default function PanelLayout({
             </button>
 
             {isProfileMenuOpen && (
-              <div className="absolute bottom-full left-0 mb-2 w-64 bg-white rounded-xl border border-slate-200 shadow-xl p-3 z-50">
-                <div className="flex items-center space-x-2.5 pb-2.5 mb-2 border-b border-slate-100">
+              <div className="absolute bottom-full left-0 mb-2 w-64 bg-white dark:bg-[#11151E] rounded-xl border border-slate-200 dark:border-[#232A3A] shadow-xl dark:shadow-black/50 p-3 z-50">
+                <div className="flex items-center space-x-2.5 pb-2.5 mb-2 border-b border-slate-100 dark:border-[#1B2230]">
                   {effectiveUser ? (
                     <>
                       <UserAvatar user={effectiveUser} size="sm" />
                       <div className="flex flex-col min-w-0">
-                        <span className="text-xs font-semibold text-slate-900 truncate">
+                        <span className="text-xs font-semibold text-slate-900 dark:text-slate-100 truncate">
                           {effectiveUser.name || effectiveUser.username}
                         </span>
                         <span className="text-[11px] text-slate-400 truncate">
                           {effectiveUser.email}
                         </span>
                         {tierLabel && (
-                          <span className="inline-block mt-1 text-[9px] font-mono font-bold uppercase tracking-wider text-[#0052FF] bg-blue-50 px-1.5 py-0.5 rounded w-fit">
+                          <span className="inline-block mt-1 text-[9px] font-mono font-bold uppercase tracking-wider text-[#0052FF] dark:text-[#8AB4FF] bg-blue-50 dark:bg-blue-500/15 border border-transparent dark:border-blue-500/30 px-1.5 py-0.5 rounded w-fit">
                             {tierLabel} PLAN
                           </span>
                         )}
@@ -410,10 +417,10 @@ export default function PanelLayout({
                     </>
                   ) : (
                     <>
-                      <div className="w-8 h-8 rounded-full bg-slate-200/80 animate-pulse shrink-0" aria-hidden="true" />
+                      <div className="w-8 h-8 rounded-full bg-slate-200/80 dark:bg-[#1B2230] animate-pulse shrink-0" aria-hidden="true" />
                       <div className="flex flex-col gap-1.5 min-w-0">
-                        <span className="h-3.5 w-28 rounded bg-slate-200/80 animate-pulse" aria-hidden="true" />
-                        <span className="h-2.5 w-36 rounded bg-slate-200/70 animate-pulse" aria-hidden="true" />
+                        <span className="h-3.5 w-28 rounded bg-slate-200/80 dark:bg-[#1B2230] animate-pulse" aria-hidden="true" />
+                        <span className="h-2.5 w-36 rounded bg-slate-200/70 dark:bg-[#232B3B] animate-pulse" aria-hidden="true" />
                       </div>
                     </>
                   )}
@@ -423,18 +430,18 @@ export default function PanelLayout({
                   <Link
                     href="/dashboard/profile"
                     onClick={() => setIsProfileMenuOpen(false)}
-                    className="flex items-center space-x-2.5 px-2.5 py-2 rounded-lg text-xs font-medium text-slate-700 hover:bg-slate-50 hover:text-[#0052FF] transition-colors group cursor-pointer"
+                    className="flex items-center space-x-2.5 px-2.5 py-2 rounded-lg text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-[#1C2230] hover:text-[#0052FF] dark:hover:text-[#5B94FF] transition-colors group cursor-pointer"
                   >
-                    <Settings size={14} className="text-slate-400 group-hover:text-[#0052FF]" />
+                    <Settings size={14} className="text-slate-400 group-hover:text-[#0052FF] dark:group-hover:text-[#5B94FF]" />
                     <span>Profile &amp; Settings</span>
                   </Link>
 
                   <Link
                     href="/docs"
                     onClick={() => setIsProfileMenuOpen(false)}
-                    className="flex items-center space-x-2.5 px-2.5 py-2 rounded-lg text-xs font-medium text-slate-700 hover:bg-slate-50 hover:text-[#0052FF] transition-colors group cursor-pointer"
+                    className="flex items-center space-x-2.5 px-2.5 py-2 rounded-lg text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-[#1C2230] hover:text-[#0052FF] dark:hover:text-[#5B94FF] transition-colors group cursor-pointer"
                   >
-                    <Compass size={14} className="text-slate-400 group-hover:text-[#0052FF]" />
+                    <Compass size={14} className="text-slate-400 group-hover:text-[#0052FF] dark:group-hover:text-[#5B94FF]" />
                     <span>Docs &amp; MCP Agent</span>
                   </Link>
 
@@ -442,21 +449,37 @@ export default function PanelLayout({
                     href="https://discord.gg/gsh2qpEXT4"
                     target="_blank"
                     onClick={() => setIsProfileMenuOpen(false)}
-                    className="flex items-center space-x-2.5 px-2.5 py-2 rounded-lg text-xs font-medium text-slate-700 hover:bg-slate-50 hover:text-[#5865F2] transition-colors group cursor-pointer"
+                    className="flex items-center space-x-2.5 px-2.5 py-2 rounded-lg text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-[#1C2230] hover:text-[#5865F2] dark:hover:text-[#818CF8] transition-colors group cursor-pointer"
                   >
-                    <LifeBuoy size={14} className="text-slate-400 group-hover:text-[#5865F2]" />
+                    <LifeBuoy size={14} className="text-slate-400 group-hover:text-[#5865F2] dark:group-hover:text-[#818CF8]" />
                     <span>Support &amp; Community</span>
-                    <ExternalLink size={11} className="ml-auto text-slate-300" />
+                    <ExternalLink size={11} className="ml-auto text-slate-300 dark:text-slate-500" />
                   </Link>
 
-                  <div className="pt-1.5 mt-1 border-t border-slate-100">
+                  <button
+                    type="button"
+                    onClick={toggleDashboardTheme}
+                    className="w-full flex items-center justify-between px-2.5 py-2 rounded-lg text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-[#1C2230] hover:text-[#0052FF] dark:hover:text-[#5B94FF] transition-colors group cursor-pointer"
+                  >
+                    <span className="flex items-center space-x-2.5">
+                      <Sun size={14} className="hidden dark:block text-amber-400" />
+                      <Moon size={14} className="block dark:hidden text-slate-400 group-hover:text-[#0052FF]" />
+                      <span>Theme</span>
+                    </span>
+                    <span className="text-[10px] font-mono font-semibold uppercase tracking-wider px-1.5 py-0.5 rounded bg-slate-100 dark:bg-[#1C2230] text-slate-600 dark:text-slate-300 border border-slate-200/80 dark:border-[#2B354B]">
+                      <span className="hidden dark:inline">Dark</span>
+                      <span className="inline dark:hidden">Light</span>
+                    </span>
+                  </button>
+
+                  <div className="pt-1.5 mt-1 border-t border-slate-100 dark:border-[#1B2230]">
                     <button
                       type="button"
                       onClick={() => {
                         setIsProfileMenuOpen(false);
                         void handleLogout();
                       }}
-                      className="w-full flex items-center space-x-2.5 px-2.5 py-2 rounded-lg text-xs font-medium text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer"
+                      className="w-full flex items-center space-x-2.5 px-2.5 py-2 rounded-lg text-xs font-medium text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-500/15 transition-colors cursor-pointer"
                     >
                       <LogOut size={14} className="text-rose-500" />
                       <span>Log Out</span>
@@ -468,12 +491,12 @@ export default function PanelLayout({
           </div>
 
           <div
-            className={`pt-2 border-t border-slate-100 flex items-center justify-center space-x-1.5 text-[10px] font-medium text-slate-400 ${
+            className={`pt-2 border-t border-slate-100 dark:border-[#1B2230] flex items-center justify-center space-x-1.5 text-[10px] font-medium text-slate-400 ${
               !isSidebarOpen && 'md:hidden'
             }`}
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/csky-logo.png" alt="CSky" className="h-3 w-auto object-contain opacity-75" />
+            <img src="/csky-logo.png" alt="CSky" className="h-3 w-auto object-contain opacity-75 dark:brightness-0 dark:invert dark:opacity-75" />
             <span>Infrastructure by CSky</span>
           </div>
         </div>
@@ -486,12 +509,12 @@ export default function PanelLayout({
         }`}
       >
         {/* Top Bar */}
-        <header className="bg-white/85 backdrop-blur-md border-b border-slate-200/80 sticky top-0 z-20 h-14 flex items-center justify-between px-4 sm:px-6 lg:px-8">
+        <header className="bg-white/85 dark:bg-[#0D1017]/85 backdrop-blur-md border-b border-slate-200/80 dark:border-[#1E2534] sticky top-0 z-20 h-14 flex items-center justify-between px-4 sm:px-6 lg:px-8">
           <div className="flex items-center space-x-2 sm:space-x-2.5 min-w-0">
             <button
               type="button"
               onClick={() => setIsMobileOpen(true)}
-              className="md:hidden p-1.5 -ml-1.5 text-slate-500 hover:text-[#0A0B0F] hover:bg-slate-100 rounded-lg transition-colors cursor-pointer"
+              className="md:hidden p-1.5 -ml-1.5 text-slate-500 dark:text-slate-400 hover:text-[#0A0B0F] dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-[#1C2230] rounded-lg transition-colors cursor-pointer"
               aria-label="Open mobile menu"
             >
               <Menu size={18} />
@@ -500,21 +523,21 @@ export default function PanelLayout({
             <button
               type="button"
               onClick={() => setSidebarCollapsed(isSidebarOpen)}
-              className="hidden md:flex p-1.5 -ml-1.5 text-slate-400 hover:text-[#0A0B0F] hover:bg-slate-100 rounded-lg transition-colors cursor-pointer"
+              className="hidden md:flex p-1.5 -ml-1.5 text-slate-400 hover:text-[#0A0B0F] dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-[#1C2230] rounded-lg transition-colors cursor-pointer"
               aria-label="Toggle sidebar"
               title={isSidebarOpen ? 'Collapse sidebar' : 'Expand sidebar'}
             >
               <PanelLeft size={17} />
             </button>
 
-            <div className="h-4 w-px bg-slate-200 mx-0.5 shrink-0" />
+            <div className="h-4 w-px bg-slate-200 dark:bg-[#232A3A] mx-0.5 shrink-0" />
 
             <div className="flex items-center space-x-1.5 text-xs truncate">
-              <Link href="/dashboard" className="text-slate-400 hover:text-[#0052FF] font-medium transition shrink-0">
+              <Link href="/dashboard" className="text-slate-400 hover:text-[#0052FF] dark:hover:text-[#5B94FF] font-medium transition shrink-0">
                 Console
               </Link>
-              <ChevronRight size={12} className="text-slate-300 shrink-0" />
-              <span className="text-[#0A0B0F] font-semibold tracking-tight truncate max-w-[160px] sm:max-w-none">
+              <ChevronRight size={12} className="text-slate-300 dark:text-slate-600 shrink-0" />
+              <span className="text-[#0A0B0F] dark:text-slate-100 font-semibold tracking-tight truncate max-w-[160px] sm:max-w-none">
                 {!projectName || projectName.toLowerCase() === 'console' ? 'Projects' : projectName}
               </span>
             </div>
@@ -522,34 +545,45 @@ export default function PanelLayout({
 
           <div className="flex items-center space-x-2 sm:space-x-2.5 shrink-0">
             {/* Split Credits Pill */}
-            <div className="inline-flex items-center bg-white border border-slate-200/90 rounded-lg overflow-hidden shadow-2xs">
+            <div className="inline-flex items-center bg-white dark:bg-[#161B26] border border-slate-200/90 dark:border-[#232A3A] rounded-lg overflow-hidden shadow-2xs">
               <div className="flex items-center space-x-1.5 px-2.5 py-1.5">
                 <Coins size={13} className="text-amber-500 fill-amber-500 shrink-0" />
                 {displayBalance !== null ? (
                   <>
-                    <span className="text-xs font-mono font-bold text-slate-900 tabular-nums">
+                    <span className="text-xs font-mono font-bold text-slate-900 dark:text-slate-100 tabular-nums">
                       {displayBalance}
                     </span>
                     <span className="text-[11px] font-medium text-slate-400 hidden sm:inline">cr</span>
                   </>
                 ) : (
-                  <span className="h-3.5 w-10 rounded bg-slate-200/80 animate-pulse" aria-hidden="true" />
+                  <span className="h-3.5 w-10 rounded bg-slate-200/80 dark:bg-[#1B2230] animate-pulse" aria-hidden="true" />
                 )}
               </div>
               <button
                 type="button"
                 onClick={() => setIsTopUpOpen(true)}
-                className="px-2.5 py-1.5 bg-slate-50 hover:bg-[#0052FF] text-slate-700 hover:text-white border-l border-slate-200/90 text-[11px] font-semibold transition-colors cursor-pointer inline-flex items-center space-x-1"
+                className="px-2.5 py-1.5 bg-slate-50 dark:bg-[#1C2230] hover:bg-[#0052FF] dark:hover:bg-[#0052FF] text-slate-700 dark:text-slate-200 hover:text-white border-l border-slate-200/90 dark:border-[#232A3A] text-[11px] font-semibold transition-colors cursor-pointer inline-flex items-center space-x-1"
               >
                 <Plus size={11} />
                 <span>Buy</span>
               </button>
             </div>
 
+            <button
+              type="button"
+              onClick={toggleDashboardTheme}
+              aria-label={mounted && isDark ? 'Switch to light theme' : 'Switch to dark theme'}
+              title={mounted && isDark ? 'Switch to light theme' : 'Switch to dark theme'}
+              className="h-8 w-8 inline-flex items-center justify-center rounded-lg bg-white dark:bg-[#161B26] border border-slate-200/90 dark:border-[#232A3A] text-slate-500 dark:text-slate-300 hover:text-[#0A0B0F] dark:hover:text-white hover:bg-slate-50 dark:hover:bg-[#1C2230] transition-colors cursor-pointer"
+            >
+              <Sun size={15} className="hidden dark:block text-amber-400" />
+              <Moon size={15} className="block dark:hidden" />
+            </button>
+
             {effectiveUser?.role === 'ADMIN' && (
               <Link
                 href="/admin"
-                className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#0052FF] bg-blue-50 px-2.5 py-1.5 rounded-lg hover:bg-blue-100 transition-colors border border-blue-200/80 cursor-pointer"
+                className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#0052FF] dark:text-[#8AB4FF] bg-blue-50 dark:bg-blue-500/15 px-2.5 py-1.5 rounded-lg hover:bg-blue-100 dark:hover:bg-blue-500/25 transition-colors border border-blue-200/80 dark:border-blue-500/30 cursor-pointer"
               >
                 Admin
               </Link>
@@ -563,7 +597,7 @@ export default function PanelLayout({
               {effectiveUser ? (
                 <UserAvatar user={effectiveUser} size="sm" />
               ) : (
-                <div className="w-8 h-8 rounded-full bg-slate-200/80 animate-pulse border border-slate-200/80" aria-hidden="true" />
+                <div className="w-8 h-8 rounded-full bg-slate-200/80 dark:bg-[#1B2230] animate-pulse border border-slate-200/80 dark:border-[#232A3A]" aria-hidden="true" />
               )}
             </Link>
           </div>
@@ -575,7 +609,7 @@ export default function PanelLayout({
       </main>
 
       {/* Mobile Bottom Navigation Bar */}
-      <nav className="md:hidden fixed bottom-0 left-0 right-0 z-30 bg-white/95 backdrop-blur-md border-t border-slate-200/90 px-2 py-1.5 flex items-center justify-around pb-[max(0.6rem,env(safe-area-inset-bottom))]">
+      <nav className="md:hidden fixed bottom-0 left-0 right-0 z-30 bg-white/95 dark:bg-[#0D1017]/95 backdrop-blur-md border-t border-slate-200/90 dark:border-[#1E2534] px-2 py-1.5 flex items-center justify-around pb-[max(0.6rem,env(safe-area-inset-bottom))]">
         {[
           { name: 'Projects', icon: Server, href: '/dashboard' },
           { name: 'New', icon: Plus, href: '/dashboard/new' },
@@ -589,11 +623,11 @@ export default function PanelLayout({
               key={tab.name}
               href={tab.href}
               className={`flex flex-col items-center justify-center flex-1 py-1 px-1 rounded-lg transition-colors relative ${
-                isActive ? 'text-[#0052FF] font-semibold' : 'text-slate-400 hover:text-slate-700'
+                isActive ? 'text-[#0052FF] dark:text-[#5B94FF] font-semibold' : 'text-slate-400 hover:text-slate-700 dark:hover:text-slate-200'
               }`}
             >
               <div className="relative">
-                <Icon size={18} className={isActive ? 'text-[#0052FF]' : 'text-slate-400'} />
+                <Icon size={18} className={isActive ? 'text-[#0052FF] dark:text-[#5B94FF]' : 'text-slate-400'} />
                 {tab.badge && (
                   <span className="absolute -top-1.5 -right-3 text-[8px] font-mono font-bold bg-[#0052FF] text-white px-1 rounded-full leading-tight">
                     {tab.badge}

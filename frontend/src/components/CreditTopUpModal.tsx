@@ -278,20 +278,20 @@ export default function CreditTopUpModal({
 
   return (
     <div
-      className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-3 sm:p-4 animate-in fade-in duration-200"
+      className="fixed inset-0 bg-slate-900/60 dark:bg-black/75 backdrop-blur-sm z-50 flex items-center justify-center p-3 sm:p-4 animate-in fade-in duration-200"
       onClick={onClose}
     >
       <div
         role="dialog"
         aria-modal="true"
         aria-labelledby="buy-credits-modal-title"
-        className="bg-white rounded-3xl shadow-2xl border border-slate-100 max-w-lg w-full p-5 sm:p-8 relative max-h-[92vh] overflow-y-auto"
+        className="bg-white dark:bg-[#11151E] rounded-3xl shadow-2xl dark:shadow-black/60 border border-slate-100 dark:border-[#232A3A] max-w-lg w-full p-5 sm:p-8 relative max-h-[92vh] overflow-y-auto"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Close Button */}
         <button
           onClick={onClose}
-          className="absolute top-5 right-5 p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-all cursor-pointer"
+          className="absolute top-5 right-5 p-2 rounded-xl text-slate-400 hover:text-slate-700 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-[#1C2230] transition-all cursor-pointer"
           aria-label="Close modal"
         >
           <X size={18} />
@@ -299,24 +299,24 @@ export default function CreditTopUpModal({
 
         {/* Modal Header */}
         <div className="flex items-center space-x-3 mb-6">
-          <div className="w-11 h-11 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center shadow-inner">
-            <Zap size={22} className="fill-current text-blue-600" />
+          <div className="w-11 h-11 rounded-2xl bg-blue-50 dark:bg-blue-500/15 text-blue-600 dark:text-[#5B94FF] flex items-center justify-center shadow-inner dark:shadow-none border border-transparent dark:border-blue-500/30">
+            <Zap size={22} className="fill-current text-blue-600 dark:text-[#5B94FF]" />
           </div>
           <div>
-            <h2 id="buy-credits-modal-title" className="text-xl font-black text-slate-900 tracking-tight">Buy Compute Credits</h2>
-            <p className="text-xs text-slate-500 font-medium">Keep your projects active with zero interruption</p>
+            <h2 id="buy-credits-modal-title" className="text-xl font-black text-slate-900 dark:text-slate-100 tracking-tight">Buy Compute Credits</h2>
+            <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">Keep your projects active with zero interruption</p>
           </div>
         </div>
 
         {/* Mode Selector Tabs */}
-        <div className="flex bg-slate-100/80 p-1 rounded-2xl mb-6 text-xs font-black">
+        <div className="flex bg-slate-100/80 dark:bg-[#161B26] border border-transparent dark:border-[#232A3A] p-1 rounded-2xl mb-6 text-xs font-black">
           <button
             type="button"
             onClick={() => setMode('packages')}
             className={`flex-1 py-2 px-2 rounded-xl transition-all cursor-pointer whitespace-nowrap ${
               mode === 'packages'
-                ? 'bg-white text-blue-600 shadow-xs'
-                : 'text-slate-500 hover:text-slate-800'
+                ? 'bg-white dark:bg-[#1C2230] text-blue-600 dark:text-[#8AB4FF] shadow-xs dark:shadow-none'
+                : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
             }`}
           >
             Credit Packs
@@ -326,8 +326,8 @@ export default function CreditTopUpModal({
             onClick={() => setMode('hackathon')}
             className={`flex-1 py-2 px-2 rounded-xl transition-all flex items-center justify-center space-x-1 cursor-pointer whitespace-nowrap ${
               mode === 'hackathon'
-                ? 'bg-white text-orange-600 shadow-xs'
-                : 'text-slate-500 hover:text-slate-800'
+                ? 'bg-white dark:bg-[#1C2230] text-orange-600 dark:text-amber-300 shadow-xs dark:shadow-none'
+                : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
             }`}
           >
             <Flame size={13} className="text-orange-500 fill-orange-500 shrink-0" />
@@ -338,8 +338,8 @@ export default function CreditTopUpModal({
             onClick={() => setMode('custom')}
             className={`flex-1 py-2 rounded-xl transition-all cursor-pointer ${
               mode === 'custom'
-                ? 'bg-white text-blue-600 shadow-xs'
-                : 'text-slate-500 hover:text-slate-800'
+                ? 'bg-white dark:bg-[#1C2230] text-blue-600 dark:text-[#8AB4FF] shadow-xs dark:shadow-none'
+                : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
             }`}
           >
             Custom
@@ -348,13 +348,13 @@ export default function CreditTopUpModal({
 
         {/* Alerts */}
         {error && (
-          <div className="mb-5 p-3.5 bg-red-50 text-red-700 rounded-2xl text-xs font-bold border border-red-200">
+          <div className="mb-5 p-3.5 bg-red-50 dark:bg-rose-500/15 text-red-700 dark:text-rose-300 rounded-2xl text-xs font-bold border border-red-200 dark:border-rose-500/30">
             {error}
           </div>
         )}
         {success && (
-          <div className="mb-5 p-3.5 bg-emerald-50 text-emerald-700 rounded-2xl text-xs font-bold border border-emerald-200 flex items-center space-x-2">
-            <Check size={16} className="shrink-0 text-emerald-600" />
+          <div className="mb-5 p-3.5 bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 rounded-2xl text-xs font-bold border border-emerald-200 dark:border-emerald-500/30 flex items-center space-x-2">
+            <Check size={16} className="shrink-0 text-emerald-600 dark:text-emerald-400" />
             <span>{success}</span>
           </div>
         )}
@@ -371,8 +371,8 @@ export default function CreditTopUpModal({
                   onClick={() => setSelectedCredits(pkg.credits)}
                   className={`p-4 rounded-2xl border-2 text-left transition-all cursor-pointer ${
                     isSelected
-                      ? 'border-blue-600 bg-blue-50/50 shadow-md shadow-blue-500/10'
-                      : 'border-slate-100 hover:border-slate-300 bg-white'
+                      ? 'border-blue-600 dark:border-[#3B82F6] bg-blue-50/50 dark:bg-blue-500/15 shadow-md shadow-blue-500/10 dark:shadow-none'
+                      : 'border-slate-100 dark:border-[#232A3A] hover:border-slate-300 dark:hover:border-[#33405A] bg-white dark:bg-[#161B26]'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2 mb-0.5">
@@ -383,13 +383,13 @@ export default function CreditTopUpModal({
                       </span>
                     )}
                   </div>
-                  <div className="text-lg font-black text-slate-900 mt-0.5">
+                  <div className="text-lg font-black text-slate-900 dark:text-slate-100 mt-0.5">
                     {pkg.credits} <span className="text-xs font-semibold text-slate-400">credits</span>
                   </div>
-                  <div className="text-sm font-black text-blue-600 mt-2">
+                  <div className="text-sm font-black text-blue-600 dark:text-[#5B94FF] mt-2">
                     ₹{pkg.priceInr} <span className="text-[10px] text-slate-400 font-semibold">(${pkg.priceUsd.toFixed(2)})</span>
                   </div>
-                  <p className="text-[10px] text-slate-500 mt-1 font-medium">{pkg.desc}</p>
+                  <p className="text-[10px] text-slate-500 dark:text-slate-400 mt-1 font-medium">{pkg.desc}</p>
                 </button>
               );
             })}
@@ -398,16 +398,16 @@ export default function CreditTopUpModal({
 
         {/* Content Mode 2: Weekend Hackathon Pass */}
         {mode === 'hackathon' && (
-          <div className="mb-6 p-5 rounded-2xl bg-[#FFFBEB] border-2 border-[#F59E0B]/40">
-            <div className="flex items-center space-x-2 text-orange-600 font-black text-xs uppercase tracking-wider mb-2">
+          <div className="mb-6 p-5 rounded-2xl bg-[#FFFBEB] dark:bg-amber-500/10 border-2 border-[#F59E0B]/40 dark:border-amber-500/35">
+            <div className="flex items-center space-x-2 text-orange-600 dark:text-amber-300 font-black text-xs uppercase tracking-wider mb-2">
               <Flame size={16} className="fill-orange-500" />
               <span>72-Hour Pro Boost · ₹49 Only</span>
             </div>
-            <h3 className="text-lg font-black text-slate-900 mb-1">Weekend Hackathon Pass</h3>
-            <p className="text-xs text-slate-600 mb-4 leading-relaxed">
+            <h3 className="text-lg font-black text-slate-900 dark:text-slate-100 mb-1">Weekend Hackathon Pass</h3>
+            <p className="text-xs text-slate-600 dark:text-slate-300 mb-4 leading-relaxed">
               Supercharge your build with 72 hours of uninterrupted Pro tier resources (2 vCPUs, 512MB RAM, 5GB disk) plus 50 bonus credits to keep going.
             </p>
-            <div className="space-y-2 text-xs font-bold text-slate-700">
+            <div className="space-y-2 text-xs font-bold text-slate-700 dark:text-slate-200">
               <div className="flex items-center space-x-2">
                 <Check size={14} className="text-emerald-500" />
                 <span>Immediate Pro tier upgrade for 72 hours</span>
@@ -421,9 +421,9 @@ export default function CreditTopUpModal({
                 <span>Deploy up to 5 concurrent projects</span>
               </div>
             </div>
-            <div className="mt-4 pt-3 border-t border-orange-200/60 flex items-center justify-between">
-              <span className="text-xs font-semibold text-slate-500">Flat one-time fee:</span>
-              <span className="text-xl font-black text-orange-600">₹49 <span className="text-xs font-bold text-slate-400">(~$0.61)</span></span>
+            <div className="mt-4 pt-3 border-t border-orange-200/60 dark:border-amber-500/25 flex items-center justify-between">
+              <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">Flat one-time fee:</span>
+              <span className="text-xl font-black text-orange-600 dark:text-amber-300">₹49 <span className="text-xs font-bold text-slate-400">(~$0.61)</span></span>
             </div>
           </div>
         )}
@@ -432,7 +432,7 @@ export default function CreditTopUpModal({
         {mode === 'custom' && (
           <div className="mb-6 space-y-4">
             <div>
-              <label className="block text-xs font-black text-slate-700 uppercase tracking-wider mb-2">
+              <label className="block text-xs font-black text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2">
                 Enter Desired Credits
               </label>
               <div className="relative">
@@ -443,7 +443,7 @@ export default function CreditTopUpModal({
                   value={customCredits}
                   onChange={(e) => setCustomCredits(e.target.value)}
                   placeholder="e.g. 250"
-                  className="w-full px-4 py-3 rounded-2xl border-2 border-slate-200 focus:border-blue-600 focus:outline-none text-base font-black text-slate-900 placeholder-slate-400"
+                  className="w-full px-4 py-3 rounded-2xl bg-white dark:bg-[#161B26] border-2 border-slate-200 dark:border-[#2B354B] focus:border-blue-600 dark:focus:border-[#3B82F6] focus:outline-none text-base font-black text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500"
                 />
                 <span className="absolute right-4 top-3.5 text-xs font-bold text-slate-400">credits</span>
               </div>
@@ -452,14 +452,14 @@ export default function CreditTopUpModal({
               </p>
             </div>
 
-            <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200 flex items-center justify-between">
+            <div className="p-4 bg-slate-50 dark:bg-[#161B26] rounded-2xl border border-slate-200 dark:border-[#232A3A] flex items-center justify-between">
               <div>
-                <span className="text-xs font-bold text-slate-500">Total payable:</span>
-                <div className="text-xl font-black text-slate-900">
+                <span className="text-xs font-bold text-slate-500 dark:text-slate-400">Total payable:</span>
+                <div className="text-xl font-black text-slate-900 dark:text-slate-100">
                   ₹{customInr} <span className="text-xs font-bold text-slate-400">(${customUsd})</span>
                 </div>
               </div>
-              <span className="text-xs font-black text-blue-600 bg-blue-50 px-3 py-1.5 rounded-xl border border-blue-100">
+              <span className="text-xs font-black text-blue-600 dark:text-[#8AB4FF] bg-blue-50 dark:bg-blue-500/15 px-3 py-1.5 rounded-xl border border-blue-100 dark:border-blue-500/30">
                 {parsedCustom || 0} credits
               </span>
             </div>

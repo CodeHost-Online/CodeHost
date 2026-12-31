@@ -80,8 +80,8 @@ export default function UserAvatar({
         className={`
           ${sizeClasses[size]} 
           rounded-full overflow-hidden flex items-center justify-center font-black select-none
-          border border-slate-200/80 shadow-xs transition-all duration-200
-          ${imgSrc ? 'bg-slate-100' : isGoogle ? 'bg-[#0052FF] text-white' : isGithub ? 'bg-black text-white' : 'bg-[#0052FF] text-white'}
+          border border-slate-200/80 dark:border-[#2B354B] shadow-xs transition-all duration-200
+          ${imgSrc ? 'bg-slate-100 dark:bg-[#1C2230]' : isGoogle ? 'bg-[#0052FF] text-white' : isGithub ? 'bg-black text-white' : 'bg-[#0052FF] text-white'}
         `}
       >
         {imgSrc ? (
@@ -130,7 +130,7 @@ export default function UserAvatar({
       {showBadge && !isDirect && (
         <div
           className={`
-            absolute ${badgeSizes[size]} rounded-full bg-white border border-slate-200 shadow-sm
+            absolute ${badgeSizes[size]} rounded-full bg-white dark:bg-[#11151E] border border-slate-200 dark:border-[#2B354B] shadow-sm
             flex items-center justify-center shrink-0 z-10
           `}
           title={isGoogle ? 'Google Account' : 'GitHub Account'}
@@ -138,7 +138,7 @@ export default function UserAvatar({
           {isGoogle ? (
             <GoogleIcon className="w-full h-full" />
           ) : (
-            <Github className="w-full h-full text-slate-900" />
+            <Github className="w-full h-full text-slate-900 dark:text-slate-100" />
           )}
         </div>
       )}

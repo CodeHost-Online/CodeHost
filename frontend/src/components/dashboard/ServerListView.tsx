@@ -68,7 +68,7 @@ export default function ServerListView({
           <div
             key={project.id}
             style={{ animationDelay: staggerDelay }}
-            className="group relative bg-white rounded-2xl border border-slate-200/85 hover:border-blue-300/80 hover:shadow-md transition-all p-4 sm:px-5 sm:py-4 overflow-hidden animate-fadeIn shadow-[0_1px_2px_rgba(15,23,42,0.03)]"
+            className="group relative bg-white dark:bg-[#11151E] rounded-2xl border border-slate-200/85 dark:border-[#232A3A] hover:border-blue-300/80 dark:hover:border-[#3B82F6]/60 hover:shadow-md dark:hover:shadow-black/30 transition-all p-4 sm:px-5 sm:py-4 overflow-hidden animate-fadeIn shadow-[0_1px_2px_rgba(15,23,42,0.03)] dark:shadow-none"
           >
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
               {/* Left & Center: Identity + Readable Metadata */}
@@ -86,7 +86,7 @@ export default function ServerListView({
                   <div className="flex flex-wrap items-center gap-2">
                     <Link
                       href={`/dashboard/project/${project.id}`}
-                      className="text-[15px] font-bold text-[#0A0B0F] group-hover:text-[#0052FF] transition-colors truncate"
+                      className="text-[15px] font-bold text-[#0A0B0F] dark:text-slate-100 group-hover:text-[#0052FF] dark:group-hover:text-[#5B94FF] transition-colors truncate"
                     >
                       {project.name}
                     </Link>
@@ -103,7 +103,7 @@ export default function ServerListView({
                     </span>
 
                     {project.customDomain && (
-                      <span className="text-[10px] font-mono font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-blue-50 text-[#0052FF] border border-blue-200/70">
+                      <span className="text-[10px] font-mono font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-blue-50 dark:bg-blue-500/15 text-[#0052FF] dark:text-[#8AB4FF] border border-blue-200/70 dark:border-blue-500/30">
                         Custom Domain
                       </span>
                     )}
@@ -111,7 +111,7 @@ export default function ServerListView({
                     {showOwner && project.user && (
                       <span
                         title={project.user.email}
-                        className="text-[10px] font-mono font-semibold px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-200/80"
+                        className="text-[10px] font-mono font-semibold px-1.5 py-0.5 rounded bg-slate-100 dark:bg-[#1C2230] text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-[#2B354B]"
                       >
                         @{project.user.username}
                       </span>
@@ -120,7 +120,7 @@ export default function ServerListView({
                     {renewSoon && (
                       <Link
                         href={`/dashboard/project/${project.id}?renew=1`}
-                        className="text-[10px] font-mono font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-amber-50 text-amber-700 border border-amber-200/90 hover:bg-amber-100 transition-colors"
+                        className="text-[10px] font-mono font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-amber-50 dark:bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-200/90 dark:border-amber-500/30 hover:bg-amber-100 dark:hover:bg-amber-500/25 transition-colors"
                       >
                         Renew soon
                       </Link>
@@ -131,10 +131,10 @@ export default function ServerListView({
                   <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs">
                     {/* URL & Copy */}
                     <div className="inline-flex items-center space-x-1.5 min-w-0 max-w-full">
-                      <Globe size={12} className={isRunning ? 'text-[#0052FF] shrink-0' : 'text-slate-400 shrink-0'} />
+                      <Globe size={12} className={isRunning ? 'text-[#0052FF] dark:text-[#5B94FF] shrink-0' : 'text-slate-400 shrink-0'} />
                       <span
                         className={`font-mono truncate max-w-[230px] sm:max-w-[300px] ${
-                          isRunning ? 'text-slate-700' : 'text-slate-400'
+                          isRunning ? 'text-slate-700 dark:text-slate-300' : 'text-slate-400'
                         }`}
                       >
                         {domain}
@@ -144,17 +144,17 @@ export default function ServerListView({
                         onClick={() => onCopyUrl(project.id, domain)}
                         title="Copy server URL"
                         aria-label={`Copy URL for ${project.name}`}
-                        className="p-1 rounded-md text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer shrink-0"
+                        className="p-1 rounded-md text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-[#1C2230] transition-colors cursor-pointer shrink-0"
                       >
                         {copiedId === project.id ? (
-                          <Check size={12} className="text-emerald-600" />
+                          <Check size={12} className="text-emerald-600 dark:text-emerald-400" />
                         ) : (
                           <Copy size={11} />
                         )}
                       </button>
                     </div>
 
-                    <span className="hidden sm:inline text-slate-200" aria-hidden="true">|</span>
+                    <span className="hidden sm:inline text-slate-200 dark:text-[#232A3A]" aria-hidden="true">|</span>
 
                     {/* Tier + Hardware Specs */}
                     <div className="inline-flex items-center space-x-1.5">
@@ -163,7 +163,7 @@ export default function ServerListView({
                       >
                         {tier.label}
                       </span>
-                      <span className="inline-flex items-center space-x-1 text-[11px] font-mono text-slate-500 tabular-nums">
+                      <span className="inline-flex items-center space-x-1 text-[11px] font-mono text-slate-500 dark:text-slate-400 tabular-nums">
                         <Cpu size={11} className="text-slate-400 shrink-0" />
                         <span>
                           {tier.cpus} vCPU · {formatRamMb(tier.ramMb)}
@@ -171,17 +171,17 @@ export default function ServerListView({
                       </span>
                     </div>
 
-                    <span className="hidden sm:inline text-slate-200" aria-hidden="true">|</span>
+                    <span className="hidden sm:inline text-slate-200 dark:text-[#232A3A]" aria-hidden="true">|</span>
 
                     {/* Deployment Source */}
-                    <div className="inline-flex items-center space-x-1.5 text-[11px] text-slate-500 min-w-0">
+                    <div className="inline-flex items-center space-x-1.5 text-[11px] text-slate-500 dark:text-slate-400 min-w-0">
                       {repoSlug ? (
                         <>
-                          <GitBranch size={12} className="text-[#0052FF] shrink-0" />
-                          <span className="font-medium text-slate-700 truncate max-w-[170px]" title={repoSlug}>
+                          <GitBranch size={12} className="text-[#0052FF] dark:text-[#5B94FF] shrink-0" />
+                          <span className="font-medium text-slate-700 dark:text-slate-300 truncate max-w-[170px]" title={repoSlug}>
                             {repoSlug}
                           </span>
-                          <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-slate-100 text-slate-500 border border-slate-200/70 shrink-0">
+                          <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-slate-100 dark:bg-[#1C2230] text-slate-500 dark:text-slate-400 border border-slate-200/70 dark:border-[#2B354B] shrink-0">
                             {project.repoBranch || 'main'}
                           </span>
                         </>
@@ -193,7 +193,7 @@ export default function ServerListView({
                       )}
                     </div>
 
-                    <span className="hidden sm:inline text-slate-200" aria-hidden="true">|</span>
+                    <span className="hidden sm:inline text-slate-200 dark:text-[#232A3A]" aria-hidden="true">|</span>
 
                     {/* Updated Time */}
                     <span
@@ -208,14 +208,14 @@ export default function ServerListView({
               </div>
 
               {/* Right: Friendly Action Controls */}
-              <div className="flex flex-wrap items-center justify-end gap-2 pt-2.5 border-t border-slate-100 lg:pt-0 lg:border-t-0 shrink-0">
+              <div className="flex flex-wrap items-center justify-end gap-2 pt-2.5 border-t border-slate-100 dark:border-[#1B2230] lg:pt-0 lg:border-t-0 shrink-0">
                 {isRunning && (
                   <a
                     href={`https://${domain}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     title={`Open https://${domain}`}
-                    className="h-9 px-3 inline-flex items-center space-x-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-[#0052FF] border border-blue-200/70 text-xs font-semibold transition-colors"
+                    className="h-9 px-3 inline-flex items-center space-x-1.5 rounded-xl bg-blue-50 dark:bg-blue-500/15 hover:bg-blue-100 dark:hover:bg-blue-500/25 text-[#0052FF] dark:text-[#8AB4FF] border border-blue-200/70 dark:border-blue-500/30 text-xs font-semibold transition-colors"
                   >
                     <ExternalLink size={13} />
                     <span>Open</span>
@@ -229,8 +229,8 @@ export default function ServerListView({
                     disabled={busy}
                     className={`h-9 px-3 inline-flex items-center space-x-1.5 rounded-xl text-xs font-semibold border transition-colors cursor-pointer disabled:opacity-50 ${
                       isRunning
-                        ? 'bg-white border-slate-200 text-slate-600 hover:text-rose-600 hover:border-rose-200 hover:bg-rose-50/40'
-                        : 'bg-emerald-50 border-emerald-200 text-emerald-700 hover:bg-emerald-100'
+                        ? 'bg-white dark:bg-[#161B26] border-slate-200 dark:border-[#232A3A] text-slate-600 dark:text-slate-300 hover:text-rose-600 dark:hover:text-rose-400 hover:border-rose-200 dark:hover:border-rose-500/40 hover:bg-rose-50/40 dark:hover:bg-rose-500/15'
+                        : 'bg-emerald-50 dark:bg-emerald-500/15 border-emerald-200 dark:border-emerald-500/30 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-500/25'
                     }`}
                   >
                     {busy ? (
@@ -246,7 +246,7 @@ export default function ServerListView({
 
                 <Link
                   href={`/dashboard/project/${project.id}`}
-                  className="h-9 px-3.5 inline-flex items-center space-x-1.5 rounded-xl bg-[#000000] hover:bg-[#0052FF] text-white text-xs font-semibold transition-colors shadow-2xs"
+                  className="h-9 px-3.5 inline-flex items-center space-x-1.5 rounded-xl bg-[#000000] dark:bg-slate-100 hover:bg-[#0052FF] dark:hover:bg-[#0052FF] text-white dark:text-[#0A0B0F] dark:hover:text-white text-xs font-semibold transition-colors shadow-2xs"
                 >
                   <Terminal size={13} />
                   <span>Open Console</span>
