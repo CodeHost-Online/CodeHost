@@ -21,14 +21,14 @@ import {
 } from 'lucide-react';
 
 export const metadata = {
-  title: 'Documentation — Deployments, Pricing & MCP Server',
-  description: 'Complete guide to deploying Next.js, Python, Go, and Docker apps on CodeHost, configuring custom domains, managing prepaid credits, and connecting AI agents via MCP.',
+  title: 'Docs: Deploy Next.js, Python, Go, Docker & AI MCP',
+  description: 'Quickstart docs for CodeHost: deploy public GitHub repos, ZIP uploads, or starter templates with free HTTPS, custom domains, prepaid credits, and the 17-tool MCP server.',
   alternates: {
     canonical: 'https://code-host.online/docs',
   },
   openGraph: {
-    title: 'Documentation | CodeHost',
-    description: 'Step-by-step guides for GitHub/ZIP deployments, resource tiers, custom domains, llms.txt, and the CodeHost MCP Server.',
+    title: 'Docs: Deploy Next.js, Python, Go, Docker & AI MCP | CodeHost',
+    description: 'Step-by-step guides for GitHub/ZIP deployments, starter templates, custom domains, prepaid credits, and the CodeHost MCP Server.',
     url: 'https://code-host.online/docs',
     type: 'article',
   },

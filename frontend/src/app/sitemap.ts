@@ -1,6 +1,6 @@
 import { MetadataRoute } from 'next';
 
-const LAST_MODIFIED = new Date('2026-12-13T00:00:00.000Z');
+const LAST_MODIFIED = new Date('2026-12-31T00:00:00.000Z');
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://code-host.online';
@@ -29,6 +29,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: LAST_MODIFIED,
       changeFrequency: 'weekly',
       priority: 0.8,
+    },
+    {
+      url: `${baseUrl}/login`,
+      lastModified: LAST_MODIFIED,
+      changeFrequency: 'monthly',
+      priority: 0.6,
     },
     {
       url: `${baseUrl}/privacy`,
