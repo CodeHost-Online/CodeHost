@@ -412,7 +412,7 @@ function BillingContent() {
                   </span>
                   <span className="text-[#0052FF] dark:text-[#5B94FF] font-black text-sm uppercase tracking-wider">Credits</span>
                 </div>
-                <div className="flex flex-wrap items-center gap-2 mt-3 text-xs text-slate-600 font-semibold">
+                <div className="flex flex-wrap items-center gap-2 mt-3 text-xs text-slate-600 dark:text-slate-300 font-semibold">
                   <span className="bg-slate-50 dark:bg-[#161B26] px-2.5 py-1 rounded-lg border border-slate-200 dark:border-[#232A3A] text-slate-700 dark:text-slate-300">
                     &asymp; ₹{inrEquivalent.toLocaleString()} INR
                   </span>

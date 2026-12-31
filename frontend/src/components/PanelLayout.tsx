@@ -496,7 +496,7 @@ export default function PanelLayout({
             }`}
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/csky-logo.png" alt="CSky" className="h-3 w-auto object-contain opacity-75 dark:brightness-0 dark:invert dark:opacity-75" />
+            <span className="inline-flex items-center justify-center rounded-[3px] dark:bg-white dark:px-1 dark:py-[1px]"><img src="/csky-logo.png" alt="CSky" className="h-3 w-auto object-contain opacity-80 dark:opacity-100" /></span>
             <span>Infrastructure by CSky</span>
           </div>
         </div>
@@ -509,8 +509,8 @@ export default function PanelLayout({
         }`}
       >
         {/* Top Bar */}
-        <header className="bg-white/85 dark:bg-[#0D1017]/85 backdrop-blur-md border-b border-slate-200/80 dark:border-[#1E2534] sticky top-0 z-20 h-14 flex items-center justify-between px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center space-x-2 sm:space-x-2.5 min-w-0">
+        <header className="bg-white/85 dark:bg-[#0D1017]/85 backdrop-blur-md border-b border-slate-200/80 dark:border-[#1E2534] sticky top-0 z-20 h-14 flex items-center justify-between gap-2 px-4 sm:px-6 lg:px-8">
+          <div className="flex items-center space-x-2 sm:space-x-2.5 min-w-0 flex-1">
             <button
               type="button"
               onClick={() => setIsMobileOpen(true)}
@@ -533,11 +533,11 @@ export default function PanelLayout({
             <div className="h-4 w-px bg-slate-200 dark:bg-[#232A3A] mx-0.5 shrink-0" />
 
             <div className="flex items-center space-x-1.5 text-xs truncate">
-              <Link href="/dashboard" className="text-slate-400 hover:text-[#0052FF] dark:hover:text-[#5B94FF] font-medium transition shrink-0">
+              <Link href="/dashboard" className="hidden sm:inline text-slate-400 hover:text-[#0052FF] dark:hover:text-[#5B94FF] font-medium transition shrink-0">
                 Console
               </Link>
-              <ChevronRight size={12} className="text-slate-300 dark:text-slate-600 shrink-0" />
-              <span className="text-[#0A0B0F] dark:text-slate-100 font-semibold tracking-tight truncate max-w-[160px] sm:max-w-none">
+              <ChevronRight size={12} className="hidden sm:block text-slate-300 dark:text-slate-600 shrink-0" />
+              <span className="text-[#0A0B0F] dark:text-slate-100 font-semibold tracking-tight truncate max-w-[125px] sm:max-w-none">
                 {!projectName || projectName.toLowerCase() === 'console' ? 'Projects' : projectName}
               </span>
             </div>

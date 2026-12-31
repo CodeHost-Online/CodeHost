@@ -391,62 +391,10 @@ function NewProjectContent() {
                   onClick={() => setSelectedTemplateId('blank')}
                   className="text-[11px] font-bold text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-100 shrink-0 cursor-pointer"
                 >
-                  Change
+                  Clear
                 </button>
               </div>
             )}
-
-            {/* Starter Templates Picker */}
-            <div className="max-w-3xl mx-auto space-y-3 pt-1">
-              <div className="flex items-center justify-between px-1">
-                <label className="block text-xs font-black uppercase tracking-widest text-slate-500">
-                  Start From
-                </label>
-                <span className="text-[11px] font-medium text-slate-400">
-                  Templates deploy working code automatically
-                </span>
-              </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
-                <button
-                  type="button"
-                  onClick={() => setSelectedTemplateId('blank')}
-                  className={`p-3.5 rounded-2xl border text-left transition-all cursor-pointer ${
-                    selectedTemplateId === 'blank'
-                      ? 'border-[#0052FF] dark:border-[#3B82F6] bg-blue-50/50 dark:bg-blue-500/15 ring-1 ring-[#0052FF]/20'
-                      : 'border-slate-200 dark:border-[#232A3A] bg-slate-50/40 dark:bg-[#161B26] hover:bg-white dark:hover:bg-[#1C2230] hover:border-slate-300 dark:hover:border-[#33405A]'
-                  }`}
-                >
-                  <div className="flex items-center justify-between gap-2 mb-1">
-                    <span className="text-[10px] font-mono font-bold uppercase text-slate-500">Custom Code</span>
-                    {selectedTemplateId === 'blank' && <Check size={14} className="text-[#0052FF]" />}
-                  </div>
-                  <p className="text-xs font-bold text-slate-900 dark:text-slate-100">Blank Project</p>
-                  <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-2">Upload a ZIP, import GitHub, or push via AI / MCP.</p>
-                </button>
-                {Object.values(STARTER_TEMPLATES_MAP).map((tpl) => {
-                  const active = selectedTemplateId === tpl.id;
-                  return (
-                    <button
-                      key={tpl.id}
-                      type="button"
-                      onClick={() => setSelectedTemplateId(tpl.id)}
-                      className={`p-3.5 rounded-2xl border text-left transition-all cursor-pointer ${
-                        active
-                          ? 'border-[#0052FF] dark:border-[#3B82F6] bg-blue-50/50 dark:bg-blue-500/15 ring-1 ring-[#0052FF]/20'
-                          : 'border-slate-200 dark:border-[#232A3A] bg-slate-50/40 dark:bg-[#161B26] hover:bg-white dark:hover:bg-[#1C2230] hover:border-slate-300 dark:hover:border-[#33405A]'
-                      }`}
-                    >
-                      <div className="flex items-center justify-between gap-2 mb-1">
-                        <span className="text-[10px] font-mono font-bold uppercase text-slate-500 truncate">{tpl.tag}</span>
-                        {active && <Check size={14} className="text-[#0052FF] shrink-0" />}
-                      </div>
-                      <p className="text-xs font-bold text-slate-900 dark:text-slate-100 truncate">{tpl.name}</p>
-                      <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-2">{tpl.description}</p>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
 
             {/* Action Buttons */}
             <div className="max-w-md mx-auto space-y-3 pt-2">

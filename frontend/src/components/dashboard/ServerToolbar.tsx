@@ -3,6 +3,7 @@
 import React from 'react';
 import { LayoutGrid, LayoutList, RefreshCw, Search, X } from 'lucide-react';
 import { DashboardViewMode } from '@/lib/client-hooks';
+import DropdownSelect from '@/components/DropdownSelect';
 import { SortOption, StatusFilter } from './types';
 
 interface ServerToolbarProps {
@@ -126,16 +127,17 @@ export default function ServerToolbar({
         </div>
 
         {/* Sort Selector */}
-        <select
+        <DropdownSelect
           value={sortBy}
-          onChange={(e) => onSortChange(e.target.value as SortOption)}
-          aria-label="Sort servers"
-          className="h-9 px-3 bg-white dark:bg-[#161B26] border border-slate-200/90 dark:border-[#232A3A] rounded-lg text-xs font-semibold text-slate-700 dark:text-slate-200 focus:outline-none focus:border-[#0052FF] cursor-pointer"
-        >
-          <option value="updated">Recently Updated</option>
-          <option value="newest">Newest</option>
-          <option value="name">Name (A-Z)</option>
-        </select>
+          onChange={(v) => onSortChange(v as SortOption)}
+          ariaLabel="Sort servers"
+          className="min-w-[152px]"
+          options={[
+            { value: 'updated', label: 'Recently Updated' },
+            { value: 'newest', label: 'Newest' },
+            { value: 'name', label: 'Name (A-Z)' },
+          ]}
+        />
 
         {/* Segmented View Switcher */}
         <div

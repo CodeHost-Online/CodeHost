@@ -394,3 +394,61 @@ html[data-dashboard-dark="1"] {
     transition: none !important;
   }
 }
+
+@supports (appearance: base-select) {
+  select,
+  ::picker(select) {
+    appearance: base-select;
+  }
+
+  select {
+    border-radius: 0.5rem;
+    padding: 0.45rem 0.75rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  select::picker(select) {
+    border: 1px solid #E3E7EF;
+    border-radius: 0.75rem;
+    background-color: #FFFFFF;
+    color: #0A0B0F;
+    padding: 0.375rem;
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.12);
+  }
+
+  select::picker-icon {
+    color: #8B95A9;
+  }
+
+  select option {
+    padding: 0.5rem 0.625rem;
+    border-radius: 0.5rem;
+    font-size: 0.75rem;
+    cursor: pointer;
+  }
+
+  select option:hover {
+    background-color: #F1F3F7;
+  }
+
+  select option::checkmark {
+    color: #0052FF;
+  }
+
+  [data-dashboard-dark="1"] .dashboard-theme-root select::picker(select) {
+    border-color: #232A3A;
+    background-color: #11151E;
+    color: #F1F5F9;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+  }
+
+  [data-dashboard-dark="1"] .dashboard-theme-root select option:hover {
+    background-color: #1C2230;
+  }
+
+  [data-dashboard-dark="1"] .dashboard-theme-root select option::checkmark {
+    color: #5B94FF;
+  }
+}

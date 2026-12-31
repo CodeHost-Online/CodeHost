@@ -1308,7 +1308,7 @@ export default function ProjectDetail({ params: paramsPromise }: { params: Promi
                     <button
                       type="button"
                       onClick={() => setDeployMode('zip')}
-                      className={`flex-1 flex items-center justify-center space-x-1.5 py-2 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                      className={`flex-1 flex items-center justify-center space-x-1 py-2 px-1.5 rounded-lg text-[11px] sm:text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
                         deployMode === 'zip' ? 'bg-white dark:bg-[#1C2230] text-blue-600 dark:text-[#8AB4FF] shadow-sm dark:shadow-none' : 'text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200'
                       }`}
                     >
@@ -1318,7 +1318,7 @@ export default function ProjectDetail({ params: paramsPromise }: { params: Promi
                     <button
                       type="button"
                       onClick={() => setDeployMode('github')}
-                      className={`flex-1 flex items-center justify-center space-x-1.5 py-2 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                      className={`flex-1 flex items-center justify-center space-x-1 py-2 px-1.5 rounded-lg text-[11px] sm:text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
                         deployMode === 'github' ? 'bg-white dark:bg-[#1C2230] text-blue-600 dark:text-[#8AB4FF] shadow-sm dark:shadow-none' : 'text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200'
                       }`}
                     >
@@ -1328,7 +1328,7 @@ export default function ProjectDetail({ params: paramsPromise }: { params: Promi
                     <button
                       type="button"
                       onClick={() => setDeployMode('mcp')}
-                      className={`flex-1 flex items-center justify-center space-x-1.5 py-2 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                      className={`flex-1 flex items-center justify-center space-x-1 py-2 px-1.5 rounded-lg text-[11px] sm:text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
                         deployMode === 'mcp' ? 'bg-white dark:bg-[#1C2230] text-blue-600 dark:text-[#8AB4FF] shadow-sm dark:shadow-none' : 'text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200'
                       }`}
                     >
@@ -1460,7 +1460,7 @@ export default function ProjectDetail({ params: paramsPromise }: { params: Promi
                    <div className="space-y-2">
                       <div className="flex justify-between items-end">
                          <span className="text-xs font-bold text-slate-500 dark:text-slate-400 flex items-center"><Cpu size={12} className="mr-1.5 text-emerald-600 dark:text-emerald-400" />CPU</span>
-                         <span className="text-xs font-black font-mono tabular-nums text-slate-900">{liveCpu}%</span>
+                         <span className="text-xs font-black font-mono tabular-nums text-slate-900 dark:text-slate-100">{liveCpu}%</span>
                       </div>
                       <div className="w-full h-1.5 bg-slate-100 dark:bg-[#1C2230] rounded-full overflow-hidden">
                          <div className="h-full bg-emerald-500 transition-all duration-700 rounded-full" style={{ width: `${Math.min(liveCpu, 100)}%` }} />
@@ -1470,7 +1470,7 @@ export default function ProjectDetail({ params: paramsPromise }: { params: Promi
                    <div className="space-y-2">
                       <div className="flex justify-between items-end">
                          <span className="text-xs font-bold text-slate-500 dark:text-slate-400 flex items-center"><HardDrive size={12} className="mr-1.5 text-blue-600 dark:text-[#5B94FF]" />Memory</span>
-                         <span className="text-xs font-black font-mono tabular-nums text-slate-900">
+                         <span className="text-xs font-black font-mono tabular-nums text-slate-900 dark:text-slate-100">
                            {liveMemUsageMB}MB / {liveMemLimitMB}MB
                          </span>
                       </div>
@@ -1900,7 +1900,7 @@ export default function ProjectDetail({ params: paramsPromise }: { params: Promi
                         }`}
                       >
                         <div className="flex items-center justify-between mb-2">
-                          <span className="text-sm font-black text-slate-900">{t.label}</span>
+                          <span className="text-sm font-black text-slate-900 dark:text-slate-100">{t.label}</span>
                           {isCurrent && <span className="text-[8px] font-black uppercase tracking-widest text-blue-600 dark:text-[#8AB4FF] bg-blue-50 dark:bg-blue-500/20 px-2 py-0.5 rounded-full">Current</span>}
                         </div>
                         <p className="text-[10px] text-slate-400 font-medium">

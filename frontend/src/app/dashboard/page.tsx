@@ -566,14 +566,14 @@ function DashboardContent() {
               {[1, 2, 3].map((row) => (
                 <div key={row} className="px-5 py-4 border-t border-slate-100 dark:border-[#1B2230] first:border-t-0 flex items-center justify-between gap-4">
                   <div className="flex items-center space-x-3">
-                    <div className="w-9 h-9 rounded-lg bg-slate-100" />
+                    <div className="w-9 h-9 rounded-lg bg-slate-100 dark:bg-[#1B2230]" />
                     <div className="space-y-1.5">
                       <div className="h-4 w-32 bg-slate-100 dark:bg-[#1B2230] rounded" />
                       <div className="h-3 w-44 bg-slate-100 dark:bg-[#1B2230] rounded" />
                     </div>
                   </div>
                   <div className="hidden sm:block h-6 w-20 rounded-full bg-slate-100 dark:bg-[#1B2230]" />
-                  <div className="h-8 w-24 rounded-lg bg-slate-100" />
+                  <div className="h-8 w-24 rounded-lg bg-slate-100 dark:bg-[#1B2230]" />
                 </div>
               ))}
             </div>

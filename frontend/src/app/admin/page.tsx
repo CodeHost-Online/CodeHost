@@ -6,6 +6,7 @@ import { fetchApi, getErrorMessage, getErrorStatus } from '@/lib/api';
 import { useIsMounted } from '@/lib/client-hooks';
 import UserAvatar from '@/components/UserAvatar';
 import { Logo } from '@/components/Logo';
+import DropdownSelect from '@/components/DropdownSelect';
 import {
   Users,
   Activity,
@@ -1361,28 +1362,34 @@ export default function AdminPage() {
 
               {/* Status & Tier Filters */}
               <div className="flex items-center space-x-3 w-full sm:w-auto">
-                <select
+                <DropdownSelect
                   value={projectStatusFilter}
-                  onChange={(e) => setProjectStatusFilter(e.target.value)}
-                  className="px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-700 focus:outline-none focus:border-blue-500"
-                >
-                  <option value="all">All Statuses</option>
-                  <option value="running">Running</option>
-                  <option value="stopped">Stopped</option>
-                  <option value="building">Building</option>
-                </select>
+                  onChange={(v) => setProjectStatusFilter(v)}
+                  ariaLabel="Filter projects by status"
+                  size="sm"
+                  className="min-w-[126px] bg-slate-50 rounded-xl"
+                  options={[
+                    { value: 'all', label: 'All Statuses' },
+                    { value: 'running', label: 'Running' },
+                    { value: 'stopped', label: 'Stopped' },
+                    { value: 'building', label: 'Building' },
+                  ]}
+                />
 
-                <select
+                <DropdownSelect
                   value={projectTierFilter}
-                  onChange={(e) => setProjectTierFilter(e.target.value)}
-                  className="px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-700 focus:outline-none focus:border-blue-500"
-                >
-                  <option value="all">All Tiers</option>
-                  <option value="free">Free Tier</option>
-                  <option value="basic">Starter (₹80)</option>
-                  <option value="pro">Pro (₹240)</option>
-                  <option value="business">Business (₹640)</option>
-                </select>
+                  onChange={(v) => setProjectTierFilter(v)}
+                  ariaLabel="Filter projects by tier"
+                  size="sm"
+                  className="min-w-[136px] bg-slate-50 rounded-xl"
+                  options={[
+                    { value: 'all', label: 'All Tiers' },
+                    { value: 'free', label: 'Free Tier' },
+                    { value: 'basic', label: 'Starter (₹80)' },
+                    { value: 'pro', label: 'Pro (₹240)' },
+                    { value: 'business', label: 'Business (₹640)' },
+                  ]}
+                />
 
                 <button
                   type="button"
@@ -1482,17 +1489,20 @@ export default function AdminPage() {
                             </td>
 
                             <td className="px-5 py-4">
-                              <select
+                              <DropdownSelect
                                 value={currentTier}
-                                onChange={(e) => handleUpdateProjectTier(p.id, e.target.value)}
+                                onChange={(v) => handleUpdateProjectTier(p.id, v)}
                                 disabled={actionLoading === `tier-${p.id}`}
-                                className="px-2.5 py-1 bg-slate-50 border border-slate-200 rounded-lg font-bold text-[10px] uppercase text-blue-600 focus:outline-none focus:border-blue-500 disabled:opacity-50"
-                              >
-                                <option value="free">Free (0.5 CPU / 128MB)</option>
-                                <option value="basic">Starter (1 CPU / 256MB)</option>
-                                <option value="pro">Pro (2 CPU / 512MB)</option>
-                                <option value="business">Business (4 CPU / 1GB)</option>
-                              </select>
+                                ariaLabel={`Change tier for ${p.name}`}
+                                size="xs"
+                                className="min-w-[155px] bg-slate-50 font-bold uppercase text-blue-600 dark:text-[#8AB4FF]"
+                                options={[
+                                  { value: 'free', label: 'Free (0.5 CPU / 128MB)' },
+                                  { value: 'basic', label: 'Starter (1 CPU / 256MB)' },
+                                  { value: 'pro', label: 'Pro (2 CPU / 512MB)' },
+                                  { value: 'business', label: 'Business (4 CPU / 1GB)' },
+                                ]}
+                              />
                             </td>
 
                             <td className="px-5 py-4 font-mono text-[11px] text-slate-600">
@@ -1762,18 +1772,21 @@ export default function AdminPage() {
                     />
                   </div>
 
-                  <select
+                  <DropdownSelect
                     value={txTypeFilter}
-                    onChange={(e) => setTxTypeFilter(e.target.value)}
-                    className="px-3 py-1.5 bg-white border border-slate-200 rounded-xl text-xs font-semibold text-slate-700 focus:outline-none focus:border-blue-500"
-                  >
-                    <option value="">All Types</option>
-                    <option value="purchase">Purchase</option>
-                    <option value="tier_charge">Tier Charge</option>
-                    <option value="slot_unlock">Slot Unlock</option>
-                    <option value="referral_bonus">Referral Bonus</option>
-                    <option value="admin_grant">Admin Grant</option>
-                  </select>
+                    onChange={(v) => setTxTypeFilter(v)}
+                    ariaLabel="Filter transactions by type"
+                    size="sm"
+                    className="min-w-[132px] rounded-xl"
+                    options={[
+                      { value: '', label: 'All Types' },
+                      { value: 'purchase', label: 'Purchase' },
+                      { value: 'tier_charge', label: 'Tier Charge' },
+                      { value: 'slot_unlock', label: 'Slot Unlock' },
+                      { value: 'referral_bonus', label: 'Referral Bonus' },
+                      { value: 'admin_grant', label: 'Admin Grant' },
+                    ]}
+                  />
                 </div>
               </div>
 
@@ -1886,27 +1899,33 @@ export default function AdminPage() {
               </div>
 
               <div className="flex items-center space-x-3 w-full sm:w-auto">
-                <select
+                <DropdownSelect
                   value={userRoleFilter}
-                  onChange={(e) => setUserRoleFilter(e.target.value)}
-                  className="px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-700 focus:outline-none focus:border-blue-500"
-                >
-                  <option value="all">All Roles</option>
-                  <option value="USER">User</option>
-                  <option value="ADMIN">Admin</option>
-                </select>
+                  onChange={(v) => setUserRoleFilter(v)}
+                  ariaLabel="Filter users by role"
+                  size="sm"
+                  className="min-w-[116px] bg-slate-50 rounded-xl"
+                  options={[
+                    { value: 'all', label: 'All Roles' },
+                    { value: 'USER', label: 'User' },
+                    { value: 'ADMIN', label: 'Admin' },
+                  ]}
+                />
 
-                <select
+                <DropdownSelect
                   value={userTierFilter}
-                  onChange={(e) => setUserTierFilter(e.target.value)}
-                  className="px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-700 focus:outline-none focus:border-blue-500"
-                >
-                  <option value="all">All Tiers</option>
-                  <option value="free">Free</option>
-                  <option value="basic">Basic</option>
-                  <option value="pro">Pro</option>
-                  <option value="business">Business</option>
-                </select>
+                  onChange={(v) => setUserTierFilter(v)}
+                  ariaLabel="Filter users by tier"
+                  size="sm"
+                  className="min-w-[116px] bg-slate-50 rounded-xl"
+                  options={[
+                    { value: 'all', label: 'All Tiers' },
+                    { value: 'free', label: 'Free' },
+                    { value: 'basic', label: 'Basic' },
+                    { value: 'pro', label: 'Pro' },
+                    { value: 'business', label: 'Business' },
+                  ]}
+                />
 
                 {flaggedUsers.length > 0 && (
                   <>
@@ -2258,16 +2277,19 @@ export default function AdminPage() {
               </div>
 
               <div className="flex items-center space-x-3">
-                <select
-                  value={logTail}
-                  onChange={(e) => setLogTail(parseInt(e.target.value))}
-                  className="px-2.5 py-1 bg-white border border-slate-200 rounded-lg text-xs font-mono text-slate-700 focus:outline-none"
-                >
-                  <option value={50}>Tail 50</option>
-                  <option value={100}>Tail 100</option>
-                  <option value={250}>Tail 250</option>
-                  <option value={500}>Tail 500</option>
-                </select>
+                <DropdownSelect
+                  value={String(logTail)}
+                  onChange={(v) => setLogTail(parseInt(v, 10))}
+                  ariaLabel="Select log tail lines"
+                  size="sm"
+                  className="min-w-[100px] font-mono"
+                  options={[
+                    { value: '50', label: 'Tail 50' },
+                    { value: '100', label: 'Tail 100' },
+                    { value: '250', label: 'Tail 250' },
+                    { value: '500', label: 'Tail 500' },
+                  ]}
+                />
 
                 <button
                   onClick={handleRefreshLogs}
@@ -2367,14 +2389,17 @@ export default function AdminPage() {
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label className="block text-[10px] font-black uppercase text-slate-400 mb-1">Role</label>
-                  <select
+                  <DropdownSelect
                     value={newUser.role}
-                    onChange={(e) => setNewUser({ ...newUser, role: e.target.value })}
-                    className="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs font-bold text-slate-700 focus:outline-none focus:border-blue-500"
-                  >
-                    <option value="USER">User</option>
-                    <option value="ADMIN">Admin</option>
-                  </select>
+                    onChange={(v) => setNewUser({ ...newUser, role: v })}
+                    ariaLabel="New user role"
+                    wrapperClassName="w-full"
+                    className="w-full rounded-xl"
+                    options={[
+                      { value: 'USER', label: 'User' },
+                      { value: 'ADMIN', label: 'Admin' },
+                    ]}
+                  />
                 </div>
 
                 <div>
@@ -2430,16 +2455,19 @@ export default function AdminPage() {
             <div className="space-y-4">
               <div>
                 <label className="block text-[10px] font-black uppercase text-slate-400 mb-1">Target Tier</label>
-                <select
+                <DropdownSelect
                   value={selectedUserTier}
-                  onChange={(e) => setSelectedUserTier(e.target.value)}
-                  className="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs font-bold text-slate-800 focus:outline-none focus:border-blue-500"
-                >
-                  <option value="free">Free Tier</option>
-                  <option value="basic">Basic (₹80/mo)</option>
-                  <option value="pro">Pro (₹240/mo)</option>
-                  <option value="business">Business (₹640/mo)</option>
-                </select>
+                  onChange={(v) => setSelectedUserTier(v)}
+                  ariaLabel="Target user tier"
+                  wrapperClassName="w-full"
+                  className="w-full rounded-xl"
+                  options={[
+                    { value: 'free', label: 'Free Tier' },
+                    { value: 'basic', label: 'Basic (₹80/mo)' },
+                    { value: 'pro', label: 'Pro (₹240/mo)' },
+                    { value: 'business', label: 'Business (₹640/mo)' },
+                  ]}
+                />
               </div>
 
               <div>
@@ -2513,15 +2541,18 @@ export default function AdminPage() {
             <form onSubmit={handleSendAdminEmail} className="space-y-4">
               <div>
                 <label className="block text-[10px] font-black uppercase text-slate-400 mb-1">Audience</label>
-                <select
+                <DropdownSelect
                   value={emailTarget}
-                  onChange={(e) => setEmailTarget(e.target.value as 'user' | 'all' | 'marketing')}
-                  className="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs font-bold text-slate-900 focus:outline-none focus:border-blue-500"
-                >
-                  <option value="user">Specific User Email</option>
-                  <option value="all">All Verified Users</option>
-                  <option value="marketing">Marketing Opt-in Users Only</option>
-                </select>
+                  onChange={(v) => setEmailTarget(v as 'user' | 'all' | 'marketing')}
+                  ariaLabel="Email audience"
+                  wrapperClassName="w-full"
+                  className="w-full rounded-xl"
+                  options={[
+                    { value: 'user', label: 'Specific User Email' },
+                    { value: 'all', label: 'All Verified Users' },
+                    { value: 'marketing', label: 'Marketing Opt-in Users Only' },
+                  ]}
+                />
               </div>
 
               {emailTarget === 'user' && (

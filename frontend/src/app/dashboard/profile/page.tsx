@@ -237,7 +237,7 @@ export default function ProfilePage() {
                     type="button"
                     onClick={handleResendVerify}
                     disabled={resendingVerify || verifySent}
-                    className="underline hover:no-underline text-blue-700 cursor-pointer disabled:opacity-60"
+                    className="underline hover:no-underline text-blue-700 dark:text-[#8AB4FF] cursor-pointer disabled:opacity-60"
                   >
                     {verifySent ? 'Sent!' : resendingVerify ? 'Sending...' : 'Resend'}
                   </button>
