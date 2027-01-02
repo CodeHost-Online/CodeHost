@@ -70,9 +70,36 @@ function StepCard({ number, title, children }: { number: string; title: string; 
   );
 }
 
+
+const DOCS_JSON_LD = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://code-host.online" },
+        { "@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://code-host.online/docs" }
+      ]
+    },
+    {
+      "@type": "TechArticle",
+      "headline": "CodeHost Documentation: Deploy Next.js, Python, Go, Docker & AI MCP",
+      "description": "Step-by-step documentation for hosting code online with CodeHost: GitHub repos, ZIP uploads, free *.code-host.online subdomains, custom domains + SSL, prepaid credits, and the 17-tool MCP server.",
+      "url": "https://code-host.online/docs",
+      "author": { "@type": "Organization", "name": "CodeHost", "url": "https://code-host.online" },
+      "publisher": { "@type": "Organization", "name": "CodeHost", "url": "https://code-host.online" },
+      "dateModified": "2027-01-02"
+    }
+  ]
+};
+
 export default function DocsPage() {
   return (
     <div className="min-h-screen bg-white font-sans text-slate-900 selection:bg-blue-100 selection:text-blue-900">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(DOCS_JSON_LD) }}
+      />
       <div className="pt-32 pb-24 px-6 max-w-7xl mx-auto flex gap-16">
         {/* Sidebar */}
         <aside className="hidden lg:block w-56 flex-shrink-0 sticky top-32 self-start space-y-6">
@@ -119,9 +146,9 @@ export default function DocsPage() {
 
         {/* Main content */}
         <main className="flex-1 min-w-0 max-w-4xl">
-          <h1 className="text-4xl md:text-5xl font-black tracking-tight text-[#0A0B0F] mb-4">Documentation</h1>
+          <h1 className="text-4xl md:text-5xl font-black tracking-tight text-[#0A0B0F] mb-4">CodeHost Documentation</h1>
           <p className="text-lg text-slate-500 font-medium mb-8 max-w-2xl">
-            Everything you need to deploy your projects on CodeHost. No terminal, no Docker knowledge, no complex setup.
+            Everything you need to host code online on CodeHost — free subdomains, custom domains with SSL, GitHub &amp; ZIP deploys, and AI MCP automation.
           </p>
           <Suspense fallback={null}>
             <DocsSearch />
@@ -437,7 +464,7 @@ export default function DocsPage() {
 
               <h3 className="text-lg font-black text-[#0A0B0F] mb-3">Deploying a Starter Template</h3>
               <p className="text-slate-600 leading-relaxed mb-4">
-                To launch a template, navigate to <strong>Dashboard &gt; New Project</strong>. Under Step 1, click any verified template card. CodeHost pre-fills a unique project identifier and sets up the deployment container immediately.
+                To launch a starter template, click any template on the <Link href="/#templates" className="text-[#0052FF] font-semibold hover:underline">Homepage</Link> or Dashboard Empty State (or open <InlineCode>/dashboard/new?template=nextjs</InlineCode>). CodeHost pre-selects the template and deploys working code automatically.
               </p>
             </section>
 
@@ -530,7 +557,11 @@ export default function DocsPage() {
                 <h2 className="text-2xl font-black text-[#0A0B0F]">Custom Domains & Instant Free SSL</h2>
               </div>
               <p className="text-slate-600 leading-relaxed mb-4">
-                Every project automatically receives a free <InlineCode>your-app.code-host.online</InlineCode> subdomain with Let&apos;s Encrypt TLS.
+                Every project automatically receives a free <InlineCode>your-app.code-host.online</InlineCode> subdomain with Let&apos;s Encrypt TLS.{' '}
+                <Link href="/domains" className="text-[#0052FF] font-semibold hover:underline inline-flex items-center gap-1">
+                  <span>View complete Custom Domains &amp; DNS Guide</span>
+                  <ArrowRight size={13} />
+                </Link>
               </p>
               <div className="p-4 rounded-xl bg-blue-50 border border-blue-100 text-sm text-blue-900 mb-6 flex items-start gap-3">
                 <span className="font-black text-blue-600 uppercase tracking-widest text-[10px] bg-white px-2 py-0.5 rounded border border-blue-200 shrink-0 mt-0.5">Plan Requirement</span>

@@ -27,15 +27,21 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL("https://code-host.online"),
   alternates: {
-    canonical: "https://code-host.online",
+    canonical: "./",
   },
   title: {
-    default: "CodeHost | The Simplest Cloud Platform for Developers & Students",
+    default: "CodeHost | Free Code Hosting & Cloud Platform for Developers & Students",
     template: "%s | CodeHost",
   },
-  description: "Deploy Next.js, Python FastAPI, Go, Rust, Java, and 20+ frameworks in one click. Free ₹0 tier (7-day renewable), auto-HTTPS, instant previews, and zero DevOps complexity.",
+  description: "Host code online in one click — deploy Next.js, Python FastAPI, Node.js, Go, Rust, and 20+ stacks with free *.code-host.online domains, custom domains + SSL, and prepaid ₹0–₹640 plans.",
   keywords: [
     "CodeHost",
+    "Code Hosting",
+    "Free Code Hosting",
+    "Host Code Online",
+    "Code Hoster",
+    "CodeHost Domain",
+    "Free Custom Domain Hosting",
     "Cloud Hosting",
     "Student Developer Cloud",
     "One-click Deployment",
@@ -64,8 +70,8 @@ export const metadata: Metadata = {
     telephone: false,
   },
   openGraph: {
-    title: "CodeHost | Cloud Made Simple for Developers",
-    description: "The simplest cloud platform for students and developers. One-click deploy, persistent databases, free subdomains, and zero DevOps.",
+    title: "CodeHost | Free Code Hosting & Cloud Platform for Developers",
+    description: "Host code online with zero DevOps. One-click deploy, free *.code-host.online subdomains, custom domains with automatic SSL, and 20+ auto-detected stacks.",
     url: "https://code-host.online",
     siteName: "CodeHost",
     images: [
@@ -81,8 +87,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "CodeHost | Cloud Made Simple",
-    description: "One-click deployment for 20+ frameworks. Start hosting free with zero terminal configuration.",
+    title: "CodeHost | Free Code Hosting Made Simple",
+    description: "Host code online with free subdomains, custom domains + SSL, and one-click deployment for 20+ frameworks.",
     images: ["/og-image.png"],
     creator: "@arshpathan",
   },
@@ -159,43 +165,6 @@ const jsonLd = {
         "description": "Free ₹0 tier (7-day renewable) plus prepaid Basic (₹80), Pro (₹240), Business (₹640), and Weekend Hackathon Pass (₹49)"
       },
       "description": "One-click cloud hosting platform for developers and students supporting Next.js, Python, Go, Node, 20+ stacks, and MCP server deployments."
-    },
-    {
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "How does CodeHost's Free Tier and prepaid credit system work?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "The Free tier includes 128 MB RAM, 0.5 vCPU, 1 GB NVMe storage, and free HTTPS subdomains at ₹0 on a 7-day renewable cycle (1-click renewal via email or dashboard). For 24/7 uptime, custom domains, and higher resources, you buy prepaid credits (1 credit = ₹1.60 / $0.02) starting with the 50-credit Starter Pack at ₹80."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How can I deploy applications via GitHub, ZIP, or an AI MCP Server?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "You can connect a public GitHub repository, upload a ZIP archive, use the built-in browser file manager, or connect an LLM agent (such as Claude, Cursor, or Antigravity) to CodeHost's Model Context Protocol (MCP) server at https://api.code-host.online/mcp."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Which programming languages, frameworks, and databases are supported?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "CodeHost automatically detects and builds over 20 stacks including Next.js, Node.js, Express, Bun, Deno, Python (FastAPI, Django, Flask), Go, Rust, Java, PHP, .NET, Ruby, and custom Dockerfiles, with external PostgreSQL, MySQL, Redis, and MongoDB URLs supported (managed DBs coming soon)."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Does CodeHost support custom domains and automatic SSL?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Every project receives a free https://<project>.code-host.online subdomain with automatic Let's Encrypt TLS. Custom apex and subdomains with automated SSL are included on Basic, Pro, and Business plans."
-          }
-        }
-      ]
     }
   ]
 };

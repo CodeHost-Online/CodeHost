@@ -57,6 +57,54 @@ import {
   DockerIcon
 } from '@/components/TechIcons';
 
+
+const HOME_FAQ_JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can I connect my own custom domain?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Add a DNS A record pointing to 51.79.249.143 in your domain provider (Cloudflare, GoDaddy, Namecheap, etc.). CodeHost automatically verifies the domain and provisions a free Let's Encrypt TLS certificate."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are managed databases like PostgreSQL and Redis included?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "1-click managed PostgreSQL and Redis are coming soon. Today you can connect any external database (such as Neon, Supabase, MongoDB Atlas, or Upstash) by setting DATABASE_URL or REDIS_URL in your project's Environment Variables."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the Weekend Hackathon Pass?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The Hackathon Pass gives you 72 hours of full Pro tier power (2 vCPUs, 512MB RAM, unlimited builds, zero sleeping) for ₹49 with +50 bonus credits included."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens if my credit balance reaches zero?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Your active paid project container is cleanly stopped to prevent extra charges. None of your data, files, or configurations are deleted, and you can restart anytime after topping up credits."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I get a free domain and SSL certificate?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Every project gets a free your-app.code-host.online subdomain with automatic Let's Encrypt SSL encryption out of the box."
+      }
+    }
+  ]
+};
+
 const TechSymbol = ({ children, className, style }: { children: React.ReactNode; className?: string; style?: React.CSSProperties }) => (
   <div className={`absolute select-none pointer-events-none text-slate-200/40 font-mono text-4xl font-bold floating-symbol ${className}`} style={style}>
     {children}
@@ -569,6 +617,10 @@ export default function Home() {
 
    return (
      <div ref={pageRef} className="min-h-screen bg-white font-sans text-slate-900 selection:bg-blue-100 selection:text-blue-900 overflow-x-clip">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(HOME_FAQ_JSON_LD) }}
+      />
        {/* Fixed Scroll Progress Bar */}
        <div aria-hidden="true" className="scroll-progress-bar fixed top-0 left-0 right-0 h-[2.5px] bg-[#0052FF] z-[60] pointer-events-none" />
 

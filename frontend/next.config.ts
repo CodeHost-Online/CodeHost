@@ -42,6 +42,18 @@ const nextConfig: NextConfig = {
       ],
     },
     {
+      source: '/dashboard/:path*',
+      headers: [
+        { key: 'X-Robots-Tag', value: 'noindex, nofollow' },
+      ],
+    },
+    {
+      source: '/admin/:path*',
+      headers: [
+        { key: 'X-Robots-Tag', value: 'noindex, nofollow' },
+      ],
+    },
+    {
       source: '/illustrations/:path*',
       headers: [
         {

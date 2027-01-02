@@ -40,7 +40,7 @@ export function SiteFooter() {
                 </Link>
               </li>
               <li>
-                <Link href="/#capabilities" className="hover:text-blue-600 transition-colors">
+                <Link href="/domains" className="hover:text-blue-600 transition-colors">
                   Custom Domains &amp; Free TLS
                 </Link>
               </li>

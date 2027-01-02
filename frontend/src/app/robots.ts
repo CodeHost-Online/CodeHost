@@ -3,6 +3,7 @@ import { MetadataRoute } from 'next';
 const PUBLIC_ALLOW = [
   '/',
   '/docs',
+  '/domains',
   '/llms.txt',
   '/llms-full.txt',
   '/status',
@@ -13,7 +14,7 @@ const PUBLIC_ALLOW = [
   '/privacy',
 ];
 
-const PRIVATE_DISALLOW = ['/admin', '/api', '/dashboard', '/auth', '/verify-email'];
+const PRIVATE_DISALLOW = ['/admin', '/api', '/auth', '/verify-email'];
 
 const AI_CRAWLERS = [
   'GPTBot',
