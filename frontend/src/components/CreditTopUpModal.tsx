@@ -80,6 +80,7 @@ export default function CreditTopUpModal({
         setError(null);
         setSuccess(null);
         setLoading(false);
+        setMode('packages');
         return;
       }
 
@@ -139,6 +140,15 @@ export default function CreditTopUpModal({
 
     return () => clearTimeout(resetTimer);
   }, [isOpen, initialCredits, initialPlanType]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [isOpen, onClose]);
 
   if (!isOpen) return null;
 

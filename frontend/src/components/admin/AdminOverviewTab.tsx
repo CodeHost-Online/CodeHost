@@ -176,7 +176,7 @@ export default function AdminOverviewTab({
 
       {/* Telemetry Charts */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="bg-white dark:bg-[#11151E] border border-slate-200/85 dark:border-[#232A3A] rounded-2xl p-6 shadow-2xs dark:shadow-none">
+        <div className="bg-white dark:bg-[#11151E] border border-slate-200/85 dark:border-[#232A3A] rounded-2xl p-6 shadow-2xs dark:shadow-none overflow-hidden min-w-0">
           <div className="flex items-center justify-between mb-4">
             <div className="min-w-0">
               <h3 className="text-sm font-extrabold text-[#0A0B0F] dark:text-slate-100 tracking-tight flex items-center space-x-2">
@@ -195,10 +195,10 @@ export default function AdminOverviewTab({
           <div className="h-64 w-full">
             {isMounted && systemMetrics?.history && (
               <ResponsiveContainer width="100%" height="100%">
-                <AreaChart data={systemMetrics.history}>
+                <AreaChart data={systemMetrics.history} margin={{ top: 8, right: 18, left: -12, bottom: 0 }}>
                   <CartesianGrid strokeDasharray="3 3" stroke={gridStroke} />
-                  <XAxis dataKey="timestamp" stroke={axisStroke} tick={{ fontSize: 10, fill: axisStroke }} />
-                  <YAxis stroke={axisStroke} domain={[0, 100]} tick={{ fontSize: 10, fill: axisStroke }} unit="%" />
+                  <XAxis dataKey="timestamp" stroke={axisStroke} tick={{ fontSize: 10, fill: axisStroke }} interval="preserveStartEnd" minTickGap={40} />
+                  <YAxis stroke={axisStroke} domain={[0, 100]} tick={{ fontSize: 10, fill: axisStroke }} unit="%" width={44} />
                   <Tooltip
                     contentStyle={tooltipStyle}
                     labelStyle={{ color: isDark ? '#94A3B8' : '#5E677D', fontWeight: 600 }}
@@ -219,7 +219,7 @@ export default function AdminOverviewTab({
           </div>
         </div>
 
-        <div className="bg-white dark:bg-[#11151E] border border-slate-200/85 dark:border-[#232A3A] rounded-2xl p-6 shadow-2xs dark:shadow-none">
+        <div className="bg-white dark:bg-[#11151E] border border-slate-200/85 dark:border-[#232A3A] rounded-2xl p-6 shadow-2xs dark:shadow-none overflow-hidden min-w-0">
           <div className="flex items-center justify-between mb-4">
             <div className="min-w-0">
               <h3 className="text-sm font-extrabold text-[#0A0B0F] dark:text-slate-100 tracking-tight flex items-center space-x-2">
@@ -238,10 +238,10 @@ export default function AdminOverviewTab({
           <div className="h-64 w-full">
             {isMounted && systemMetrics?.history && (
               <ResponsiveContainer width="100%" height="100%">
-                <AreaChart data={systemMetrics.history}>
+                <AreaChart data={systemMetrics.history} margin={{ top: 8, right: 18, left: -12, bottom: 0 }}>
                   <CartesianGrid strokeDasharray="3 3" stroke={gridStroke} />
-                  <XAxis dataKey="timestamp" stroke={axisStroke} tick={{ fontSize: 10, fill: axisStroke }} />
-                  <YAxis stroke={axisStroke} domain={[0, 100]} tick={{ fontSize: 10, fill: axisStroke }} unit="%" />
+                  <XAxis dataKey="timestamp" stroke={axisStroke} tick={{ fontSize: 10, fill: axisStroke }} interval="preserveStartEnd" minTickGap={40} />
+                  <YAxis stroke={axisStroke} domain={[0, 100]} tick={{ fontSize: 10, fill: axisStroke }} unit="%" width={44} />
                   <Tooltip
                     contentStyle={tooltipStyle}
                     labelStyle={{ color: isDark ? '#94A3B8' : '#5E677D', fontWeight: 600 }}

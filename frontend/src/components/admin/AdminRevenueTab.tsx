@@ -131,7 +131,7 @@ export default function AdminRevenueTab({
 
       {/* Trend Chart + Tier Breakdown */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div className="lg:col-span-2 bg-white dark:bg-[#11151E] border border-slate-200/85 dark:border-[#232A3A] rounded-2xl p-6 shadow-2xs dark:shadow-none">
+        <div className="lg:col-span-2 bg-white dark:bg-[#11151E] border border-slate-200/85 dark:border-[#232A3A] rounded-2xl p-6 shadow-2xs dark:shadow-none overflow-hidden min-w-0">
           <div className="mb-4">
             <h3 className="text-sm font-extrabold text-[#0A0B0F] dark:text-slate-100 flex items-center space-x-2">
               <TrendingUp size={16} className="text-emerald-600 dark:text-emerald-400 shrink-0" />
@@ -145,10 +145,10 @@ export default function AdminRevenueTab({
           <div className="h-64 w-full">
             {isMounted && revenueData?.revenueTrend && (
               <ResponsiveContainer width="100%" height="100%">
-                <AreaChart data={revenueData.revenueTrend}>
+                <AreaChart data={revenueData.revenueTrend} margin={{ top: 8, right: 16, left: -4, bottom: 0 }}>
                   <CartesianGrid strokeDasharray="3 3" stroke={gridStroke} />
-                  <XAxis dataKey="date" stroke={axisStroke} tick={{ fontSize: 10, fill: axisStroke }} />
-                  <YAxis stroke={axisStroke} tick={{ fontSize: 10, fill: axisStroke }} />
+                  <XAxis dataKey="date" stroke={axisStroke} tick={{ fontSize: 10, fill: axisStroke }} interval="preserveStartEnd" minTickGap={28} />
+                  <YAxis stroke={axisStroke} tick={{ fontSize: 10, fill: axisStroke }} tickFormatter={(v) => `₹${v}`} width={48} />
                   <Tooltip
                     contentStyle={tooltipStyle}
                     labelStyle={{ color: isDark ? '#94A3B8' : '#5E677D', fontWeight: 600 }}
@@ -192,7 +192,7 @@ export default function AdminRevenueTab({
                     <span className="text-slate-500 dark:text-slate-400 font-semibold font-mono">{t.price}</span>
                   </div>
                   <div className="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
-                    <span>{data.users} users · {data.projects} projects</span>
+                    <span>{data.users} {data.users === 1 ? 'user' : 'users'} · {data.projects} {data.projects === 1 ? 'project' : 'projects'}</span>
                     <span className="font-mono font-bold text-slate-800 dark:text-slate-200">
                       ₹{data.revenueInr.toLocaleString()}
                     </span>

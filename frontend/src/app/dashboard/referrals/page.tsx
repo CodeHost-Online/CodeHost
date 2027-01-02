@@ -322,7 +322,7 @@ export default function ReferralsPage() {
             </div>
 
           </div>
-          <div className="lg:col-span-4 flex items-center justify-center bg-slate-50/70 dark:bg-[#E8EEF8] rounded-2xl border border-slate-200/70 dark:border-[#2B354B] p-4">
+          <div className="lg:col-span-4 flex items-center justify-center bg-slate-50/70 dark:bg-[#CBD5E1]/90 rounded-2xl border border-slate-200/70 dark:border-slate-400/20 p-4">
             <Image
               src="/illustrations/refer-friends.png"
               alt="Refer friends and earn CodeHost credits"

@@ -280,7 +280,7 @@ export default function ProfilePage() {
                     </span>
                   )}
                 </div>
-                <p className="text-xs text-slate-500 dark:text-slate-400 dark:text-slate-400 font-medium mt-0.5">
+                <p className="text-xs text-slate-500 dark:text-slate-400 font-medium mt-0.5">
                   Official tamper-proof credential for your student developer portfolio &amp; LinkedIn.
                 </p>
               </div>
@@ -377,7 +377,7 @@ export default function ProfilePage() {
                 <label className="text-[10px] font-black uppercase tracking-widest text-slate-400 block mb-1">Email Address</label>
                 <div className="p-4 bg-slate-50 dark:bg-[#161B26] rounded-2xl border border-slate-100 dark:border-[#232A3A] flex items-center space-x-3">
                   <Mail size={16} className="text-slate-400 shrink-0" />
-                  <span className="text-xs sm:text-sm font-bold text-slate-900 dark:text-slate-100 dark:text-slate-100 break-all">{user?.email}</span>
+                  <span className="text-xs sm:text-sm font-bold text-slate-900 dark:text-slate-100 truncate" title={user?.email}>{user?.email}</span>
                 </div>
               </div>
               <div>
@@ -569,10 +569,10 @@ export default function ProfilePage() {
         <div className="bg-white dark:bg-[#11151E] rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-[#232A3A] shadow-xs dark:shadow-none">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
             <div>
-              <h2 className="text-sm font-black uppercase tracking-widest text-slate-900 dark:text-slate-100 dark:text-slate-100">
+              <h2 className="text-sm font-black uppercase tracking-widest text-slate-900 dark:text-slate-100">
                 Appearance
               </h2>
-              <p className="text-xs text-slate-500 dark:text-slate-400 dark:text-slate-400 mt-1">
+              <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
                 Applies only to your CodeHost dashboard. Public pages remain in light mode.
               </p>
             </div>
@@ -632,7 +632,7 @@ export default function ProfilePage() {
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-sm font-bold text-slate-900 dark:text-slate-100 dark:text-slate-100">{opt.label}</span>
+                      <span className="text-sm font-bold text-slate-900 dark:text-slate-100">{opt.label}</span>
                       {active && <Check size={14} className="text-[#0052FF] dark:text-[#5B94FF] shrink-0" />}
                     </div>
                     <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate mt-0.5">

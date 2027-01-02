@@ -735,7 +735,7 @@ function BillingContent() {
                       value={customAmount}
                       onChange={(e) => setCustomAmount(e.target.value)}
                       placeholder="Credits"
-                      className="w-full pl-4 pr-20 py-3 bg-white dark:bg-[#161B26] border border-slate-200 dark:border-[#2B354B] rounded-2xl text-xl font-black text-slate-900 dark:text-slate-100 dark:text-slate-100 font-mono focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent shadow-xs"
+                      className="w-full pl-4 pr-20 py-3 bg-white dark:bg-[#161B26] border border-slate-200 dark:border-[#2B354B] rounded-2xl text-xl font-black text-slate-900 dark:text-slate-100 font-mono focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent shadow-xs"
                     />
                     <span className="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400 uppercase pointer-events-none">credits</span>
                   </div>
@@ -781,10 +781,10 @@ function BillingContent() {
             </div>
 
             {/* Filter Tabs */}
-            <div className="flex flex-wrap items-center gap-1 bg-slate-100/80 dark:bg-[#161B26] p-1 rounded-2xl border border-slate-200/80 dark:border-[#232A3A]">
+            <div className="flex flex-wrap sm:flex-nowrap items-center gap-1 bg-slate-100/80 dark:bg-[#161B26] p-1 rounded-2xl border border-slate-200/80 dark:border-[#232A3A] shrink-0">
               <button
                 onClick={() => setSelectedTxFilter('all')}
-                className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap shrink-0 ${
                   selectedTxFilter === 'all' ? 'bg-white dark:bg-[#1C2230] text-slate-900 dark:text-slate-100 shadow-xs dark:shadow-none' : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
                 }`}
               >
@@ -792,7 +792,7 @@ function BillingContent() {
               </button>
               <button
                 onClick={() => setSelectedTxFilter('purchase')}
-                className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap shrink-0 ${
                   selectedTxFilter === 'purchase' ? 'bg-white dark:bg-[#1C2230] text-slate-900 dark:text-slate-100 shadow-xs dark:shadow-none' : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
                 }`}
               >
@@ -800,7 +800,7 @@ function BillingContent() {
               </button>
               <button
                 onClick={() => setSelectedTxFilter('tier_charge')}
-                className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap shrink-0 ${
                   selectedTxFilter === 'tier_charge' ? 'bg-white dark:bg-[#1C2230] text-slate-900 dark:text-slate-100 shadow-xs dark:shadow-none' : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
                 }`}
               >
@@ -808,7 +808,7 @@ function BillingContent() {
               </button>
               <button
                 onClick={() => setSelectedTxFilter('other')}
-                className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap shrink-0 ${
                   selectedTxFilter === 'other' ? 'bg-white dark:bg-[#1C2230] text-slate-900 dark:text-slate-100 shadow-xs dark:shadow-none' : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
                 }`}
               >

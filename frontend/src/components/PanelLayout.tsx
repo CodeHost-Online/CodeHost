@@ -247,7 +247,7 @@ export default function PanelLayout({
   const tierLabel = effectiveUser ? (effectiveUser.tier || 'FREE').toUpperCase() : null;
 
   return (
-    <div className="min-h-screen bg-[#FAFAFA] dark:bg-[#090B10] flex font-sans text-[#0A0B0F] dark:text-slate-100 selection:bg-blue-100 selection:text-blue-900 dark:selection:bg-blue-500/30 dark:selection:text-blue-100 relative overflow-x-hidden">
+    <div className="min-h-screen bg-[#FAFAFA] dark:bg-[#090B10] flex font-sans text-[#0A0B0F] dark:text-slate-100 selection:bg-blue-100 selection:text-blue-900 dark:selection:bg-blue-500/30 dark:selection:text-blue-100 relative overflow-x-clip">
       {/* Mobile Drawer Backdrop */}
       {isMobileOpen && (
         <div
@@ -515,7 +515,7 @@ export default function PanelLayout({
 
       {/* Main Content */}
       <main
-        className={`flex-1 w-full min-w-0 transition-all duration-200 ease-in-out flex flex-col pb-20 md:pb-0 ${
+        className={`flex-1 w-full min-w-0 md:transition-[margin-left] md:duration-200 md:ease-in-out flex flex-col pb-20 md:pb-0 ${
           isSidebarOpen ? 'md:ml-[240px]' : 'md:ml-[68px]'
         }`}
       >

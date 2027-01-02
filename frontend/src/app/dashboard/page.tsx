@@ -91,6 +91,15 @@ function DashboardContent() {
     };
   }, []);
 
+  useEffect(() => {
+    if (!isAiPromptOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setIsAiPromptOpen(false);
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [isAiPromptOpen]);
+
   const isAdmin = user?.role === 'ADMIN';
   const effectiveScope: 'mine' | 'all' = isAdmin ? adminScope : 'mine';
 

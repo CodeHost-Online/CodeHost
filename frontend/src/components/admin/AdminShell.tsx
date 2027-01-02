@@ -125,6 +125,7 @@ export default function AdminShell({
         onClick={() => {
           onTabChange(item.id);
           setIsMobileOpen(false);
+          if (typeof window !== 'undefined') window.scrollTo({ top: 0, behavior: 'auto' });
         }}
         className={`relative w-full flex items-center px-3 py-2 rounded-lg text-[13px] transition-colors group cursor-pointer ${
           isSidebarOpen ? 'space-x-2.5' : 'md:justify-center md:space-x-0 space-x-2.5'
@@ -170,7 +171,7 @@ export default function AdminShell({
   };
 
   return (
-    <div className="min-h-screen bg-[#FAFAFA] dark:bg-[#090B10] flex font-sans text-[#0A0B0F] dark:text-slate-100 selection:bg-blue-100 selection:text-blue-900 dark:selection:bg-blue-500/30 dark:selection:text-blue-100 relative overflow-x-hidden">
+    <div className="min-h-screen bg-[#FAFAFA] dark:bg-[#090B10] flex font-sans text-[#0A0B0F] dark:text-slate-100 selection:bg-blue-100 selection:text-blue-900 dark:selection:bg-blue-500/30 dark:selection:text-blue-100 relative overflow-x-clip">
       {/* Toast */}
       {notification && (
         <div
@@ -310,7 +311,7 @@ export default function AdminShell({
 
       {/* Main Column */}
       <div
-        className={`flex-1 w-full min-w-0 transition-all duration-200 ease-in-out flex flex-col pb-20 md:pb-0 ${
+        className={`flex-1 w-full min-w-0 md:transition-[margin-left] md:duration-200 md:ease-in-out flex flex-col pb-20 md:pb-0 ${
           isSidebarOpen ? 'md:ml-[240px]' : 'md:ml-[68px]'
         }`}
       >
@@ -430,7 +431,7 @@ export default function AdminShell({
             <button
               key={tab.id}
               type="button"
-              onClick={() => onTabChange(tab.id)}
+              onClick={() => { onTabChange(tab.id); if (typeof window !== 'undefined') window.scrollTo({ top: 0, behavior: 'auto' }); }}
               className={`flex flex-col items-center justify-center flex-1 py-1 px-1 rounded-lg transition-colors cursor-pointer ${
                 active ? 'text-[#0052FF] dark:text-[#5B94FF] font-semibold' : 'text-slate-400 hover:text-slate-700 dark:hover:text-slate-200'
               }`}

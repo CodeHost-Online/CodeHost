@@ -102,8 +102,10 @@ export default function AdminFleetTab({
             options={[
               { value: 'all', label: 'All Statuses' },
               { value: 'running', label: 'Running' },
+              { value: 'idle', label: 'Idle' },
               { value: 'stopped', label: 'Stopped' },
               { value: 'building', label: 'Building' },
+              { value: 'failed', label: 'Failed' },
             ]}
           />
 
@@ -146,7 +148,9 @@ export default function AdminFleetTab({
                 </tr>
               ) : (
                 filteredProjects.map((p) => {
-                  const isRunning = p.status.toLowerCase() === 'running';
+                  const statusLower = p.status.toLowerCase();
+                  const isRunning = statusLower === 'running';
+                  const isFailed = statusLower === 'failed' || statusLower === 'error';
                   const currentTier = (p.tier || 'free').toLowerCase();
                   const liveDomain = p.customDomain || `${p.name.toLowerCase()}.code-host.online`;
 
@@ -199,10 +203,12 @@ export default function AdminFleetTab({
                           className={`inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-full font-mono font-bold capitalize text-[10px] border ${
                             isRunning
                               ? 'bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-500/30'
+                              : isFailed
+                              ? 'bg-rose-50 dark:bg-rose-500/15 text-rose-700 dark:text-rose-300 border-rose-200 dark:border-rose-500/30'
                               : 'bg-slate-100 dark:bg-[#1C2230] text-slate-600 dark:text-slate-300 border-slate-200 dark:border-[#2B354B]'
                           }`}
                         >
-                          <span className={`w-1.5 h-1.5 rounded-full ${isRunning ? 'bg-emerald-500 animate-pulse' : 'bg-slate-400'}`} />
+                          <span className={`w-1.5 h-1.5 rounded-full ${isRunning ? 'bg-emerald-500 animate-pulse' : isFailed ? 'bg-rose-500' : 'bg-slate-400'}`} />
                           <span>{p.status}</span>
                         </span>
                       </td>

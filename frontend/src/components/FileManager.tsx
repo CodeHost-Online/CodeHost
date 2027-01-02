@@ -78,6 +78,15 @@ export default function FileManager({ projectId }: FileManagerProps) {
 
   const isDirty = Boolean(selectedFile) && !isLoadingFile && !fileLoadError && fileContent !== savedContent;
 
+  useEffect(() => {
+    if (!showCreateModal) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setShowCreateModal(null);
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [showCreateModal]);
+
   const fetchFiles = useCallback(async () => {
     try {
       setLoading(true);
@@ -487,8 +496,16 @@ export default function FileManager({ projectId }: FileManagerProps) {
 
       {/* Create Modal */}
       {showCreateModal && (
-        <div className="fixed inset-0 bg-slate-900/40 dark:bg-black/70 backdrop-blur-sm flex items-center justify-center z-50 animate-in fade-in duration-200 p-4">
-           <div className="bg-white dark:bg-[#11151E] rounded-3xl p-8 shadow-2xl dark:shadow-black/60 w-full max-w-[400px] border border-slate-200 dark:border-[#232A3A]">
+        <div
+          className="fixed inset-0 bg-slate-900/45 dark:bg-black/75 backdrop-blur-sm flex items-center justify-center z-50 animate-in fade-in duration-200 p-4"
+          onClick={() => setShowCreateModal(null)}
+        >
+           <div
+             role="dialog"
+             aria-modal="true"
+             className="bg-white dark:bg-[#11151E] rounded-3xl p-8 shadow-2xl dark:shadow-black/70 w-full max-w-[400px] border border-slate-200 dark:border-[#232A3A]"
+             onClick={(e) => e.stopPropagation()}
+           >
               <h3 className="text-lg font-black text-slate-900 dark:text-slate-100 mb-2">Create New {showCreateModal === 'file' ? 'File' : 'Folder'}</h3>
               <p className="text-xs text-slate-500 dark:text-slate-400 mb-6">
                 {targetPath
