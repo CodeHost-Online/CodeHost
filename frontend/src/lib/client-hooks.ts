@@ -337,28 +337,132 @@ export function useResolvedDashboardTheme(): ResolvedDashboardTheme {
   return pref === 'system' ? sys : pref;
 }
 
-export function setDashboardTheme(theme: DashboardTheme) {
-  if (typeof window === 'undefined') return;
-  try {
-    if (theme === 'system') {
-      localStorage.removeItem(DASHBOARD_THEME_STORAGE_KEY);
-    } else {
-      localStorage.setItem(DASHBOARD_THEME_STORAGE_KEY, theme);
-    }
-  } catch {
-    // ignore storage errors
-  }
-  const sys = readSystemColorSchemeSnapshot();
-  const resolved: ResolvedDashboardTheme = theme === 'system' ? sys : theme;
-  if (resolved === 'dark') {
-    document.documentElement.dataset.dashboardDark = '1';
-  } else {
-    delete document.documentElement.dataset.dashboardDark;
-  }
-  window.dispatchEvent(new Event(DASHBOARD_THEME_EVENT));
+export interface ThemeTransitionOrigin {
+  x?: number;
+  y?: number;
 }
 
-export function toggleDashboardTheme() {
+interface ViewTransitionLike {
+  ready: Promise<void>;
+  finished: Promise<void>;
+}
+
+let themeTransitionFallbackTimer: ReturnType<typeof setTimeout> | null = null;
+
+function applyThemeWithTransition(theme: DashboardTheme, origin?: ThemeTransitionOrigin) {
+  const sys = readSystemColorSchemeSnapshot();
+  const prevRendered: ResolvedDashboardTheme =
+    document.documentElement.dataset.dashboardDark === '1' ? 'dark' : 'light';
+  const nextResolved: ResolvedDashboardTheme = theme === 'system' ? sys : theme;
+
+  const commitUpdate = () => {
+    try {
+      if (theme === 'system') {
+        localStorage.removeItem(DASHBOARD_THEME_STORAGE_KEY);
+      } else {
+        localStorage.setItem(DASHBOARD_THEME_STORAGE_KEY, theme);
+      }
+    } catch {
+      // ignore storage errors
+    }
+    if (nextResolved === 'dark') {
+      document.documentElement.dataset.dashboardDark = '1';
+    } else {
+      delete document.documentElement.dataset.dashboardDark;
+    }
+    window.dispatchEvent(new Event(DASHBOARD_THEME_EVENT));
+  };
+
+  if (prevRendered === nextResolved) {
+    commitUpdate();
+    return;
+  }
+
+  const prefersReduced =
+    typeof window.matchMedia === 'function' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const docWithVT = document as Document & {
+    startViewTransition?: (updateCallback: () => void) => ViewTransitionLike;
+  };
+
+  if (prefersReduced || typeof docWithVT.startViewTransition !== 'function') {
+    const root = document.documentElement;
+    if (!prefersReduced) {
+      root.classList.add('dashboard-theme-transitioning');
+      if (themeTransitionFallbackTimer) clearTimeout(themeTransitionFallbackTimer);
+      themeTransitionFallbackTimer = setTimeout(() => {
+        root.classList.remove('dashboard-theme-transitioning');
+        themeTransitionFallbackTimer = null;
+      }, 280);
+    }
+    commitUpdate();
+    return;
+  }
+
+  const hasCoords =
+    typeof origin?.x === 'number' &&
+    Number.isFinite(origin.x) &&
+    typeof origin?.y === 'number' &&
+    Number.isFinite(origin.y);
+
+  const root = document.documentElement;
+  root.dataset.themeTransition = hasCoords ? 'circle' : 'fade';
+
+  let transition: ViewTransitionLike;
+  try {
+    transition = docWithVT.startViewTransition(() => {
+      commitUpdate();
+    });
+  } catch {
+    delete root.dataset.themeTransition;
+    commitUpdate();
+    return;
+  }
+
+  if (hasCoords) {
+    const x = origin!.x!;
+    const y = origin!.y!;
+    const endRadius = Math.hypot(
+      Math.max(x, window.innerWidth - x),
+      Math.max(y, window.innerHeight - y)
+    );
+    transition.ready
+      .then(() => {
+        try {
+          root.animate(
+            {
+              clipPath: [
+                `circle(0px at ${x}px ${y}px)`,
+                `circle(${endRadius}px at ${x}px ${y}px)`,
+              ],
+            },
+            {
+              duration: 420,
+              easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+              pseudoElement: '::view-transition-new(root)',
+            }
+          );
+        } catch {
+          // ignore animation errors in older engines
+        }
+      })
+      .catch(() => {});
+  }
+
+  transition.finished
+    .finally(() => {
+      delete root.dataset.themeTransition;
+    })
+    .catch(() => {});
+}
+
+export function setDashboardTheme(theme: DashboardTheme, origin?: ThemeTransitionOrigin) {
+  if (typeof window === 'undefined') return;
+  applyThemeWithTransition(theme, origin);
+}
+
+export function toggleDashboardTheme(origin?: ThemeTransitionOrigin) {
   if (typeof window === 'undefined') return;
   const sys = readSystemColorSchemeSnapshot();
   const stored = readDashboardThemeSnapshot();
@@ -366,8 +470,8 @@ export function toggleDashboardTheme() {
   const target: ResolvedDashboardTheme = rendered === 'dark' ? 'light' : 'dark';
   // MWG 2-state toggle: revert to system when target matches OS preference
   if (target === sys) {
-    setDashboardTheme('system');
+    applyThemeWithTransition('system', origin);
   } else {
-    setDashboardTheme(target);
+    applyThemeWithTransition(target, origin);
   }
 }

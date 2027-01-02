@@ -614,7 +614,7 @@ export default function ProfilePage() {
                   type="button"
                   role="radio"
                   aria-checked={active}
-                  onClick={() => setDashboardTheme(opt.id)}
+                  onClick={(e) => setDashboardTheme(opt.id, { x: e.clientX, y: e.clientY })}
                   className={`p-4 rounded-2xl border-2 text-left transition-all cursor-pointer flex items-center space-x-3.5 ${
                     active
                       ? 'border-[#0052FF] dark:border-[#3B82F6] bg-blue-50/50 dark:bg-blue-500/15'

@@ -104,6 +104,17 @@ export default function PanelLayout({
   }, []);
 
   useEffect(() => {
+    if (!isMobileOpen) return;
+    const handleEsc = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setIsMobileOpen(false);
+      }
+    };
+    document.addEventListener('keydown', handleEsc);
+    return () => document.removeEventListener('keydown', handleEsc);
+  }, [isMobileOpen]);
+
+  useEffect(() => {
     if (walletBalance !== undefined) {
       setCachedWalletBalance(walletBalance);
     }
@@ -458,7 +469,7 @@ export default function PanelLayout({
 
                   <button
                     type="button"
-                    onClick={toggleDashboardTheme}
+                    onClick={(e) => toggleDashboardTheme({ x: e.clientX, y: e.clientY })}
                     className="w-full flex items-center justify-between px-2.5 py-2 rounded-lg text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-[#1C2230] hover:text-[#0052FF] dark:hover:text-[#5B94FF] transition-colors group cursor-pointer"
                   >
                     <span className="flex items-center space-x-2.5">
@@ -571,13 +582,13 @@ export default function PanelLayout({
 
             <button
               type="button"
-              onClick={toggleDashboardTheme}
+              onClick={(e) => toggleDashboardTheme({ x: e.clientX, y: e.clientY })}
               aria-label={mounted && isDark ? 'Switch to light theme' : 'Switch to dark theme'}
               title={mounted && isDark ? 'Switch to light theme' : 'Switch to dark theme'}
-              className="h-8 w-8 inline-flex items-center justify-center rounded-lg bg-white dark:bg-[#161B26] border border-slate-200/90 dark:border-[#232A3A] text-slate-500 dark:text-slate-300 hover:text-[#0A0B0F] dark:hover:text-white hover:bg-slate-50 dark:hover:bg-[#1C2230] transition-colors cursor-pointer"
+              className="h-8 w-8 inline-flex items-center justify-center rounded-lg bg-white dark:bg-[#161B26] border border-slate-200/90 dark:border-[#232A3A] text-slate-500 dark:text-slate-300 hover:text-[#0A0B0F] dark:hover:text-white hover:bg-slate-50 dark:hover:bg-[#1C2230] transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer"
             >
-              <Sun size={15} className="hidden dark:block text-amber-400" />
-              <Moon size={15} className="block dark:hidden" />
+              <Sun size={15} className="hidden dark:block text-amber-400 transition-transform duration-300" />
+              <Moon size={15} className="block dark:hidden transition-transform duration-300" />
             </button>
 
             {effectiveUser?.role === 'ADMIN' && (

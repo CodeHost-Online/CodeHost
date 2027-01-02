@@ -388,7 +388,7 @@ function NewProjectContent() {
                 </span>
                 <button
                   type="button"
-                  onClick={() => setSelectedTemplateId('blank')}
+                  onClick={() => { setSelectedTemplateId('blank'); router.replace('/dashboard/new', { scroll: false }); }}
                   className="text-[11px] font-bold text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-100 shrink-0 cursor-pointer"
                 >
                   Clear

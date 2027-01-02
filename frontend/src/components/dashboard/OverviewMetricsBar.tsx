@@ -66,7 +66,8 @@ export default function OverviewMetricsBar({
         <div className="p-4 sm:p-5 border-b border-r border-slate-200/80 dark:border-[#1B2230] xl:border-b-0 flex flex-col min-w-0">
           <div className="flex items-center justify-between gap-2">
             <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400 truncate">
-              Active Projects
+              <span className="sm:hidden">Active</span>
+              <span className="hidden sm:inline">Active Projects</span>
             </span>
             {onlineCount > 0 && (
               <span className="inline-flex items-center space-x-1 text-[10px] font-semibold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-500/15 border border-emerald-200/80 dark:border-emerald-500/30 px-1.5 py-0.5 rounded-md shrink-0">
@@ -103,8 +104,8 @@ export default function OverviewMetricsBar({
             )}
           </div>
 
-          <div className="mt-2 flex items-center justify-between gap-2">
-            <div className="flex items-baseline space-x-1">
+          <div className="mt-2 flex flex-wrap items-center justify-between gap-1.5">
+            <div className="flex items-baseline space-x-1 whitespace-nowrap shrink-0">
               <span className="text-2xl font-bold text-[#0A0B0F] dark:text-slate-100 tracking-tight font-mono tabular-nums">
                 {projects.length}
               </span>

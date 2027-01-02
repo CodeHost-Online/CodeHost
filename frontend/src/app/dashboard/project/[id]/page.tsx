@@ -335,6 +335,8 @@ export default function ProjectDetail({ params: paramsPromise }: { params: Promi
   const [tierLoading, setTierLoading] = useState(false);
   const [tierFeedback, setTierFeedback] = useState<{ type: 'error' | 'success'; text: string } | null>(null);
   const [envFeedback, setEnvFeedback] = useState<{ type: 'error' | 'success'; text: string } | null>(null);
+  const [runConfigFeedback, setRunConfigFeedback] = useState<{ type: 'error' | 'success'; text: string } | null>(null);
+  const [domainFeedback, setDomainFeedback] = useState<{ type: 'error' | 'success'; text: string } | null>(null);
   const isDeletingRef = useRef(false);
 
   // Subdomain change state
@@ -655,11 +657,22 @@ export default function ProjectDetail({ params: paramsPromise }: { params: Promi
     return deployments.filter((d) => d.status === 'failed');
   }, [deployments, historyFilter]);
 
-  const handleSaveSettings = async (overrideEnvVars?: Record<string, string>) => {
+  const handleSaveSettings = async (
+    overrideEnvVars?: Record<string, string>,
+    feedbackTarget: 'env' | 'run' | 'domain' = 'env'
+  ) => {
     setActionLoading('save-settings');
     setError('');
     setSuccessMessage('');
-    setEnvFeedback(null);
+    if (feedbackTarget === 'env') setEnvFeedback(null);
+    else if (feedbackTarget === 'run') setRunConfigFeedback(null);
+    else setDomainFeedback(null);
+    const setTargetFeedback =
+      feedbackTarget === 'env'
+        ? setEnvFeedback
+        : feedbackTarget === 'run'
+        ? setRunConfigFeedback
+        : setDomainFeedback;
     let parsedEnvVars: Record<string, string> = {};
 
     if (overrideEnvVars) {
@@ -673,8 +686,7 @@ export default function ProjectDetail({ params: paramsPromise }: { params: Promi
       const parsed = parseEnvVarsInput(settings.envVars);
       if (parsed === null) {
         const msg = 'Invalid Environment Variables format. Enter valid JSON (e.g. {"PORT": "3000"}) or KEY=VALUE lines.';
-        setError(msg);
-        setEnvFeedback({ type: 'error', text: msg });
+        setTargetFeedback({ type: 'error', text: msg });
         setActionLoading(null);
         return;
       }
@@ -689,13 +701,16 @@ export default function ProjectDetail({ params: paramsPromise }: { params: Promi
         body: JSON.stringify(finalSettings)
       });
       await fetchProjectData();
-      const msg = 'Settings saved. Redeploy or restart to apply updated environment variables.';
-      showSuccess(msg);
-      setEnvFeedback({ type: 'success', text: msg });
+      const msg =
+        feedbackTarget === 'domain'
+          ? 'Custom domain saved. Point your DNS A record to enable automatic SSL.'
+          : feedbackTarget === 'run'
+          ? 'Run configuration saved. Redeploy to apply build/start changes.'
+          : 'Settings saved. Redeploy or restart to apply updated environment variables.';
+      setTargetFeedback({ type: 'success', text: msg });
     } catch (err: unknown) {
       const msg = getErrorMessage(err);
-      setError(msg);
-      setEnvFeedback({ type: 'error', text: msg });
+      setTargetFeedback({ type: 'error', text: msg });
     } finally {
       setActionLoading(null);
     }
@@ -1821,7 +1836,7 @@ export default function ProjectDetail({ params: paramsPromise }: { params: Promi
                           }
                         }}
                         disabled={!nameAvailable || actionLoading !== null}
-                        className="px-8 py-4 bg-slate-900 dark:bg-slate-100 text-white dark:text-[#0A0B0F] rounded-2xl text-xs font-black uppercase tracking-widest hover:bg-slate-800 dark:hover:bg-[#0052FF] dark:hover:text-white disabled:opacity-30 transition-all flex items-center justify-center space-x-2 cursor-pointer disabled:cursor-not-allowed"
+                        className="px-8 py-4 bg-slate-900 dark:bg-slate-100 text-white dark:text-[#0A0B0F] rounded-2xl text-xs font-black uppercase tracking-widest hover:bg-slate-800 dark:hover:bg-[#0052FF] dark:hover:text-white disabled:opacity-40 dark:disabled:opacity-100 dark:disabled:bg-[#1C2230] dark:disabled:text-slate-500 dark:disabled:border dark:disabled:border-[#232A3A] transition-all flex items-center justify-center space-x-2 cursor-pointer disabled:cursor-not-allowed"
                       >
                         {actionLoading === 'rename' ? <Loader2 size={16} className="animate-spin" /> : <Save size={14} />}
                         <span>Change Subdomain</span>
@@ -1852,14 +1867,34 @@ export default function ProjectDetail({ params: paramsPromise }: { params: Promi
                         onChange={(e) => setSettings({ ...settings, customDomain: e.target.value.toLowerCase().replace(/[^a-z0-9.-]/g, '') })}
                       />
                       <button
-                        onClick={() => handleSaveSettings()}
+                        onClick={() => handleSaveSettings(undefined, 'domain')}
                         disabled={actionLoading !== null || !project.tier || project.tier === 'free'}
-                        className="px-8 py-4 bg-slate-900 dark:bg-slate-100 text-white dark:text-[#0A0B0F] rounded-2xl text-xs font-black uppercase tracking-widest hover:bg-slate-800 dark:hover:bg-[#0052FF] dark:hover:text-white disabled:opacity-30 transition-all flex items-center justify-center space-x-2 shrink-0 cursor-pointer disabled:cursor-not-allowed"
+                        className="px-8 py-4 bg-slate-900 dark:bg-slate-100 text-white dark:text-[#0A0B0F] rounded-2xl text-xs font-black uppercase tracking-widest hover:bg-slate-800 dark:hover:bg-[#0052FF] dark:hover:text-white disabled:opacity-40 dark:disabled:opacity-100 dark:disabled:bg-[#1C2230] dark:disabled:text-slate-500 dark:disabled:border dark:disabled:border-[#232A3A] transition-all flex items-center justify-center space-x-2 shrink-0 cursor-pointer disabled:cursor-not-allowed"
                       >
                         {actionLoading === 'save-settings' ? <Loader2 size={16} className="animate-spin" /> : <Globe size={14} />}
                         <span>Save Domain</span>
                       </button>
                     </div>
+                    {domainFeedback && (
+                      <div
+                        role="status"
+                        className={`mt-3 px-4 py-3 rounded-xl border text-xs font-semibold flex items-center justify-between gap-2 ${
+                          domainFeedback.type === 'error'
+                            ? 'bg-rose-50 dark:bg-rose-500/15 border-rose-200 dark:border-rose-500/30 text-rose-700 dark:text-rose-300'
+                            : 'bg-emerald-50 dark:bg-emerald-500/15 border-emerald-200 dark:border-emerald-500/30 text-emerald-700 dark:text-emerald-300'
+                        }`}
+                      >
+                        <span>{domainFeedback.text}</span>
+                        <button
+                          type="button"
+                          onClick={() => setDomainFeedback(null)}
+                          className="text-current opacity-60 hover:opacity-100 cursor-pointer shrink-0 font-bold"
+                          aria-label="Dismiss domain message"
+                        >
+                          ✕
+                        </button>
+                      </div>
+                    )}
                     <div className="px-1 mt-2 space-y-1">
                       {(!project.tier || project.tier === 'free') ? (
                         <p className="text-[11px] text-amber-700 dark:text-amber-300 font-medium">
@@ -1886,7 +1921,7 @@ export default function ProjectDetail({ params: paramsPromise }: { params: Promi
                   <Cpu size={18} className="mr-3 text-purple-600 dark:text-purple-400" />
                   Resource Tier
                 </h3>
-                <p className="text-xs text-slate-500 dark:text-slate-400 mb-6">Current: <span className="font-black text-slate-900">{tiers.find(t => t.id === project.tier)?.label || 'Free'}</span></p>
+                <p className="text-xs text-slate-500 dark:text-slate-400 mb-6">Current: <span className="font-black text-slate-900 dark:text-slate-100">{tiers.find(t => t.id === project.tier)?.label || 'Free'}</span></p>
                 <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
                   {tiers.map((t) => {
                     const isCurrent = t.id === project.tier;
@@ -1928,11 +1963,9 @@ export default function ProjectDetail({ params: paramsPromise }: { params: Promi
                         await fetchProjectData();
                         const newLabel = tiers.find((t) => t.id === selectedTier)?.label || selectedTier;
                         const msg = `Resource tier updated to ${newLabel}.`;
-                        showSuccess(msg);
                         setTierFeedback({ type: 'success', text: msg });
                       } catch (err: unknown) {
                         const msg = getErrorMessage(err);
-                        setError(msg);
                         setTierFeedback({ type: 'error', text: msg });
                       } finally {
                         setTierLoading(false);
@@ -2199,7 +2232,7 @@ export default function ProjectDetail({ params: paramsPromise }: { params: Promi
                     <p className="text-xs font-medium text-slate-500 dark:text-slate-400 mt-1">Control how your app builds and starts.</p>
                   </div>
                   <button
-                    onClick={() => handleSaveSettings()}
+                    onClick={() => handleSaveSettings(undefined, 'run')}
                     disabled={actionLoading !== null}
                     className="px-6 py-2 bg-blue-600 text-white rounded-xl text-xs font-black uppercase tracking-widest hover:bg-blue-500 disabled:opacity-50 transition-all flex items-center space-x-2 cursor-pointer"
                   >
@@ -2208,21 +2241,21 @@ export default function ProjectDetail({ params: paramsPromise }: { params: Promi
                   </button>
                 </div>
 
-                {envFeedback && (
+                {runConfigFeedback && (
                   <div
                     role="status"
                     className={`mb-6 px-4 py-3 rounded-xl border text-xs font-semibold flex items-center justify-between gap-2 ${
-                      envFeedback.type === 'error'
+                      runConfigFeedback.type === 'error'
                         ? 'bg-rose-50 dark:bg-rose-500/15 border-rose-200 dark:border-rose-500/30 text-rose-700 dark:text-rose-300'
                         : 'bg-emerald-50 dark:bg-emerald-500/15 border-emerald-200 dark:border-emerald-500/30 text-emerald-700 dark:text-emerald-300'
                     }`}
                   >
-                    <span>{envFeedback.text}</span>
+                    <span>{runConfigFeedback.text}</span>
                     <button
                       type="button"
-                      onClick={() => setEnvFeedback(null)}
+                      onClick={() => setRunConfigFeedback(null)}
                       className="text-current opacity-60 hover:opacity-100 cursor-pointer shrink-0 font-bold"
-                      aria-label="Dismiss settings message"
+                      aria-label="Dismiss run config message"
                     >
                       ✕
                     </button>

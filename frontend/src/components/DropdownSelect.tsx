@@ -235,7 +235,7 @@ export default function DropdownSelect({
             minWidth: menuPos.minWidth,
             maxWidth: menuPos.maxWidth,
           }}
-          className={`fixed z-[70] rounded-xl bg-white dark:bg-[#11151E] border border-slate-200/90 dark:border-[#232A3A] shadow-xl shadow-slate-900/10 dark:shadow-black/60 p-1.5 max-h-64 overflow-y-auto animate-fadeIn ${menuClassName}`}
+          className={`fixed z-[80] rounded-xl bg-white dark:bg-[#11151E] border border-slate-200/90 dark:border-[#232A3A] shadow-xl shadow-slate-900/12 dark:shadow-black/65 p-1.5 max-h-64 overflow-y-auto animate-dropdown-pop ${menuClassName}`}
         >
           {options.map((opt, idx) => {
             const isSelected = opt.value === value;
